@@ -1,5 +1,6 @@
 import { handleAccountApi } from '../lib/account-api.mjs';
 import { getSessionUser, handleAuthApi } from '../lib/auth-api.mjs';
+import { reconcileNativeReports } from '../lib/store-report-orders.mjs';
 import privacyPage from './support/privacy.html';
 import deletionPage from './support/delete-account.html';
 import startPage from './support/sign-in-start.html';
@@ -15,7 +16,7 @@ const appCookies = ['session', 'email_proof', 'oauth_proof'];
 const tokenHeader = name => 'X-KQ-' + name.replaceAll('_', '-');
 const exposedHeaders = appCookies.map(tokenHeader).join(', ');
 const webAuth = /^\/api\/auth\/(?:code|verify|logout|oauth\/(?:apple|google)\/(?:start|callback))$/;
-const appApi = /^\/api\/(?:session|account(?:\/export)?|assessments(?:\/[a-f0-9-]+(?:\/report)?)?|auth\/(?:code|verify|register|logout|native-complete|store-review))$/;
+const appApi = /^\/api\/(?:session|account(?:\/export)?|purchases|store-report\/(?:prepare|complete|cancel)|assessments(?:\/[a-f0-9-]+(?:\/report)?)?|auth\/(?:code|verify|register|logout|native-complete|store-review))$/;
 const assets = new Map([
   ['', ['text/html', deletionPage]],
   ['/privacy', ['text/html', privacyPage]],
@@ -108,6 +109,7 @@ const worker = {
       env.DB.prepare('DELETE FROM email_auth_codes WHERE COALESCE(proof_expires_at, expires_at)<=?1').bind(now),
       env.DB.prepare('DELETE FROM auth_rate_limits WHERE bucket<?1').bind(bucket - 24),
     ]);
+    if (env.NATIVE_REPORT_ORDER_STORAGE === 'true') await reconcileNativeReports(env);
   },
 };
 

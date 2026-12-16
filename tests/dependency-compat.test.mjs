@@ -12,10 +12,11 @@ const parserRequire=createRequire(require.resolve('@typescript-eslint/typescript
 
 test('scoped minimatch upgrade bounds pattern expansion and preserves parser glob behavior',async()=>{
  const {Minimatch,minimatch}=parserRequire('minimatch');
- assert.equal(parserRequire('minimatch/package.json').version,'11.0.4');
+ assert.equal(parserRequire('minimatch/package.json').version,'11.0.13');
  for(const fragment of ['**/../a/b','x/**/../a/b']){
-  const matcher=new Minimatch(Array(7).fill(fragment).join('/'),{optimizationLevel:2,braceExpandMax:64});
-  assert.ok(matcher.globParts.length<=64,'expansion stays within the requested work limit');
+  assert.throws(()=>new Minimatch(Array(7).fill(fragment).join('/'),{optimizationLevel:2,braceExpandMax:64}),{
+   name:'RangeError',message:/too many patterns/,
+  });
  }
  for(const [file,pattern,options] of [
   ['.config.js','*.js',{dot:true}],['src/file.ts','src/*.{ts,tsx}',{}],

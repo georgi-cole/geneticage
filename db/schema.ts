@@ -92,3 +92,21 @@ export const reportOrders = sqliteTable("report_orders", {
   index("report_orders_intent").on(table.paymentIntentId),
   uniqueIndex("report_orders_active").on(table.userId, table.assessmentId, table.liveMode).where(sql`${table.status} IN ('creating','open','processing','paid')`),
 ]);
+
+export const nativeReportOrders = sqliteTable("native_report_orders", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => profiles.userId, { onDelete: "cascade" }),
+  assessmentId: text("assessment_id").notNull().references(() => assessments.id, { onDelete: "cascade" }),
+  platform: text("platform", { enum: ["ios", "android"] }).notNull(),
+  status: text("status", { enum: ["pending", "paid", "refunded"] }).notNull(),
+  createdAt: text("created_at").notNull(),
+  paidAt: text("paid_at"),
+  checkedAt: text("checked_at"),
+  storeReference: text("store_reference"),
+  receipt: text("receipt"),
+  testMode: integer("test_mode").notNull().default(0),
+}, table => [
+  uniqueIndex("native_reports_reference").on(table.platform, table.storeReference),
+  uniqueIndex("native_reports_active").on(table.userId, table.assessmentId).where(sql`${table.status} IN ('pending','paid')`),
+  index("native_reports_reconcile").on(table.status, table.checkedAt),
+]);

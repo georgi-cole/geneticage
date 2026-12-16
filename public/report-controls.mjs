@@ -32,15 +32,16 @@ function readinessMarkup(readiness,record,sample,recordId){
  </section>`;
 }
 
-export function reportOffer({assessment,price='US$7.99',sample,review,purchased,canPurchase,needsSave,test,recordId='',readiness}) {
+export function reportOffer({assessment,price,sample,review,purchased,canPurchase,needsSave,test,native,needsSignIn,recordId='',readiness}) {
  const record=recordId?` data-id="${esc(recordId)}"`:'';
  const open=sample||review||purchased;
  const button=open?`<button class="btn" type="button" data-action="open-full-report"${record}>${sample?'Explore full sample':readiness?.limited?'Continue with available data':purchased?'Open full report':'Preview full report'} ${uiIcon('forward')}</button>`
-  :canPurchase?`<button class="btn" type="button" data-action="${needsSave?'save-before-checkout':'purchase-checkout'}"${record}>${needsSave?'Save and review purchase':'Continue to secure payment'} ${uiIcon('forward')}</button>`:'';
+  :canPurchase?`<button class="btn" type="button" data-action="${needsSave?'save-before-checkout':'purchase-checkout'}"${record}>${needsSave?'Save and review purchase':'Continue to secure payment'} ${uiIcon('forward')}</button>`
+  :needsSignIn?`<button class="btn" type="button" data-action="signup">Sign in / create profile ${uiIcon('forward')}</button>`:'';
  const status=sample?'Free sample with fictional data.':purchased?'Unlocked for this saved report.':review?'Full report preview.'
   :canPurchase?(test?'Stripe test checkout · no real charge':'Review the final total at checkout.'):'Purchases are coming soon.';
  return `<div class="report-offer">
-  <div class="report-offer-price"><div><strong data-no-translate>${esc(price)}</strong><span>One-time price per saved assessment</span></div><span class="record-icon">${uiIcon('report')}</span></div>
+  ${!native||price?`<div class="report-offer-price"><div><strong data-no-translate>${esc(price||'US$7.99')}</strong><span>One-time price per saved assessment</span></div><span class="record-icon">${uiIcon('report')}</span></div>`:''}
   <p><strong>${esc(assessment)}</strong></p>
   ${readinessMarkup(readiness,record,sample,recordId)}
   <details class="report-answer-group report-offer-contents">
