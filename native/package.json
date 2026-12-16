@@ -9,7 +9,8 @@
     "@capacitor/core": "8.6.0",
     "@capacitor/filesystem": "8.1.5",
     "@capacitor/ios": "8.6.0",
-    "@capacitor/share": "8.0.3"
+    "@capacitor/share": "8.0.3",
+    "@capgo/native-purchases": "8.11.2"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.0"
