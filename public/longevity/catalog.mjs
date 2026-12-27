@@ -10,7 +10,7 @@ export const sources = {
   sleep: source(existingUrl('sleep'), 'CDC · Sleep duration and quality', 'CDC · Продължителност и качество на съня'),
   quitting: source('https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/index.html', 'CDC · How to quit smoking', 'CDC · Как да откажете цигарите'),
   quitBenefits: source('https://www.cdc.gov/tobacco/about/benefits-of-quitting.html', 'CDC · Health benefits of quitting smoking', 'CDC · Ползи за здравето от отказването на цигарите'),
-  ascorbate: source('https://pubmed.ncbi.nlm.nih.gov/42990329/', 'Wijshake and colleagues · Mouse study, 2026 preprint', 'Wijshake и съавтори · Изследване при мишки, предпечатна публикация от 2026 г.'),
+  vitaminCPrimate: source('https://doi.org/10.1016/j.stem.2026.06.006', 'Ye and colleagues · Cell Stem Cell, 2026', 'Ye и съавтори · Cell Stem Cell, 2026 г.'),
   vitaminC: source('https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/', 'NIH · Vitamin C and food sources', 'NIH · Витамин C и хранителни източници'),
   nr: source('https://doi.org/10.1038/s41467-018-03421-7', 'Martens and colleagues · Randomized NR trial, 2018', 'Martens и съавтори · Рандомизирано изпитване с NR, 2018 г.'),
   nadFunction: source('https://doi.org/10.1002/jcsm.13799', 'Prokopidis and colleagues · NR and NMN systematic review, 2025', 'Prokopidis и съавтори · Систематичен преглед на NR и NMN, 2025 г.'),
@@ -21,7 +21,7 @@ export const sources = {
   flu: source('https://www.cdc.gov/flu/treatment/', 'CDC · Flu treatment and when to seek care', 'CDC · Лечение на грипа и кога да потърсите лекар'),
 };
 
-export const featuredArticleId = 'movement';
+export const featuredArticleIds = {research: 'vitamin-c', guides: 'movement'};
 
 // Keep each language together so an editor can review a complete article.
 export const articles = [
@@ -98,35 +98,63 @@ export const articles = [
     },
   },
   {
-    id: 'vitamin-c', section: 'research', evidence: 'preclinical', updatedOn: '2026-12-27',
-    sourceIds: ['ascorbate', 'vitaminC'],
+    id: 'vitamin-c', section: 'research', evidence: 'primate', updatedOn: '2026-12-27',
+    sourceIds: ['vitaminCPrimate', 'vitaminC'],
+    study: {
+      measures: [
+        {
+          value: {en: '40 months', bg: '40 месеца'},
+          label: {en: 'Study length in older monkeys', bg: 'Продължителност на проучването при по-възрастни маймуни'},
+        },
+        {
+          value: {en: '≈4 years', bg: '≈4 години'},
+          label: {en: 'Lower estimated age of bone marrow cells', bg: 'По-ниска изчислена възраст на клетките в костния мозък'},
+        },
+      ],
+      mechanism: [
+        {
+          title: {en: 'How aging shifts the balance', bg: 'Как възрастта променя баланса'},
+          body: {
+            en: 'Bone marrow makes new blood cells through several routes. One route makes lymphoid cells, including B cells that produce antibodies and T cells that help recognize and fight infections. Another makes myeloid cells, including some of the first cells to respond to infection. In older monkeys, production tipped toward the myeloid route. Vitamin C partly shifted that balance back.',
+            bg: 'Костният мозък образува нови кръвни клетки по няколко пътя. По единия се развиват лимфоидни клетки, сред които B-клетки, които произвеждат антитела, и T-клетки, които помагат за разпознаване и овладяване на инфекции. По другия се развиват миелоидни клетки, сред които са едни от първите клетки, които реагират при инфекция. При по-възрастните маймуни образуването се измества към миелоидните клетки. Приемът на витамин C частично измества баланса обратно.',
+          },
+        },
+        {
+          title: {en: 'A clue from a protein', bg: 'Следа към възможния механизъм'},
+          body: {
+            en: 'Vitamin C changed signals between cells involving a protein called progranulin. When the researchers tested that protein on human blood-forming cells and T cells in the lab, they saw some similar changes, including less damage linked to cell stress. That gives researchers a specific mechanism to investigate in people.',
+            bg: 'Витамин C променя сигналите между клетките, в които участва белтъкът програнулин. Когато учените изследват действието на този белтък върху човешки кръвотворни клетки и T-клетки в лаборатория, наблюдават някои сходни промени, сред които по-малко увреждания, свързани с клетъчния стрес. Това насочва следващите изследвания при хора към конкретен механизъм.',
+          },
+        },
+      ],
+    },
     en: {
-      title: 'Vitamin C and the balance of immune cells',
-      summary: 'A mouse study examined how vitamin C affects the production of blood cells. The effect of supplements on this balance in people remains unclear.',
-      findings: 'In a 2026 preprint that has yet to undergo peer review, lowering vitamin C alongside loss of a protein called TET2 shifted blood-cell development toward the myeloid lineage in mice. Whether extra vitamin C shifts the proportion of lymphoid and myeloid cells in adults who already get enough vitamin C remains unanswered. The study did not test human lifespan.',
-      action: 'For everyday vitamin C intake, consider foods such as peppers, broccoli, citrus fruit or strawberries. The study does not give a basis for targeting an immune-cell ratio with supplements.',
-      safety: 'High supplemental intakes can cause digestive symptoms. People with hereditary haemochromatosis should discuss supplement use with their clinician because vitamin C increases iron absorption.',
+      title: 'Can vitamin C slow immune aging?',
+      summary: 'Older monkeys given vitamin C had more of the starter cells that can become B and T cells, two types of immune cells that help fight infections.',
+      findings: 'Researchers assigned older female monkeys to receive either vitamin C or water, then compared their bone marrow. With vitamin C, the balance of blood-forming cells was closer to what they saw in younger monkeys. The four years came from a model that estimates cell age by looking at which genes are active. Whether extra vitamin C helps people fight infections or respond better to vaccines as they age is still an open question.',
+      action: 'Vitamin C helps the immune system work normally. If you rarely eat foods rich in it, check where you get it from before buying a supplement. Bell peppers, oranges and strawberries are good sources.',
+      safety: 'High doses can upset your stomach. Check with a healthcare professional before taking a supplement if you have an iron-overload condition such as haemochromatosis.',
     },
     bg: {
-      title: 'Витамин C и балансът на имунните клетки',
-      summary: 'Изследване при мишки разглежда как витамин C влияе върху образуването на кръвни клетки. Ефектът на добавките върху този баланс при хората остава неясен.',
-      findings: 'В предпечатна публикация от 2026 г., която все още не е преминала научно рецензиране, понижаването на витамин C в съчетание с липса на белтъка TET2 насочва образуването на кръвни клетки към миелоидната линия при мишки. Остава неизвестно дали допълнителният витамин C променя съотношението между лимфоидните и миелоидните клетки при възрастни с достатъчен прием. Изследването не оценява продължителността на живота при хората.',
-      action: 'Хранителни източници на витамин C са чушките, броколите, цитрусовите плодове и ягодите. Изследването не дава основание да се използват добавки с цел промяна на съотношението между имунните клетки.',
-      safety: 'Високият прием чрез добавки може да причини храносмилателни оплаквания. При наследствена хемохроматоза обсъдете добавките с лекар, тъй като витамин C увеличава усвояването на желязо.',
+      title: 'Може ли витамин C да забави стареенето на имунната система?',
+      summary: 'По-възрастните маймуни, които приемат витамин C, имат повече клетки, от които могат да се развият B- и T-клетки. Те помагат на организма да се бори с инфекции.',
+      findings: 'Учените разделят по-възрастни женски маймуни на група с прием на витамин C и контролна група, която получава вода. След това сравняват костния им мозък. При прием на витамин C балансът на кръвотворните клетки е по-близък до този при по-млади маймуни. Оценката за четири години идва от модел, който изчислява възрастта на клетките според това кои гени са активни. Остава отворен въпросът дали допълнителният прием при хора помага срещу инфекции или подобрява отговора към ваксини с напредването на възрастта.',
+      action: 'Витамин C е необходим за нормалната работа на имунната система. Ако рядко ядете храни, богати на него, вижте какво получавате с храната, преди да купите добавка. Чушките, портокалите и ягодите са добри източници.',
+      safety: 'Високите дози могат да причинят стомашен дискомфорт. Ако имате заболяване с натрупване на желязо, например хемохроматоза, обсъдете евентуалния прием на добавка с медицински специалист.',
     },
   },
   {
     id: 'nad-precursors', section: 'research', evidence: 'human', updatedOn: '2026-12-27',
     sourceIds: ['nr', 'nadFunction'],
     en: {
-      title: 'NAD⁺ precursors, including NR and NMN',
+      title: 'Can NAD⁺ precursors help you stay strong?',
       summary: 'Raising a molecule measured in blood and improving physical function are different outcomes.',
       findings: 'NAD⁺ helps cells convert nutrients into energy. A short randomized trial of nicotinamide riboside (NR) in middle-aged and older adults found an increase in blood NAD⁺. A systematic review covering trials of NR and nicotinamide mononucleotide (NMN) found no consistent improvement in muscle strength or physical function. A benefit for human lifespan remains unestablished.',
       action: 'When reading a product claim, check which precursor was tested and whether the study measured the outcome you care about, such as walking ability or strength.',
       safety: 'Short trials provide limited information about long-term safety. Discuss the exact product with a clinician or pharmacist if you are considering it.',
     },
     bg: {
-      title: 'Прекурсори на NAD⁺, включително NR и NMN',
+      title: 'Помагат ли прекурсорите на NAD⁺ за запазване на силата?',
       summary: 'Повишаването на нивото на дадена молекула в кръвта и подобряването на физическите способности са различни резултати.',
       findings: 'NAD⁺ участва в процесите, чрез които клетките получават енергия от хранителните вещества. Кратко рандомизирано изпитване с никотинамид рибозид (NR) при хора на средна и напреднала възраст установява повишение на NAD⁺ в кръвта. Систематичен преглед на изпитвания с NR и никотинамид мононуклеотид (NMN) не намира последователно подобрение на мускулната сила или физическите способности. Полза за продължителността на живота при хората остава недоказана.',
       action: 'Когато четете твърдение за продукт, вижте кой прекурсор е изследван и дали учените са измерили резултата, който ви интересува, например способност за ходене или сила.',
@@ -137,14 +165,14 @@ export const articles = [
     id: 'green-tea', section: 'research', evidence: 'observational', updatedOn: '2026-12-27',
     sourceIds: ['teaCohort', 'teaSafety'],
     en: {
-      title: 'Green tea and green tea extract',
+      title: 'What can green tea tell us about heart health?',
       summary: 'Brewed tea and concentrated extracts have different evidence and safety considerations.',
       findings: 'In the Ohsaki study, adults in Japan who reported drinking more green tea had lower overall and cardiovascular mortality during follow-up. This was an observational study of tea as a drink. Differences in habits or health could partly explain the association. It does not show that extract capsules prolong life.',
       action: 'If you enjoy green tea, consider it an ordinary beverage. Check whether a headline is about brewed tea, an enriched drink or a concentrated extract before applying it to a product.',
       safety: 'Uncommon cases of liver injury have been reported, mostly with extracts in tablets or capsules. Green tea products can also interact with some medicines. Ask a pharmacist about the specific product and your medication list.',
     },
     bg: {
-      title: 'Зелен чай и екстракт от зелен чай',
+      title: 'Какво показват данните за зеления чай и здравето на сърцето?',
       summary: 'За чая като напитка и концентрираните екстракти има различни данни за ефектите и безопасността.',
       findings: 'В проучването Ohsaki при възрастни в Япония хората, които съобщават, че пият повече зелен чай, имат по-ниска обща и сърдечносъдова смъртност през периода на проследяване. Проучването е наблюдателно и разглежда чая като напитка. Разлики в навиците или здравето могат отчасти да обяснят връзката. Проучването не показва, че капсулите с екстракт удължават живота.',
       action: 'Ако обичате зелен чай, приемайте го като обикновена напитка. Когато четете за даден ефект, проверете дали изследването е за запарен чай, обогатена напитка или концентриран екстракт.',
@@ -155,14 +183,14 @@ export const articles = [
     id: 'resveratrol', section: 'research', evidence: 'human', updatedOn: '2026-12-27',
     sourceIds: ['resveratrol'],
     en: {
-      title: 'What resveratrol trials measured',
+      title: 'Could resveratrol support thinking skills as we age?',
       summary: 'Human studies report mixed results for specific health measures. A lifespan benefit has yet to be demonstrated.',
       findings: 'A review of randomized trials in older adults found some promising signals on cognitive measures in specific groups. In the reviewed trials among older adults with diabetes or peripheral artery disease, resveratrol was no more effective than placebo. The trials studied those health measures and conditions, rather than how long people lived.',
       action: 'Ask which outcome a claim refers to and whether the study included people like you. A short-term change on a test is a starting point for research.',
       safety: 'The available studies provide limited guidance about long-term use. If you are considering a supplement, show the product and your medication list to a clinician or pharmacist.',
     },
     bg: {
-      title: 'Какво измерват изпитванията с ресвератрол',
+      title: 'Може ли ресвератролът да подпомогне мисловните способности с възрастта?',
       summary: 'Изследванията при хора дават смесени резултати за конкретни здравни показатели. Полза за продължителността на живота все още не е доказана.',
       findings: 'Преглед на рандомизирани изпитвания при хора в напреднала възраст отчита някои обещаващи резултати за познавателните способности в отделни групи. В разгледаните изпитвания при възрастни хора с диабет или периферна артериална болест ресвератролът не показва предимство пред плацебо. Изпитванията проследяват тези състояния и здравни показатели, а не продължителността на живота.',
       action: 'Проверете за какъв резултат се отнася твърдението и дали участниците имат сходни характеристики с вашите. Краткосрочна промяна в резултат от тест е отправна точка за допълнителни изследвания.',
@@ -173,14 +201,14 @@ export const articles = [
     id: 'vitamin-a-flu', section: 'research', evidence: 'safety', updatedOn: '2026-12-27',
     sourceIds: ['vitaminA', 'flu'],
     en: {
-      title: 'Vitamin A at the first signs of flu',
+      title: 'Does vitamin A help when the flu starts?',
       summary: 'Vitamin A supports normal immunity. Taking extra vitamin A when flu symptoms begin has no established benefit.',
       findings: 'Adequate vitamin A intake supports normal immune function. This does not establish that starting a supplement speeds recovery from influenza. For people at higher risk of flu complications, clinical guidance recommends prompt assessment and early antiviral treatment when indicated.',
       action: 'If you develop flu symptoms and are at higher risk of complications, contact a healthcare professional promptly about treatment options.',
       safety: 'Too much preformed vitamin A can be harmful and carries particular risks during pregnancy. Avoid self-treating flu with high-dose vitamin A.',
     },
     bg: {
-      title: 'Витамин A при първи признаци на грип',
+      title: 'Помага ли витамин A при първи признаци на грип?',
       summary: 'Витамин A подпомага нормалната функция на имунната система. Допълнителният прием при първи симптоми на грип няма установена полза.',
       findings: 'Достатъчният прием на витамин A е важен за нормалната имунна функция. От това не следва, че започването на добавка ускорява възстановяването от грип. При хора с по-висок риск от усложнения клиничните насоки препоръчват бърза консултация и ранно антивирусно лечение, когато е показано.',
       action: 'Ако имате симптоми на грип и сте с повишен риск от усложнения, потърсете навреме медицински специалист, за да обсъдите възможностите за лечение.',

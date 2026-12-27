@@ -1087,7 +1087,7 @@ document.addEventListener('click',async e=>{
  if(act==='back-screen'){goBack();return;}
  if(act==='longevity-home'){
   state.longevityId=undefined;
-  state.longevitySection='guides';
+  state.longevitySection='research';
   gotoRoot('longevity');
   return;
  }
@@ -1104,7 +1104,7 @@ document.addEventListener('click',async e=>{
   if(act==='longevity-article'&&!article)return;
   rememberReturn(b);
   state.longevityId=article?.id;
-  if(!article)state.longevitySection='guides';
+  if(!article)state.longevitySection='research';
   goto('longevity');
   return;
  }
