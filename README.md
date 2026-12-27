@@ -6,6 +6,8 @@ Mobile-friendly full-stack Site with Apple, Google and email-code sign-in, per-u
 
 Current priority: scientific content, design and core functionality. Payment activation is deferred. The private review release enables full report reading without payment through the server setting `REPORT_REVIEW_MODE=true`; this does not create orders or purchased entitlements, and is disabled whenever `PAYMENTS_ENABLED=true`.
 
+The [Longevity library](docs/LONGEVITY_LIBRARY.md) brings together practical guides and research articles in English and Bulgarian. Its catalogue records sources, safety information, editorial revisions and clinical review status.
+
 ## Scientific and editorial revision: 4 November 2026
 
 Content version `2026-11-04-science-v2` distinguishes two working assessments: a guidance-based health/lifestyle profile and blood-based clinical PhenoAge. Horvath, DNAm PhenoAge, GrimAge and DunedinPACE are explained as laboratory methods, with their different inputs and purposes. No questionnaire substitutes for methylation data. No clock is presented as an exact genetic age. The health questionnaire is not a validated age or disease-risk model.

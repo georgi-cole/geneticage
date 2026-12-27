@@ -13,7 +13,7 @@ ${launchMarkup}
   <aside class="app-sidebar" aria-label="Workspace sidebar">
     ${brand}
     <span class="rail-label">WORKSPACE</span>
-    <nav class="sidebar-nav" aria-label="Workspace navigation">${destinations}${accountDestination}${consultations?`<button class="workspace-link" data-action="consult" data-route="consult">${icon('consult')}<span>Consultation</span></button>`:''}</nav>
+    <nav class="sidebar-nav" aria-label="Workspace navigation">${destinations}<button class="workspace-link" data-action="longevity-home" data-route="longevity">${icon('science')}<span>Longevity</span></button>${accountDestination}${consultations?`<button class="workspace-link" data-action="consult" data-route="consult">${icon('consult')}<span>Consultation</span></button>`:''}</nav>
     <div class="sidebar-bottom"><button class="workspace-link" data-action="method">${icon('science')}<span>The science</span></button></div>
   </aside>
   <div class="workspace-body">

@@ -31,6 +31,7 @@ import {questionContext,questionDestination,questionNextLabel,renderQuestionnair
 import {sections,labs,validateLabs,assessClinical,validateQuestionnaire,profileMeasurementErrors,profileBmi,profileWaistRatio,EXCLUSIVE_ANSWERS,sampleAnswers,sampleLabs} from './model.mjs';
 import {references,clockComparison} from './evidence.mjs';
 import {birthYearAge} from './profile-age.mjs';
+import {longevityArticle,longevityFeature,longevitySource,renderLongevity,reportLongevityLink} from './longevity-ui.mjs';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state={...freshAssessment(),view:'home'},draftBackup=null;
 const parkedAssessments=new Map();
@@ -119,12 +120,12 @@ function dirty(){
 function announce(t){$('#live').textContent=t;}
 const arrow=' '+uiIcon('forward'),sampleBadge=()=>state.sample?'<div class="sample-badge">Illustrative sample data · Not a personal assessment'+(draftBackup?'<button class="text-link" data-action="restore-draft">Return to your assessment</button>':'')+'</div>':'';
 const accountLabels={history:'My assessments',saved:'Assessment history','report-history':'Saved reports',reports:'Reports',settings:'Account',data:'Saved data',about:'About',purchases:'Purchases',progress:'Progress'};
-const screenLabels={home:'Overview',consent:'Before you begin',questionnaire:'Health profile',review:'Review answers',heart:'Heart & Vascular',labs:'Blood results',results:'Your result',report:'Assessment report',consult:'Consultation',enquiry:'Enquiry preview'};
+const screenLabels={home:'Overview',consent:'Before you begin',questionnaire:'Health profile',review:'Review answers',heart:'Heart & Vascular',labs:'Blood results',results:'Your result',report:'Assessment report',consult:'Consultation',enquiry:'Enquiry preview',longevity:'Longevity'};
 const returnFields={
  account:['accountTab','libraryPage','showSampleTrends','trendSeries'],report:['reportTab','reportEdition'],results:['resultTab'],
  consent:['goal'],questionnaire:['goal','step','questionIndex'],review:['goal'],
  labs:['goal','labStep'],heart:['heartStep','heartReviewEdit','heartCompleteVascularAge','heartSpecialist'],
- system:['systemStep','systemMode','systemReviewField','systemReturnStep','systemBase'],
+ system:['systemStep','systemMode','systemReviewField','systemReturnStep','systemBase'],longevity:['longevityId'],
 };
 const navigationHistory=createNavigationHistory({
  read:historyPoint,
@@ -172,7 +173,7 @@ function historyPoint(){
  const keyParts={
   account:[state.accountTab],consent:[state.goal],questionnaire:[state.step,state.questionIndex],
   labs:[state.labStep],heart:[state.heartStep,state.heartReviewEdit],
-  system:[state.assessmentType,state.systemStep,state.systemMode],
+  system:[state.assessmentType,state.systemStep,state.systemMode],longevity:[state.longevityId],
  };
  const key=JSON.stringify([point.view,...(keyParts[point.view]||[])]);
  return {...point,key,parent:returnTrail.at(-1)?.entry,trail:[...returnTrail],draft:state,backup:draftBackup,overviewType};
@@ -270,7 +271,7 @@ function home(){
  const loadStatus=choice.saved&&!record?(snapshot?.failed?'error':'loading'):'';
  const presentation=overviewPresentation(record,{profileName:auth.profile?.name});
  if(choice.draft&&choice.draft!==state)presentation.action='open-overview-draft';
- return renderThemeHome(presentation,{choices,selected:choice.type,loadStatus,loadingTitle:choice.saved&&assessmentTitle(choice.saved),loadingSample:choice.saved?.sample===true});
+ return renderThemeHome(presentation,{choices,selected:choice.type,loadStatus,loadingTitle:choice.saved&&assessmentTitle(choice.saved),loadingSample:choice.saved?.sample===true,feature:longevityFeature()});
 }
 function renderOverview(){
  const focused=$('#overview-switch')===document.activeElement;
@@ -707,16 +708,19 @@ function render(){
  const {view}=state,main=$('#main');
  if(view==='report'||view==='results')restoreSavedStatus(state);
  document.body.dataset.view=view;
- const views={home,consent,questionnaire,review,labs:labForm,heart:heartForm,system:systemForm,results:result,report,consult:consultation,account:dashboard,enquiry:()=>enquiryDone(state.enquiry)};
+ const views={home,consent,questionnaire,review,labs:labForm,heart:heartForm,system:systemForm,results:result,report,consult:consultation,account:dashboard,enquiry:()=>enquiryDone(state.enquiry),longevity:()=>renderLongevity(state.longevityId)};
  main.innerHTML=(views[view]||home)();
  const screen=main.firstElementChild;
- if(['consent','review','results'].includes(view)||view==='report'&&screen?.matches('.report-workspace')){
+ if(['consent','review','results'].includes(view)||view==='report'&&screen?.matches('.report-workspace')||view==='longevity'&&returnTrail.length){
   screen?.insertAdjacentHTML('afterbegin',backButton('back-screen',returnLabel()));
+ }
+ if(view==='report'&&(!state.reportTab||state.reportTab==='summary')){
+  screen?.querySelector('.report-tabs')?.insertAdjacentHTML('afterend',reportLongevityLink(reportGoal(state)));
  }
  if(view==='consult')organizeConsultation();
  if(view==='consent')screen?.classList.add('app-screen','task-screen','consent-screen');
  decorateDirectionalSymbols(main);
- document.title=({home:'Your health workspace',account:state.accountTab==='reports'?'Reports':state.accountTab==='history'?'My assessments':'Your account',results:'Your assessment',heart:'Heart & Vascular',system:systemAssessment(state.assessmentType)?.title,report:'Your report',consult:'Consultation'}[view]||'Your assessment')+' — '+APP_NAME;
+ document.title=({home:'Your health workspace',account:state.accountTab==='reports'?'Reports':state.accountTab==='history'?'My assessments':'Your account',results:'Your assessment',heart:'Heart & Vascular',system:systemAssessment(state.assessmentType)?.title,report:'Your report',consult:'Consultation',longevity:'Longevity'}[view]||'Your assessment')+' — '+APP_NAME;
  language.refresh();
  resultMotion.refresh();
 }
@@ -1066,11 +1070,34 @@ function loadSample(type,opener,view='results'){
  goto(view);
 }
 document.addEventListener('click',async e=>{
+ const source=e.target.closest('a[data-longevity-source]');
+ if(NATIVE_APP&&source){
+  e.preventDefault();
+  const citation=longevitySource(source.dataset.longevitySource);
+  if(citation){
+   try{await globalThis.Capacitor.Plugins.Browser.open({url:citation.url});}
+   catch{modal('Could not open the source',`<p data-no-translate>${esc(citation.url)}</p><button class="btn" data-action="close">Close</button>`);}
+  }
+  return;
+ }
  if(e.target.matches('.overview-picker-overlay')){close();return;}
  const b=e.target.closest('[data-action]');if(!b)return;const act=b.dataset.action;e.preventDefault();
  if(navigationHistory.moving)return;
  if(state.view==='questionnaire')captureQuestion();else if(state.view==='labs')captureLabs();
  if(act==='back-screen'){goBack();return;}
+ if(act==='longevity-home'){
+  state.longevityId=undefined;
+  gotoRoot('longevity');
+  return;
+ }
+ if(act==='longevity'||act==='longevity-article'){
+  const article=longevityArticle(b.dataset.id);
+  if(act==='longevity-article'&&!article)return;
+  rememberReturn(b);
+  state.longevityId=article?.id;
+  goto('longevity');
+  return;
+ }
  if(act==='start-system'&&systemAssessment(b.dataset.type)){await action(b,()=>requestAssessment(b.dataset.type,false,b));return;}
  if(act==='start'||act==='start-labs'||act==='start-heart'){
   const goal=act==='start'?'profile':act==='start-labs'?'labs':HEART_ASSESSMENT;
