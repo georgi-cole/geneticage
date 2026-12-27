@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {test} from 'node:test';
-import {articles, featuredGuideId, longevityCategories, sources} from '../public/longevity/catalog.mjs';
+import {articles, featuredGuideId, freeBiohacks, longevityCategories, sources} from '../content/biohacks/catalog.mjs';
+import {articles as publicArticles} from '../public/longevity/catalog.mjs';
 
 test('longevity articles have stable IDs, bilingual copy, valid citations and truthful review metadata', () => {
   const ids = new Set(articles.map(article => article.id));
@@ -51,5 +52,24 @@ test('longevity articles have stable IDs, bilingual copy, valid citations and tr
     assert.ok(!parsed.username && !parsed.password);
     assert.match(label.en, /[a-z]/i);
     assert.match(label.bg, /[а-я]/i);
+  }
+});
+
+test('nine free studies have full public text and each locked card exposes only its teaser', () => {
+  for (const category of Object.keys(longevityCategories)) {
+    const cards = publicArticles.filter(item => item.category === category);
+    assert.ok(cards.length >= 10, category);
+    assert.deepEqual(cards.map(item => Boolean(item.locked)), cards.map((_, index) => index >= 3), category);
+    for (const card of cards) {
+      if (card.locked) {
+        assert.deepEqual(Object.keys(card.study), ['preview'], card.id);
+        assert.deepEqual(Object.keys(card.en), ['title'], card.id);
+        assert.deepEqual(Object.keys(card.bg), ['title'], card.id);
+        assert.equal(card.sourceIds, undefined, card.id);
+      } else {
+        assert.ok(freeBiohacks.has(card.id));
+        assert.ok(card.study.mechanism.length);
+      }
+    }
   }
 });

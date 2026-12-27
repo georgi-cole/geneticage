@@ -92,3 +92,32 @@ export const reportOrders = sqliteTable("report_orders", {
   index("report_orders_intent").on(table.paymentIntentId),
   uniqueIndex("report_orders_active").on(table.userId, table.assessmentId, table.liveMode).where(sql`${table.status} IN ('creating','open','processing','paid')`),
 ]);
+
+export const biohacksSubscriptions = sqliteTable("biohacks_subscriptions", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => profiles.userId, { onDelete: "cascade" }),
+  liveMode: integer("live_mode").notNull(),
+  priceId: text("price_id").notNull(),
+  status: text("status").notNull(),
+  sessionId: text("session_id"),
+  subscriptionId: text("subscription_id"),
+  customerId: text("customer_id"),
+  periodStart: integer("period_start"),
+  periodEnd: integer("period_end"),
+  verifyVersion: integer("verify_version").notNull().default(0),
+}, table => [
+  uniqueIndex("biohacks_subscriptions_session").on(table.sessionId),
+  uniqueIndex("biohacks_subscriptions_provider").on(table.subscriptionId),
+  index("biohacks_subscriptions_owner").on(table.userId, table.liveMode),
+  uniqueIndex("biohacks_subscriptions_active").on(table.userId, table.liveMode).where(sql`${table.status} IN ('pending','active','past_due')`),
+]);
+
+export const biohacksReportCredits = sqliteTable("biohacks_report_credits", {
+  userId: text("user_id").notNull().references(() => profiles.userId, { onDelete: "cascade" }),
+  assessmentId: text("assessment_id").notNull().references(() => assessments.id, { onDelete: "cascade" }),
+  liveMode: integer("live_mode").notNull(),
+  periodStart: integer("period_start").notNull(),
+}, table => [
+  uniqueIndex("biohacks_credits_period").on(table.userId, table.liveMode, table.periodStart),
+  uniqueIndex("biohacks_credits_assessment").on(table.userId, table.liveMode, table.assessmentId),
+]);

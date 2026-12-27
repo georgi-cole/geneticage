@@ -17,6 +17,7 @@ export const iconPaths=Object.freeze({
   consult:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2V11.5A8.5 8.5 0 0 1 10.5 3h2a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M7 9h9M7 13h6"/>',
   science:'<path d="M7 3c0 6 10 12 10 18M17 3c0 6-10 12-10 18M8 6h8M10 9h4M10 15h4M8 18h8"/>',
   shield:'<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
   diamond:'<path d="m12 3 9 7-9 11L3 10Z"/><path d="M3 10h18M8 6l4 15 4-15"/>',
   eclipse:'<path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/>',
   bionic:'<circle cx="7" cy="7" r="4"/><circle cx="17" cy="17" r="4"/><path d="m10 10 4 4"/>',

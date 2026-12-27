@@ -77,6 +77,16 @@ footer {display:none}
 .biohacks-story-text {display:grid;align-content:center;gap:7px;padding:clamp(12px,2.2vw,20px) 0 clamp(12px,2.2vw,20px) clamp(12px,2.2vw,20px)}
 .biohacks-story-text strong {font-size:clamp(15px,2.1vw,19px);font-weight:710;line-height:1.16;letter-spacing:-.02em}
 .biohacks-story-text > span {color:var(--muted);font-size:13px;line-height:1.35}
+.biohacks-story-text .biohacks-lock-label {color:var(--accent);font-size:11px;font-weight:650}
+.biohacks-catalogue-heading {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 12px}
+.biohacks-catalogue-heading > button {color:var(--accent)}
+.biohacks-membership {display:grid;align-content:start;gap:12px}
+.biohacks-price {display:flex;align-items:baseline;gap:5px;color:var(--muted)}
+.biohacks-price strong {color:var(--ink);font-size:clamp(24px,6vw,36px);line-height:1.15;letter-spacing:-.03em}
+.biohacks-plan ul {display:grid;gap:10px;list-style:none;padding:0;margin:6px 0}
+.biohacks-plan li {display:flex;align-items:flex-start;gap:9px}
+.biohacks-plan li svg,.biohacks-study > svg {width:18px;height:18px;flex-shrink:0;color:var(--accent)}
+.biohacks-plan .biohacks-credit {color:var(--accent);font-weight:650}
 .biohacks-story > svg {position:absolute;right:10px;bottom:10px;width:19px;height:19px;padding:2px;color:var(--accent);background:color-mix(in srgb,var(--paper) 80%,transparent);border-radius:50%}
 .biohacks-study-art {display:grid;place-items:center;min-width:0;--biohacks-contact-x:50%;--biohacks-contact-y:90%}
 .biohacks-study-art[data-artwork=nad-precursors] {--biohacks-contact-x:34%;--biohacks-contact-y:82%}

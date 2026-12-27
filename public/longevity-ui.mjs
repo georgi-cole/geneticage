@@ -1,5 +1,6 @@
 import {escapeHTML as esc, uiIcon} from './ui-components.mjs';
 import {articles, defaultLongevityCategory, featuredGuideId, longevityCategories, sources} from './longevity/catalog.mjs';
+import {BIOHACKS_AMOUNT, BIOHACKS_CURRENCY} from './longevity/plan.mjs';
 
 const topics = {
   movement: ['fitness', 'Movement & strength', 'copper'],
@@ -61,11 +62,12 @@ function studyArtwork(article) {
   </span>`;
 }
 
-function studyCard(article) {
-  return `<li><button class="biohacks-story" type="button" data-action="longevity-article" data-id="${esc(article.id)}">
-    <span class="biohacks-story-text"><strong>${articleText(article, 'title')}</strong>${localized(article.study.preview.summary)}</span>
+function studyCard(article, subscribed) {
+  const locked = article.locked && !subscribed;
+  return `<li><button class="biohacks-story" type="button" data-action="longevity-article" data-id="${esc(article.id)}"${locked ? ' data-locked="true"' : ''}>
+    <span class="biohacks-story-text">${locked ? '<span class="biohacks-lock-label">Plus · Locked</span>' : ''}<strong>${articleText(article, 'title')}</strong>${localized(article.study.preview.summary)}</span>
     ${studyArtwork(article)}
-    ${uiIcon('forward')}
+    ${uiIcon(locked ? 'lock' : 'forward')}
   </button></li>`;
 }
 
@@ -94,12 +96,12 @@ function featuredGuide(article) {
   </button>`;
 }
 
-function catalogue(section) {
+function catalogue(section, subscribed) {
   const category = Object.hasOwn(longevityCategories, section) ? section : defaultLongevityCategory;
   const items = articles.filter(article => article.category === category);
-  return `<header class="biohacks-heading">
-    <h1>Biohacks</h1>
-    <p>Research on aging and immunity</p>
+  return `<header class="biohacks-heading biohacks-catalogue-heading">
+    <div><h1>Biohacks</h1><p>Research on aging and immunity</p></div>
+    <button class="text-btn" type="button" data-action="membership">Biohacks Plus ${uiIcon('forward')}</button>
   </header>
   <div class="biohacks-switch" role="group" aria-label="Browse Biohacks">
     ${Object.entries(longevityCategories).map(([id, {label, icon}]) =>
@@ -107,10 +109,48 @@ function catalogue(section) {
   </div>
   <section id="biohacks-topics" class="biohacks-collection" aria-label="${longevityCategories[category].label}">
     ${items.length
-      ? `<ul class="biohacks-cards" data-section="research">${items.map(studyCard).join('')}</ul>`
+      ? `<ul class="biohacks-cards" data-section="research">${items.map(article => studyCard(article, subscribed)).join('')}</ul>`
       : '<p class="biohacks-empty">No studies in this category yet.</p>'}
   </section>
   <button class="text-btn biohacks-guides-link" type="button" data-action="longevity-guides"><span>Health basics</span>${uiIcon('forward')}</button>`;
+}
+
+const price = locale => new Intl.NumberFormat(locale, {style: 'currency', currency: BIOHACKS_CURRENCY.toUpperCase()}).format(BIOHACKS_AMOUNT / 100);
+
+export function renderMembership({topic, subscribed, pending, canManage, canCheckout, signedIn, native, preview, test, creditAvailable, message}) {
+  const article = longevityArticle(topic);
+  return `<div class="wrap app-screen longevity-screen biohacks-membership">
+    <header class="biohacks-takeaway${article ? ' biohacks-takeaway-illustrated' : ''}">
+      <div class="biohacks-takeaway-copy">
+        <div class="biohacks-study">${uiIcon(subscribed ? 'check' : 'lock')}${subscribed ? '<span>Active subscription</span>' : ''}</div>
+        <h1>Biohacks Plus</h1>
+        ${article ? `<p>${articleText(article, 'title')}</p>` : ''}
+        <div class="biohacks-price"><strong>${localized({en: price('en-IE'), bg: price('bg-BG')})}</strong><span> / month</span></div>
+      </div>
+      ${article ? studyArtwork(article) : ''}
+    </header>
+    <section class="biohacks-action biohacks-plan">
+      <h2>Included in your subscription</h2>
+      <ul>
+        <li>${uiIcon('check')}<span>Read every Biohack, including new articles as they are published.</span></li>
+        <li>${uiIcon('report')}<span>Unlock one full report per paid month at no extra charge.</span></li>
+      </ul>
+      <p>Report credits reset each billing month. Reports you unlock stay in your account.</p>
+      <p>Renews monthly until cancelled. Cancel in Manage subscription.</p>
+      ${message ? `<p role="status">${esc(message)}</p>` : ''}
+      ${subscribed && creditAvailable ? '<p class="biohacks-credit">1 report credit available</p>' : ''}
+      ${!subscribed && !canCheckout ? `<p>${preview ? 'Checkout is unavailable in this preview.' : native ? 'Subscription purchases are unavailable in this app.' : 'Subscriptions are currently unavailable.'}</p>` : ''}
+      ${test && canCheckout ? '<p>Test checkout · no real charge</p>' : ''}
+      <div class="actions">
+        ${subscribed && article ? `<button class="btn" type="button" data-action="longevity-article" data-id="${esc(article.id)}">Read this Biohack</button>` : ''}
+        ${subscribed && creditAvailable ? '<button class="btn secondary" type="button" data-action="membership-reports">Choose a saved report</button>' : ''}
+        ${!subscribed && canCheckout && !canManage ? `<button class="btn" type="button" data-action="${signedIn ? 'membership-checkout' : 'membership-signin'}">${signedIn ? pending ? 'Continue subscription checkout' : 'Subscribe monthly' : 'Sign in to subscribe'}</button>` : ''}
+        ${native && !signedIn ? '<button class="btn secondary" type="button" data-action="membership-signin">Sign in to access your subscription</button>' : ''}
+        ${canManage ? '<button class="btn secondary" type="button" data-action="membership-manage">Manage subscription</button>' : ''}
+        ${signedIn && !native && (subscribed || canCheckout || pending || canManage) ? '<button class="text-btn" type="button" data-action="membership-refresh">Check subscription status</button>' : ''}
+      </div>
+    </section>
+  </div>`;
 }
 
 function guideLibrary() {
@@ -184,9 +224,10 @@ function articleDetail(article) {
   </article>`;
 }
 
-export function renderLongevity(id, section = defaultLongevityCategory) {
-  const article = longevityArticle(id);
-  const content = article ? articleDetail(article) : section === 'guides' ? guideLibrary() : catalogue(section);
+export function renderLongevity(id, section = defaultLongevityCategory, {subscribed = false, memberArticle} = {}) {
+  const card = longevityArticle(id);
+  const article = card?.locked ? subscribed && memberArticle?.id === id && memberArticle : card;
+  const content = article ? articleDetail(article) : section === 'guides' ? guideLibrary() : catalogue(section, subscribed);
   return `<div class="wrap app-screen longevity-screen${article ? ' biohacks-article-screen' : ''}">
     ${content}
     ${disclaimerBlock()}

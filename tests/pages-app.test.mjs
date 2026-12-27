@@ -59,7 +59,9 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'supplements');
  assert.deepEqual([...document.querySelectorAll('.biohacks-story .biohacks-study-art img')].map(img=>img.closest('.biohacks-story').dataset.id),[
   'vitamin-c','nad-precursors','green-tea','resveratrol','vitamin-a-flu','creatine-strength',
+  'psyllium-ldl','zinc-cold','vitamin-d-autoimmunity','protein-strength',
  ]);
+ assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,7);
  assert.equal($('.biohacks-story').dataset.id,'vitamin-c');
  assert.match($('.biohacks-story .biohacks-story-text').textContent,/3½ to 4 years younger/);
  await click('.biohacks-story');
@@ -80,7 +82,9 @@ test('Pages runs the actual app without a backend, fake account or stored health
  await click('.biohacks-switch [data-section="food"]');
  assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),[
   'fermented-foods','earlier-dinner','potassium-salt','plant-variety','ultra-processed-foods',
+  'beans-ldl','olive-oil-heart','beetroot-pressure','blueberries-arteries','broccoli-air-pollution',
  ]);
+ assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,7);
  await click('.biohacks-story');
  assert.match($('.biohacks-takeaway h1').textContent,/19 inflammation markers/);
  assert.match($('.biohacks-action:last-of-type').textContent,/live-culture yogurt/);
@@ -94,6 +98,7 @@ test('Pages runs the actual app without a backend, fake account or stored health
   'balance-training','cycling-immune-aging','gum-health','zoster-vaccine','saline-nasal-spray',
   'post-meal-walk','daily-sunscreen','sauna-heart','caffeine-and-sleep','stair-exercise',
  ]);
+ assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,7);
  await click('.biohacks-story');
  assert.match($('.biohacks-findings dd').textContent,/24% fewer/);
  await click('.longevity-screen .task-back');
@@ -110,7 +115,6 @@ test('Pages runs the actual app without a backend, fake account or stored health
  for(const [id,result,method] of [
   ['nad-precursors','+17.6 m',/why the trial focused on the legs/i],
   ['green-tea','−4.1% LDL',/catechins such as EGCG/],
-  ['resveratrol','≈8% faster',/ultrasound/],
  ]){
   await click(`.biohacks-cards [data-id="${id}"]`);
   assert.ok($('.biohacks-takeaway .biohacks-study-art img').getAttribute('src').endsWith(`/assets/biohacks/${id}.webp`));
@@ -121,25 +125,17 @@ test('Pages runs the actual app without a backend, fake account or stored health
   await click('.longevity-screen .task-back');
  }
  await click('.biohacks-cards [data-id="vitamin-a-flu"]');
- assert.match($('.longevity-reading h1').textContent,/airways’ first line of defense/i);
- assert.deepEqual([...document.querySelectorAll('.biohacks-findings dd')].map(entry=>entry.textContent),['24 hours','72 hours']);
- assert.match($('.biohacks-action').textContent,/innate immunity/);
- await click('.biohacks-mechanism summary');
- assert.match($('.biohacks-mechanism[open]').textContent,/RIG-I/);
- assert.equal($('.biohacks-evidence').open,false);
- await click('.biohacks-evidence summary');
- assert.equal($('.biohacks-evidence').open,true);
- assert.match($('.biohacks-evidence[open]').textContent,/especially during pregnancy/);
- assert.match($('.longevity-reading').textContent,/Clinical review pending/);
- assert.ok($('.biohacks-evidence [href="https://pubmed.ncbi.nlm.nih.gov/9870916/"]'));
+ assert.equal($('.biohacks-membership h1').textContent,'Biohacks Plus');
+ assert.match($('.biohacks-membership').textContent,/airways’ first line of defense/i);
+ assert.match($('.biohacks-price').textContent,/€1\.99\s*\/ month/);
+ assert.match($('.biohacks-plan').textContent,/one full report per paid month/);
+ assert.match($('.biohacks-plan').textContent,/new articles as they are published/);
+ assert.match($('.biohacks-plan').textContent,/Checkout is unavailable in this preview/);
+ assert.equal($('.longevity-reading'),null);
+ assert.equal($('.biohacks-evidence'),null);
  await click('#language-toggle');
- assert.match($('.longevity-reading h1').textContent,/витамин A/i);
- assert.match($('.biohacks-mechanism[open]').textContent,/ретиноева киселина/);
- assert.equal($('.biohacks-findings h2').textContent,'Какво установи проучването');
- assert.equal($('.biohacks-evidence').open,true);
- await click('.longevity-disclaimer summary');
- assert.equal($('.longevity-disclaimer').open,true);
- assert.match($('.longevity-disclaimer').textContent,/клиничен генетик/);
+ assert.equal($('.biohacks-membership h1').textContent,'Биохакове Plus');
+ assert.match($('.biohacks-price').textContent,/1,99\s*€\s*\/ месец/);
  await click('.longevity-screen .task-back');
  assert.equal($('.longevity-screen h1').textContent,'Биохакове');
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'supplements');

@@ -94,7 +94,12 @@ function historyRows(history,reports=false,page=0){
  });
  return `<div class="record-list">${rows.join('')}</div>${libraryPager(slice.page,slice.pages)}`;
 }
-export function renderRecordLibrary({history=[],reports=false,page=0}){return `<div class="wrap app-screen account-subscreen">${backButton('account-tab',reports?'Reports':'My assessments',reports?'reports':'history')}${screenHeading('YOUR PRIVATE LIBRARY',reports?'Saved reports':'Assessment history',`${history.length} dated ${history.length===1?'record':'records'}`)}${historyRows(history,reports,page)}${!reports?'<button class="text-link" data-action="account-tab" data-tab="progress">View progress over time ↗</button>':''}</div>`;}
+export function renderRecordLibrary({history=[],reports=false,page=0,credit=false}){
+ const back=credit?backButton('back-screen','Biohacks Plus'):backButton('account-tab',reports?'Reports':'My assessments',reports?'reports':'history');
+ const heading=credit?screenHeading('BIOHACKS PLUS','Choose a saved report','Use this month’s credit to unlock a full report.'):screenHeading('YOUR PRIVATE LIBRARY',reports?'Saved reports':'Assessment history',`${history.length} dated ${history.length===1?'record':'records'}`);
+ const rows=credit&&!history.length?'<p>No locked reports in your account yet. Save an assessment to use your report credit.</p>':historyRows(history,reports,page);
+ return `<div class="wrap app-screen account-subscreen">${back}${heading}${rows}${!reports?'<button class="text-link" data-action="account-tab" data-tab="progress">View progress over time ↗</button>':''}</div>`;
+}
 function recordSummary(history,reports=false){
  const noun=reports?'report':'assessment';
  return `<button class="record-summary" data-action="account-tab" data-tab="${reports?'report-history':'saved'}"><span class="record-icon">${uiIcon(reports?'report':'pulse')}</span><span><strong>${history.length} saved ${noun}${history.length===1?'':'s'}</strong></span>${uiIcon('arrow')}</button>`;

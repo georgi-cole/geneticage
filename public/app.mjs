@@ -31,7 +31,7 @@ import {questionContext,questionDestination,questionNextLabel,renderQuestionnair
 import {sections,labs,validateLabs,assessClinical,validateQuestionnaire,profileMeasurementErrors,profileBmi,profileWaistRatio,EXCLUSIVE_ANSWERS,sampleAnswers,sampleLabs} from './model.mjs';
 import {references,clockComparison} from './evidence.mjs';
 import {birthYearAge} from './profile-age.mjs';
-import {longevityArticle,longevityFeature,longevitySource,renderLongevity,reportLongevityLink} from './longevity-ui.mjs';
+import {longevityArticle,longevityFeature,longevitySource,renderLongevity,renderMembership,reportLongevityLink} from './longevity-ui.mjs';
 import {defaultLongevityCategory,longevityCategories} from './longevity/catalog.mjs';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state={...freshAssessment(),view:'home'},draftBackup=null;
@@ -81,7 +81,9 @@ const resultMotion=initializeResultMotion();
 initializeLaunch();
 initializeLabFeedback({getState:()=>state});
 const today=()=>new Date().toLocaleDateString('en-CA');
-async function api(path,method='GET',data){if(PAGES_PREVIEW)throw new Error('Cloud services are unavailable in the GitHub Pages preview.');const csrf=auth.csrf;const response=await accountFetch(path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(10000),headers:method==='GET'?{}:{'Content-Type':'application/json','X-KQ-CSRF':csrf||''},...(data===undefined?{}:{body:JSON.stringify(data)})});let result;try{result=await response.json();}catch{throw new Error('Account storage could not be reached. Please try again.');}if(!response.ok){if(response.status===401&&auth.csrf===csrf){auth.authenticated=false;auth.profile=null;auth.history=[];auth.purchases=[];auth.reportReview=false;overviewSnapshots.clear();}throw new Error(result.error||'Your request could not be completed.');}return result;}
+const memberArticles=new Map();
+const activeMember=()=>Boolean(account()&&auth.membership?.active&&auth.membership.periodEnd>Date.now()/1000);
+async function api(path,method='GET',data){if(PAGES_PREVIEW)throw new Error('Cloud services are unavailable in the GitHub Pages preview.');const csrf=auth.csrf;const response=await accountFetch(path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(10000),headers:method==='GET'?{}:{'Content-Type':'application/json','X-KQ-CSRF':csrf||''},...(data===undefined?{}:{body:JSON.stringify(data)})});let result;try{result=await response.json();}catch{throw new Error('Account storage could not be reached. Please try again.');}if(!response.ok){if(response.status===401&&auth.csrf===csrf){auth.authenticated=false;auth.profile=null;auth.history=[];auth.purchases=[];auth.reportReview=false;auth.membership=null;memberArticles.clear();overviewSnapshots.clear();}throw Object.assign(new Error(result.error||'Your request could not be completed.'),{status:response.status});}return result;}
 let accountRefresh=null;
 async function refreshAccount(){
  if(PAGES_PREVIEW){auth.loading=false;auth.authenticated=false;auth.profile=null;auth.history=[];auth.purchases=[];auth.error='';auth.reportReview=true;nav();return;}
@@ -95,10 +97,13 @@ async function refreshAccount(){
    auth.providers=session?.providers||[];
    auth.reviewAccess=!!session?.reviewAccess;
    auth.emailSignIn=!!session?.emailSignIn;
+   auth.membership=null;auth.membershipCheckout=!!session?.membershipCheckout;memberArticles.clear();
    auth.authenticated=false;auth.profile=null;auth.history=[];auth.purchases=[];auth.csrf=null;auth.reportReview=false;auth.payments=session?.payments;overviewSnapshots.clear();return;
   }
   const session=await response.json();if(!response.ok)throw new Error(session.error||'Account storage is unavailable.');
+  if(auth.csrf!==session.csrf||!session.membership?.active)memberArticles.clear();
   if(auth.csrf!==session.csrf){auth.history=[];auth.purchases=[];overviewSnapshots.clear();}
+  auth.membership=session.membership;auth.membershipCheckout=!!session.membershipCheckout;
   auth.authenticated=true;auth.csrf=session.csrf;auth.reportReview=!!session.reportReview;auth.payments=session.payments;auth.profile=session.profile;auth.providers=session.providers||[];
   if(session.profile){const [history,purchases]=await Promise.allSettled([api('assessments'),NATIVE_APP?Promise.resolve({purchases:[]}):api('purchases')]);
    if(history.status==='fulfilled'){
@@ -109,7 +114,7 @@ async function refreshAccount(){
    if(purchases.status==='fulfilled')auth.purchases=purchases.value.purchases;else auth.purchaseError='Purchase status could not refresh. Please retry.';
   }else{auth.history=[];auth.purchases=[];}
  }catch(error){auth.error=error.name==='TimeoutError'?'The account connection took too long. Your current assessment is safe on this screen.':error.message;}
- finally{auth.loading=false;nav();if(state.view==='home'){renderOverview();void hydrateOverview();}}})().finally(()=>{accountRefresh=null;});
+ finally{auth.loading=false;nav();if(state.view==='home'){renderOverview();void hydrateOverview();}else if(['longevity','membership'].includes(state.view))render();}})().finally(()=>{accountRefresh=null;});
  return accountRefresh;
 }
 async function action(button,fn){if(button.disabled)return;button.disabled=true;button.setAttribute('aria-busy','true');try{await fn();}catch(error){modal('Your change was not completed.', '<p role="alert">'+esc(error.message)+'</p><p>Your current assessment is still on this page. Please retry after refreshing the account connection.</p><button class="btn" data-action="close">Close</button>');}finally{button.disabled=false;button.removeAttribute('aria-busy');}}
@@ -120,13 +125,13 @@ function dirty(){
 
 function announce(t){$('#live').textContent=t;}
 const arrow=' '+uiIcon('forward'),sampleBadge=()=>state.sample?'<div class="sample-badge">Illustrative sample data · Not a personal assessment'+(draftBackup?'<button class="text-link" data-action="restore-draft">Return to your assessment</button>':'')+'</div>':'';
-const accountLabels={history:'My assessments',saved:'Assessment history','report-history':'Saved reports',reports:'Reports',settings:'Account',data:'Saved data',about:'About',purchases:'Purchases',progress:'Progress'};
-const screenLabels={home:'Overview',consent:'Before you begin',questionnaire:'Health profile',review:'Review answers',heart:'Heart & Vascular',labs:'Blood results',results:'Your result',report:'Assessment report',consult:'Consultation',enquiry:'Enquiry preview',longevity:'Biohacks'};
+const accountLabels={history:'My assessments',saved:'Assessment history','report-history':'Saved reports','membership-reports':'Choose a saved report',reports:'Reports',settings:'Account',data:'Saved data',about:'About',purchases:'Purchases',progress:'Progress'};
+const screenLabels={home:'Overview',consent:'Before you begin',questionnaire:'Health profile',review:'Review answers',heart:'Heart & Vascular',labs:'Blood results',results:'Your result',report:'Assessment report',consult:'Consultation',enquiry:'Enquiry preview',longevity:'Biohacks',membership:'Biohacks Plus'};
 const returnFields={
  account:['accountTab','libraryPage','showSampleTrends','trendSeries'],report:['reportTab','reportEdition'],results:['resultTab'],
  consent:['goal'],questionnaire:['goal','step','questionIndex'],review:['goal'],
  labs:['goal','labStep'],heart:['heartStep','heartReviewEdit','heartCompleteVascularAge','heartSpecialist'],
- system:['systemStep','systemMode','systemReviewField','systemReturnStep','systemBase'],longevity:['longevityId','longevitySection'],
+ system:['systemStep','systemMode','systemReviewField','systemReturnStep','systemBase'],longevity:['longevityId','longevitySection'],membership:['membershipTopic','membershipMessage'],
 };
 const navigationHistory=createNavigationHistory({
  read:historyPoint,
@@ -146,7 +151,7 @@ function nav(){
  $('#account-nav')?.setAttribute('aria-label',account()?'My account':'Account');
  const labels={...screenLabels,consent:'New assessment',system:systemAssessment(state.assessmentType)?.title};
  $('#workspace-current').textContent=state.view==='account'?(accountLabels[state.accountTab]||'Account'):(labels[state.view]||'Overview');
- const route=state.view==='account'?(['history','saved','reports','report-history','progress'].includes(state.accountTab)?(['reports','report-history'].includes(state.accountTab)?'reports':'history'):'settings'):state.view==='report'?'reports':['consent','questionnaire','review','labs','heart','system'].includes(state.view)?'history':state.view==='results'?'home':state.view;
+ const route=state.view==='account'?(['history','saved','reports','report-history','membership-reports','progress'].includes(state.accountTab)?(['reports','report-history','membership-reports'].includes(state.accountTab)?'reports':'history'):'settings'):state.view==='report'?'reports':['consent','questionnaire','review','labs','heart','system'].includes(state.view)?'history':state.view==='results'?'home':state.view==='membership'?'longevity':state.view;
  document.querySelectorAll('.workspace-link[data-route]').forEach(link=>{if(link.dataset.route===route)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
 }
 function goto(view,scrollTop=0,{track=true,...options}={}){
@@ -160,6 +165,38 @@ function goto(view,scrollTop=0,{track=true,...options}={}){
  if(view==='home')void hydrateOverview();
 }
 function gotoRoot(view,options){returnTrail.length=0;goto(view,0,options);}
+function showMembership(opener, topic) {
+ rememberReturn(opener);
+ state.membershipTopic=topic;
+ state.membershipMessage='';
+ goto('membership');
+}
+function membershipScreen(){
+ return renderMembership({
+  topic:state.membershipTopic, subscribed:activeMember(), pending:auth.membership?.pending,
+  creditAvailable:!NATIVE_APP&&auth.membership?.creditAvailable, signedIn:!!account(), canManage:!NATIVE_APP&&auth.membership?.canManage,
+  canCheckout:!NATIVE_APP&&!PAGES_PREVIEW&&auth.membershipCheckout, test:auth.payments?.mode==='test',
+  preview:PAGES_PREVIEW,native:NATIVE_APP,message:state.membershipMessage,
+ });
+}
+function goToStripe(url,host){
+ const parsed=new URL(url);
+ if(parsed.protocol!=='https:'||parsed.hostname!==host)throw Error('Could not open secure checkout.');
+ location.assign(parsed.href);
+}
+async function membershipReturn(){
+ if(PAGES_PREVIEW||NATIVE_APP||location.hash!=='#biohacks-plus')return;
+ const url=new URL(location.href),completed=url.searchParams.get('biohacks')==='complete';
+ url.searchParams.delete('biohacks');url.hash='';
+ history.replaceState(history.state,'',url);
+ state.longevityId=undefined;state.longevitySection=defaultLongevityCategory;
+ gotoRoot('longevity',{replace:true});
+ showMembership();
+ if(!completed||!account())return;
+ try{auth.membership=(await api('biohacks/refresh','POST',{})).membership;state.membershipMessage=activeMember()?'Your subscription is active.':'Confirmation is pending. Check subscription status in a moment.';}
+ catch{state.membershipMessage='Confirmation is pending. Check subscription status in a moment.';}
+ if(state.view==='membership')render();
+}
 function returnPoint(opener,{restore='',editStep=''}={}){
  const view=state.view;
  const position=Object.fromEntries((returnFields[view]||[]).map(key=>[key,state[key]]));
@@ -174,7 +211,7 @@ function historyPoint(){
  const keyParts={
   account:[state.accountTab],consent:[state.goal],questionnaire:[state.step,state.questionIndex],
   labs:[state.labStep],heart:[state.heartStep,state.heartReviewEdit],
-  system:[state.assessmentType,state.systemStep,state.systemMode],longevity:[state.longevityId,state.longevitySection==='guides'],
+  system:[state.assessmentType,state.systemStep,state.systemMode],longevity:[state.longevityId,state.longevitySection==='guides'],membership:[state.membershipTopic],
  };
  const key=JSON.stringify([point.view,...(keyParts[point.view]||[])]);
  return {...point,key,parent:returnTrail.at(-1)?.entry,trail:[...returnTrail],draft:state,backup:draftBackup,overviewType};
@@ -454,6 +491,7 @@ async function checkout(id,opener){
  modal('Full report',reportOffer({
   assessment:assessmentTitle(record),price:auth.payments?.label,sample:record.sample,review:betaReportAccess(),
   purchased:!!(record.unlocked||record.access?.purchased||record.savedReport?.full),canPurchase:webReportCheckout(),
+  canRedeem:!NATIVE_APP&&!record.sample&&activeMember()&&auth.membership.creditAvailable,
   needsSave:!record.saved,test:auth.payments?.mode==='test',recordId:id||'',readiness:reportReadiness(assessment,profile),
  }));
  offeredProfiles.set($('.report-offer'),profile);
@@ -528,6 +566,7 @@ function afterSignIn(){
  signIn={};
  close();
  if(state.pendingSave){state.pendingSave=false;save();}
+ else if(state.view==='membership')render();
  else{
   state.accountTab='settings';
   gotoRoot('account',{replace:true});
@@ -547,8 +586,9 @@ function handleSignInReturn(){
 }
 function clearAccountState(){
  forgetNativeAccount();
+ memberArticles.clear();
  signIn={};
- auth={...auth,authenticated:false,csrf:null,profile:null,history:[],purchases:[],reportReview:false,payments:{enabled:false,label:'US$7.99'}};
+ auth={...auth,authenticated:false,csrf:null,profile:null,history:[],purchases:[],reportReview:false,membership:null,payments:{enabled:false,label:'US$7.99'}};
  overviewType='';overviewSnapshots.clear();
  draftBackup=null;parkedAssessments.clear();returnTrail.length=0;navigationHistory.clear();state=freshAssessment();
 }
@@ -601,6 +641,10 @@ function dashboard(){
  const profileAssessment=!independentAssessment(state);
  const currentRecordId=auth.history.some(record=>record.id===state.saveId)?state.saveId:'';
  const common={profile:auth.profile,history:auth.history,authenticated:auth.authenticated,loading:auth.loading,error:auth.error||auth.collectionsError||'',page:state.libraryPage||0,pagesPreview:PAGES_PREVIEW,currentRecordId};
+ if(state.accountTab==='membership-reports'){
+  const eligible=auth.history.filter(record=>!record.sample&&!record.unlocked);
+  return renderRecordLibrary({...common,history:eligible,reports:true,credit:true});
+ }
  if(state.accountTab==='saved'||state.accountTab==='report-history')return renderRecordLibrary({...common,reports:state.accountTab==='report-history'});
  if(state.accountTab==='history'){
   const heartDraft=isHeartAssessment(state)?progress.hasData:assessmentProgress(parkedAssessments.get(HEART_ASSESSMENT)||{}).hasData;
@@ -709,10 +753,10 @@ function render(){
  const {view}=state,main=$('#main');
  if(view==='report'||view==='results')restoreSavedStatus(state);
  document.body.dataset.view=view;
- const views={home,consent,questionnaire,review,labs:labForm,heart:heartForm,system:systemForm,results:result,report,consult:consultation,account:dashboard,enquiry:()=>enquiryDone(state.enquiry),longevity:()=>renderLongevity(state.longevityId,state.longevitySection)};
+ const views={home,consent,questionnaire,review,labs:labForm,heart:heartForm,system:systemForm,results:result,report,consult:consultation,account:dashboard,enquiry:()=>enquiryDone(state.enquiry),longevity:()=>renderLongevity(state.longevityId,state.longevitySection,{subscribed:activeMember(),memberArticle:memberArticles.get(state.longevityId)}),membership:membershipScreen};
  main.innerHTML=(views[view]||home)();
  const screen=main.firstElementChild;
- if(['consent','review','results'].includes(view)||view==='report'&&screen?.matches('.report-workspace')||view==='longevity'&&returnTrail.length){
+ if(['consent','review','results'].includes(view)||view==='report'&&screen?.matches('.report-workspace')||['longevity','membership'].includes(view)&&returnTrail.length){
   screen?.insertAdjacentHTML('afterbegin',backButton('back-screen',returnLabel()));
  }
  if(view==='report'&&(!state.reportTab||state.reportTab==='summary')){
@@ -721,7 +765,7 @@ function render(){
  if(view==='consult')organizeConsultation();
  if(view==='consent')screen?.classList.add('app-screen','task-screen','consent-screen');
  decorateDirectionalSymbols(main);
- document.title=({home:'Your health workspace',account:state.accountTab==='reports'?'Reports':state.accountTab==='history'?'My assessments':'Your account',results:'Your assessment',heart:'Heart & Vascular',system:systemAssessment(state.assessmentType)?.title,report:'Your report',consult:'Consultation',longevity:'Biohacks'}[view]||'Your assessment')+' — '+APP_NAME;
+ document.title=({home:'Your health workspace',account:state.accountTab==='reports'?'Reports':state.accountTab==='history'?'My assessments':'Your account',results:'Your assessment',heart:'Heart & Vascular',system:systemAssessment(state.assessmentType)?.title,report:'Your report',consult:'Consultation',longevity:'Biohacks',membership:'Biohacks Plus'}[view]||'Your assessment')+' — '+APP_NAME;
  language.refresh();
  resultMotion.refresh();
 }
@@ -1086,6 +1130,25 @@ document.addEventListener('click',async e=>{
  if(navigationHistory.moving)return;
  if(state.view==='questionnaire')captureQuestion();else if(state.view==='labs')captureLabs();
  if(act==='back-screen'){goBack();return;}
+ if(act==='membership'){showMembership(b);return;}
+ if(act==='membership-signin'){signup();return;}
+ if(act==='membership-reports'){
+  rememberReturn(b);state.accountTab='membership-reports';state.libraryPage=0;goto('account');return;
+ }
+ if(act==='membership-refresh'&&!NATIVE_APP&&account()){
+  await action(b,async()=>{
+   auth.membership=(await api('biohacks/refresh','POST',{})).membership;
+   if(!activeMember())memberArticles.clear();
+   if(state.view==='membership'){state.membershipMessage=activeMember()?'Your subscription is active.':'No active subscription yet.';render();}
+  });
+  return;
+ }
+ if(act==='membership-checkout'&&!NATIVE_APP&&account()&&auth.membershipCheckout){
+  await action(b,async()=>goToStripe((await api('biohacks/checkout','POST',{confirm:true})).url,'checkout.stripe.com'));return;
+ }
+ if(act==='membership-manage'&&!NATIVE_APP&&account()){
+  await action(b,async()=>goToStripe((await api('biohacks/manage','POST',{})).url,'billing.stripe.com'));return;
+ }
  if(act==='longevity-home'){
   state.longevityId=undefined;
   state.longevitySection=defaultLongevityCategory;
@@ -1103,6 +1166,24 @@ document.addEventListener('click',async e=>{
  if(act==='longevity'||act==='longevity-article'||act==='longevity-guides'){
   const article=longevityArticle(b.dataset.id);
   if(act==='longevity-article'&&!article)return;
+  if(article?.locked&&!activeMember()){showMembership(b,article.id);return;}
+  if(article?.locked){
+   const owner=auth.csrf,entry=navigationHistory.position;
+   let loaded=false;
+   await action(b,async()=>{
+    try{
+     const {article:full}=await api('biohacks/article/'+article.id);
+     if(owner===auth.csrf&&entry===navigationHistory.position&&full?.id===article.id&&full?.study?.measures){
+      memberArticles.set(article.id,full);loaded=true;
+     }
+    }catch(error){
+     if(![401,403].includes(error.status))throw error;
+     auth.membership=null;memberArticles.clear();
+     if(entry===navigationHistory.position)showMembership(b,article.id);
+    }
+   });
+   if(!loaded)return;
+  }
   rememberReturn(b);
   state.longevityId=article?.id;
   if(!article)state.longevitySection=act==='longevity-guides'?'guides':defaultLongevityCategory;
@@ -1354,12 +1435,28 @@ document.addEventListener('click',async e=>{
   });
   return;
  }
- if(act==='save-before-checkout'&&webReportCheckout()){
+ if(act==='save-before-checkout'&&webReportCheckout()||act==='save-for-credit'&&activeMember()&&auth.membership.creditAvailable){
   if(!account()){state.pendingSave=true;signup();return;}
   await action(b,async()=>{
    const draft=state;
    await persistAssessment();
    if(state===draft){render();await checkout();}
+  });
+  return;
+ }
+ if(act==='redeem-report-credit'&&!NATIVE_APP&&activeMember()){
+  const id=b.dataset.id||state.saveId;
+  if(!id)return;
+  const profile=offeredProfiles.get(b.closest('.report-offer'));
+  const origin=returnPoint(b,{restore:'saved'}),owner=auth.csrf;
+  await action(b,async()=>{
+   const result=await api('biohacks/redeem','POST',{assessmentId:id});
+   if(auth.csrf!==owner)return;
+   auth.membership=result.membership;
+   await refreshAccount();
+   if(navigationHistory.position!==origin.entry)return;
+   close();
+   await openSaved(id,'report',origin,{full:true,profile});
   });
   return;
  }
@@ -1638,6 +1735,7 @@ refreshAccount().then(async()=>{
  else if(['account','report','results'].includes(state.view))render();
  handleSignInReturn();
  await paymentReturn();
+ await membershipReturn();
 });
 window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
 window.addEventListener('storage',event=>{
