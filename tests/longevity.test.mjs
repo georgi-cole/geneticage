@@ -51,6 +51,13 @@ test('longevity articles have stable IDs, bilingual copy, valid citations and tr
       for (const {title, body} of article.study.mechanism) {
         assert.ok(title.en.trim() && title.bg.trim() && body.en.trim() && body.bg.trim(), article.id);
       }
+      assert.ok(article.researchProtocol.length, article.id);
+      for (const {title, body, sourceIds} of article.researchProtocol) {
+        assert.match(title.en + body.en, /[a-z]/i, article.id);
+        assert.match(title.bg + body.bg, /[а-я]/i, article.id);
+        assert.ok(sourceIds.length, article.id);
+        assert.ok(sourceIds.every(id => article.sourceIds.includes(id)), article.id);
+      }
     }
     assert.ok(article.sourceIds.length, article.id);
     for (const id of article.sourceIds) assert.ok(Object.hasOwn(sources, id), `${article.id}: missing source ${id}`);
@@ -75,9 +82,11 @@ test('nine free studies have full public text and each locked card exposes only 
         assert.deepEqual(Object.keys(card.en), ['title'], card.id);
         assert.deepEqual(Object.keys(card.bg), ['title'], card.id);
         assert.equal(card.sourceIds, undefined, card.id);
+        assert.equal(card.researchProtocol, undefined, card.id);
       } else {
         assert.ok(freeBiohacks.has(card.id));
         assert.ok(card.study.mechanism.length);
+        assert.ok(card.researchProtocol.length);
       }
     }
   }

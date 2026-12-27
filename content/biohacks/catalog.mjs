@@ -16,6 +16,20 @@ const source = (url, en, bg) => ({url, label: {en, bg}});
 
 export const sources = {
   ...healthBasicsSources,
+  vitaminCEfsa: source('https://doi.org/10.2903/j.efsa.2013.3418', 'EFSA · Dietary reference values for vitamin C', 'EFSA · Референтен прием на витамин C'),
+  vitaminAEfsa: source('https://www.efsa.europa.eu/en/press/news/150305', 'EFSA · Adult dietary reference intakes for vitamin A', 'EFSA · Референтен прием на витамин A при възрастни'),
+  teaEuLimit: source('https://eur-lex.europa.eu/eli/reg/2022/2340/oj', 'European Union · EGCG limits for green tea extract', 'Европейски съюз · Ограничения за EGCG в екстракта от зелен чай'),
+  creatineCognitionTrial: source('https://pubmed.ncbi.nlm.nih.gov/37968687/', 'Sandkühler and colleagues · Creatine and cognitive performance', 'Sandkühler и съавтори · Креатин и мисловни способности'),
+  creatineFiveGramTrial: source('https://pubmed.ncbi.nlm.nih.gov/23053133/', 'Randomized trial · Creatine and everyday movements in older women', 'Рандомизирано изпитване · Креатин и ежедневни движения при по-възрастни жени'),
+  creatineCognitionReview: source('https://pubmed.ncbi.nlm.nih.gov/39070254/', 'Xu and colleagues · Creatine and cognition review', 'Xu и съавтори · Преглед за креатина и мисловните способности'),
+  creatineEfsa: source('https://doi.org/10.2903/j.efsa.2024.9100', 'EFSA · Assessment of the creatine cognition claim', 'EFSA · Оценка на данните за креатина и мисловните способности'),
+  creatineSleepTrial: source('https://pubmed.ncbi.nlm.nih.gov/42075005/', 'Gordji-Nejad and colleagues · Creatine during sleep deprivation', 'Gordji-Nejad и съавтори · Креатин при недоспиване'),
+  proteinEfsa: source('https://www.efsa.europa.eu/en/press/news/120209', 'EFSA · Population reference intake for protein', 'EFSA · Референтен прием на протеин'),
+  pulseUpdate: source('https://doi.org/10.1161/JAHA.125.046659', 'Journal of the American Heart Association · 2026 review of 38 pulse trials', 'Journal of the American Heart Association · Преглед от 2026 г. на 38 изпитвания с бобови храни'),
+  fallsGuideline: source('https://doi.org/10.1093/ageing/afac205', 'World guidelines · Falls prevention for older adults', 'Световни насоки · Предотвратяване на падания при възрастни хора'),
+  sunscreenCancerTrial: source('https://pubmed.ncbi.nlm.nih.gov/10475183/', 'Green and colleagues · Daily sunscreen and skin cancer', 'Green и съавтори · Ежедневна слънцезащита и рак на кожата'),
+  beetrootReview: source('https://pubmed.ncbi.nlm.nih.gov/39069465/', '2024 review · Beetroot juice and hypertension', 'Преглед от 2024 г. · Сок от цвекло и хипертония'),
+  vitaminDEfsa: source('https://doi.org/10.2903/j.efsa.2016.4547', 'EFSA · Dietary reference values for vitamin D', 'EFSA · Референтен прием на витамин D'),
   creatineStrengthUpdate: source('https://pubmed.ncbi.nlm.nih.gov/42712402/', '2026 systematic review · Creatine with resistance training in older adults', 'Систематичен преглед от 2026 г. · Креатин при силови тренировки в по-напреднала възраст'),
   ...newSources,
   activity: source(existingUrl('activity'), 'WHO · Physical activity recommendations', 'СЗО · Препоръки за физическа активност'),
@@ -58,6 +72,7 @@ export const sources = {
   saltStrokeTrial: source('https://pubmed.ncbi.nlm.nih.gov/34459569/', 'Neal and colleagues · Salt Substitute and Stroke Study', 'Neal и съавтори · Изпитване на заместител на солта и риска от инсулт'),
   whoSalt: source('https://www.ncbi.nlm.nih.gov/books/NBK612027/', 'WHO · Lower-sodium salt substitutes and suitability', 'СЗО · Заместители на солта с по-малко натрий и за кого са подходящи'),
   plantDiversityStudy: source('https://doi.org/10.1128/mSystems.00031-18', 'McDonald and colleagues · American Gut microbiome study', 'McDonald и съавтори · Изследване на микробиома American Gut'),
+  healthyAgingDiet: source('https://doi.org/10.1038/s41591-025-03570-5', 'Nature Medicine · Food patterns and healthy aging over 30 years', 'Nature Medicine · Начини на хранене и здравословно стареене за 30 години'),
   spectorPlantInterview: source('https://stevenbartlett.com/doac/episodes/tim-spector-gut-brain/', 'Tim Spector · The Diary Of A CEO, plant variety at 30:34', 'Tim Spector · The Diary Of A CEO, разнообразие на растителните храни от 30:34'),
   hallProcessingTrial: source('https://pubmed.ncbi.nlm.nih.gov/31105044/', 'Hall and colleagues · NIH ultra-processed food trial', 'Hall и съавтори · Изпитване на NIH с ултрапреработени храни'),
   processingFollowup: source('https://pubmed.ncbi.nlm.nih.gov/40760353/', 'Dicken and colleagues · Eight-week study of food processing', 'Dicken и съавтори · Осемседмично изпитване за степента на преработка на храната'),
@@ -95,8 +110,26 @@ export const defaultLongevityCategory = 'supplements';
 export const articles = [
   ...healthBasics,
   {
-    id: 'vitamin-c', section: 'research', category: 'supplements', evidence: 'primate', updatedOn: '2026-12-27',
-    sourceIds: ['vitaminCPrimate', 'vitaminCAgeEstimates', 'vitaminC'],
+    id: 'vitamin-c', section: 'research', category: 'supplements', evidence: 'primate', updatedOn: '2026-12-28',
+    sourceIds: ['vitaminCPrimate', 'vitaminCAgeEstimates', 'vitaminC', 'vitaminCEfsa'],
+    researchProtocol: [
+      {
+        title: {en: 'Primate study', bg: 'Проучване при примати'},
+        body: {
+          en: 'Older macaques received 30 mg/kg of vitamin C daily for 40 months. A human dose for this immune-aging effect has yet to be established.',
+          bg: 'По-възрастни макаци получават 30 мг/кг витамин C дневно в продължение на 40 месеца. Дозата за подобен ефект върху стареенето на имунитета при хора остава неизвестна.',
+        },
+        sourceIds: ['vitaminCPrimate'],
+      },
+      {
+        title: {en: 'Adult dietary reference', bg: 'Референтен хранителен прием за възрастни'},
+        body: {
+          en: 'EFSA’s daily reference intakes from all sources are 95 mg for women and 110 mg for men. Peppers, kiwis and citrus are everyday sources.',
+          bg: 'Референтните стойности на EFSA за дневен прием от всички източници са 95 мг за жените и 110 мг за мъжете. Чушки, киви и цитруси са достъпни източници.',
+        },
+        sourceIds: ['vitaminCEfsa'],
+      },
+    ],
     study: {
       preview: {
         label: {en: '40-month primate study', bg: '40-месечно проучване при примати'},
@@ -136,20 +169,30 @@ export const articles = [
       title: 'Vitamin C made older monkeys’ bone marrow look younger',
       summary: 'The monkeys that got vitamin C had a larger share of the starter cells that can grow into B cells and T cells. Those help the body learn to recognize infections and respond to vaccines.',
       findings: 'Researchers assigned older female monkeys to daily vitamin C or water for 40 months. They took samples from the bone marrow, where new blood cells begin. One lab test estimated cell age from which genes were switched on. The other estimated age from chemical marks on the cells’ DNA.',
-      whyItMatters: 'People often respond less strongly to vaccines as they get older. This study gives researchers a specific change to look for in people. A human trial could track those same starter cells and test whether a shift in the marrow leads to better vaccine responses or fewer infections.',
+      whyItMatters: 'Your bone marrow supplies the cells that help you respond to vaccines and infections. The primate study found a change in those cells and in lab estimates of marrow age. The next question is whether that translates into better vaccine responses or fewer infections in people.',
       safety: 'High doses can upset your stomach. Check with a healthcare professional before taking a supplement if you have an iron-overload condition such as haemochromatosis.',
     },
     bg: {
       title: 'След прием на витамин C костният мозък на маймуните изглежда по-млад',
       summary: 'При маймуните, получавали витамин C, по-голям дял от клетките в костния мозък могат да се развият в B- и T-клетки. Те помагат на организма да се научи да разпознава инфекции и да реагира на ваксини.',
       findings: 'Учените разделят по-възрастни женски маймуни на две групи. В продължение на 40 месеца едната група получава витамин C всеки ден, а другата получава вода. Учените вземат проби от костния мозък, където се образуват кръвните клетки. Единият тест оценява възрастта на клетките според това кои гени са активни. Другият използва химичните белези по ДНК.',
-      whyItMatters: 'С възрастта хората често реагират по-слабо на ваксини. Проучването посочва конкретна промяна, която учените могат да потърсят при хората. Изпитване може да проследи същите начални клетки и да провери дали промяната в костния мозък води до по-добър отговор на ваксини или до по-малко инфекции.',
+      whyItMatters: 'Костният мозък произвежда клетките, които ви помагат да реагирате на ваксини и инфекции. Проучването при примати установява промяна в тези клетки и в лабораторните оценки на възрастта на костния мозък. Следващият въпрос е дали това води до по-добър отговор на ваксини или по-малко инфекции при хората.',
       safety: 'Високите дози могат да причинят стомашен дискомфорт. Ако имате заболяване с натрупване на желязо, например хемохроматоза, обсъдете евентуалния прием на добавка с медицински специалист.',
     },
   },
   {
-    id: 'nad-precursors', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-27',
+    id: 'nad-precursors', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-28',
     sourceIds: ['nrWalking', 'nr', 'nadFunction'],
+    researchProtocol: [
+      {
+        title: {en: 'NR in the walking trial', bg: 'NR в изпитването за ходене'},
+        body: {
+          en: 'Adults with peripheral artery disease took 1,000 mg of nicotinamide riboside (NR) daily for six months. The evidence does not establish a dose for energy or longevity in healthy adults, and NMN is a different compound.',
+          bg: 'Хора с периферна артериална болест приемат 1000 мг никотинамид рибозид (NR) дневно за шест месеца. Липсва установена доза за повече енергия или дълголетие при здрави възрастни, а NMN е различно съединение.',
+        },
+        sourceIds: ['nrWalking'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Six-month randomized trial', bg: 'Шестмесечно рандомизирано изпитване'},
@@ -189,21 +232,31 @@ export const articles = [
       title: 'An NAD⁺ booster put to the six-minute walk test',
       summary: 'How much farther can you walk in six minutes? In a small trial of people with poor blood flow in the legs, those who took nicotinamide riboside (NR) gained about 7 meters on the test. The placebo group lost about 11.',
       findings: 'Researchers assigned 90 adults with narrowed leg arteries to NR, NR plus resveratrol, or a placebo. After six months, the change in walking distance favored NR alone by 17.6 meters over placebo. The small trial leaves room for a wide range of possible benefits.',
-      whyItMatters: 'Poor circulation in the legs can make everyday walks difficult. This trial measured something people can feel in daily life. A larger trial can test whether that lead holds up. A review of NR and NMN trials found no reliable improvement in muscle strength or physical function across older adults overall.',
+      whyItMatters: 'Walking to the shops or keeping up on a family outing is a real measure of independence. The extra distance was seen in people with poor leg circulation. A review of NR and NMN trials found no reliable improvement in physical function across older adults overall.',
       safety: 'Short trials provide limited information about long-term safety. Discuss the exact product with a clinician or pharmacist if you are considering it.',
     },
     bg: {
       title: 'Прекурсор на NAD⁺ в шестминутен тест за ходене',
       summary: 'Колко по-далеч можете да стигнете за шест минути? В малко изпитване при хора с нарушено кръвообращение в краката приемалите никотинамид рибозид (NR) изминават около 7 метра повече на теста. Групата с плацебо изминава около 11 метра по-малко.',
       findings: 'Учените разпределят на случаен принцип 90 възрастни със стеснени артерии на краката. Те получават NR, NR с ресвератрол или плацебо. След шест месеца разликата в промяната на разстоянието е 17,6 метра в полза на групата само с NR спрямо плацебо. Малкият брой участници ограничава точността на тази оценка.',
-      whyItMatters: 'Нарушеното кръвообращение в краката може да затрудни дори обикновена разходка. Затова учените измерват нещо, което хората могат да усетят в ежедневието си. По-голямо изпитване може да потвърди резултата. Преглед на изпитвания с NR и NMN не установява убедително подобрение в мускулната сила или физическите способности при хората в напреднала възраст като цяло.',
+      whyItMatters: 'Да стигнете пеша до магазина или да вървите в крак със семейството си е част от самостоятелността. По-дългото разстояние е отчетено при хора с нарушено кръвообращение в краката. Преглед на изпитвания с NR и NMN не намира убедително подобрение във физическите способности при хората в напреднала възраст като цяло.',
       safety: 'Кратките изпитвания дават ограничена информация за безопасността при продължителен прием. Ако обмисляте добавка, обсъдете конкретния продукт с лекар или фармацевт.',
     },
   },
   ...supplementStudies,
   {
-    id: 'green-tea', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-27',
-    sourceIds: ['teaLDL', 'teaLiver', 'teaCohort', 'teaMechanism', 'teaSafety'],
+    id: 'green-tea', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-28',
+    sourceIds: ['teaLDL', 'teaLiver', 'teaCohort', 'teaMechanism', 'teaSafety', 'teaEuLimit'],
+    researchProtocol: [
+      {
+        title: {en: 'Concentrated extract in the trial', bg: 'Концентриран екстракт в изпитването'},
+        body: {
+          en: 'The capsules provided 843 mg of EGCG daily for one year. That amount exceeds the EU limit for a daily portion of green tea extract. A safe, effective dose for healthy aging has not been established. Brewed tea is a different exposure.',
+          bg: 'Капсулите осигуряват 843 мг EGCG дневно за една година. Това количество надхвърля ограничението на ЕС за дневна порция екстракт от зелен чай. Безопасна и ефективна доза за здравословно стареене не е установена. Запареният чай е различен по състав и концентрация.',
+        },
+        sourceIds: ['teaLDL', 'teaEuLimit'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'One-year randomized trial', bg: 'Едногодишно рандомизирано изпитване'},
@@ -243,20 +296,30 @@ export const articles = [
       title: 'Green tea extract lowered LDL. What happened to the liver?',
       summary: 'In a year-long trial of women after menopause, LDL cholesterol fell by 4.1% with concentrated green tea extract. The same trial tracked a liver enzyme that rose above normal more often in the extract group.',
       findings: 'The Minnesota trial assigned women to concentrated green tea extract or a placebo. LDL rose by 0.9% in the placebo group. Elevated ALT, one of the enzymes doctors check for liver injury, occurred in 6.7% of the extract group and 0.7% of the placebo group.',
-      whyItMatters: 'High LDL can contribute to plaque buildup in arteries. The trial found a modest drop in LDL and had no way to tell whether the capsules prevented heart attacks or strokes. The liver results matter when weighing that small change, especially because the trial used a concentrated extract.',
+      whyItMatters: 'Lower LDL can mean less pressure on your arteries over the years. In this trial the change was modest, and more people taking the extract showed a liver injury marker. Heart attack and stroke outcomes remain unproven for these capsules.',
       safety: 'Liver injury has been reported, mostly with extracts in tablets or capsules. Green tea products can also interact with some medicines. Ask a pharmacist about the specific product and your medication list.',
     },
     bg: {
       title: 'Екстрактът от зелен чай понижава LDL. А какво става с черния дроб?',
       summary: 'В едногодишно изпитване при жени след менопаузата LDL холестеролът спада с 4,1% при прием на концентриран екстракт от зелен чай. В същата група по-често се отчита повишение на един чернодробен ензим над нормата.',
       findings: 'В изпитването в Минесота жените получават на случаен принцип концентриран екстракт от зелен чай или плацебо. При плацебо LDL се повишава с 0,9%. Повишен ALT, един от ензимите, които лекарите следят при съмнение за чернодробно увреждане, се отчита при 6,7% с екстракта и 0,7% с плацебо.',
-      whyItMatters: 'Високият LDL може да допринесе за натрупване на плаки в артериите. В изпитването LDL спада умерено, а дали капсулите предпазват от инфаркт или инсулт остава неизвестно. Промяната в чернодробния показател е важна, когато преценяваме този малък спад, особено при концентриран екстракт.',
+      whyItMatters: 'По-ниският LDL може да намали риска за артериите с годините. В това изпитване спадът е умерен, а при повече хора, приемали екстракта, се повишава показател за чернодробно увреждане. Ползата на капсулите срещу инфаркт или инсулт остава недоказана.',
       safety: 'Има редки съобщения за увреждане на черния дроб, предимно при екстракти в таблетки или капсули. Продукти със зелен чай могат да взаимодействат и с някои лекарства. Обсъдете конкретния продукт и лекарствата си с фармацевт.',
     },
   },
   {
-    id: 'resveratrol', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-27',
+    id: 'resveratrol', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-28',
     sourceIds: ['resveratrolTrial', 'resveratrolReview', 'resveratrolSafety'],
+    researchProtocol: [
+      {
+        title: {en: 'Trans-resveratrol in RESHAW', bg: 'Транс-ресвератрол в RESHAW'},
+        body: {
+          en: 'The study tested 75 mg twice a day, or 150 mg daily, for one year per treatment period in women after menopause. A dose for preserving cognition in the general population has not been established.',
+          bg: 'При жени след менопаузата изпитването използва 75 мг два пъти дневно, общо 150 мг на ден, по една година за всеки период на прием. Доза за запазване на мисловните способности при хората като цяло не е установена.',
+        },
+        sourceIds: ['resveratrolTrial'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Two-year randomized trial', bg: 'Двугодишно рандомизирано изпитване'},
@@ -296,20 +359,30 @@ export const articles = [
       title: 'Resveratrol sped up blood flow in a key brain artery',
       summary: 'In a trial of women after menopause, blood moved about 8% faster through a major brain artery at rest while they took resveratrol. Their combined score on thinking tests also rose slightly.',
       findings: 'The trial enrolled 125 women after menopause. Each was assigned to a year of resveratrol and a year of placebo in random order. Researchers compared the women’s ultrasound readings and performance on thinking tests across the two periods.',
-      whyItMatters: 'Brain cells rely on blood vessels to deliver extra oxygen when they work harder. The results give researchers a reason to test whether that response helps preserve everyday thinking skills. A later review of trials after menopause found no clear benefit on memory or thinking tests overall. Whether resveratrol reduces dementia risk remains unknown.',
+      whyItMatters: 'Healthy blood vessels help the brain meet its energy needs when you read, plan or learn. The trial found a difference in blood-flow measurements after menopause. A later review found no clear overall memory or thinking benefit, and dementia prevention remains unproven.',
       safety: 'Resveratrol may increase bleeding risk when taken with medicines that slow clotting, such as warfarin. Ask a pharmacist or clinician to check for interactions before taking it.',
     },
     bg: {
       title: 'Ресвератролът ускори кръвотока в ключова мозъчна артерия',
       summary: 'В изпитване при жени след менопаузата кръвта преминава с около 8% по-бързо през една от основните мозъчни артерии в покой през периода с ресвератрол. Общият резултат на тестовете за мисловни способности също леко се повишава.',
       findings: 'Изпитването включва 125 жени след менопаузата. За всяка участничка се определя на случаен принцип в кой ред да премине през една година с ресвератрол и една година с плацебо. Учените сравняват ултразвуковите измервания и резултатите от мисловните тестове през двата периода.',
-      whyItMatters: 'Когато мозъчните клетки работят по-усилено, те разчитат на кръвоносните съдове да им доставят повече кислород. Резултатът дава основание да се провери дали тази реакция помага да запазим мисловните си способности в ежедневието. По-късен преглед на изпитвания при жени след менопаузата не намира убедителна обща полза за паметта или мисловните способности. Остава неизвестно дали ресвератролът намалява риска от деменция.',
+      whyItMatters: 'Здравите кръвоносни съдове помагат на мозъка да получава нужната енергия, когато четете, планирате или учите. Изпитването установява промяна в показателите за кръвоток след менопаузата. По-късен преглед не открива убедителна обща полза за паметта или мисленето. Предпазване от деменция остава недоказано.',
       safety: 'Ресвератролът може да увеличи риска от кървене при прием с лекарства, които забавят съсирването, като варфарин. Лекар или фармацевт може да провери за взаимодействия преди прием.',
     },
   },
   {
-    id: 'vitamin-a-flu', section: 'research', category: 'supplements', evidence: 'lab', updatedOn: '2026-12-27',
-    sourceIds: ['vitaminAAirways', 'vitaminAViralSignal', 'vitaminAImmune', 'vitaminA', 'flu'],
+    id: 'vitamin-a-flu', section: 'research', category: 'supplements', evidence: 'lab', updatedOn: '2026-12-28',
+    sourceIds: ['vitaminAAirways', 'vitaminAViralSignal', 'vitaminAImmune', 'vitaminA', 'flu', 'vitaminAEfsa'],
+    researchProtocol: [
+      {
+        title: {en: 'Adult dietary reference', bg: 'Референтен хранителен прием за възрастни'},
+        body: {
+          en: 'EFSA lists 650 µg retinol equivalents per day for women and 750 µg for men from all sources. These values cover normal nutrition. No clinical vitamin A dose is established for treating flu at symptom onset.',
+          bg: 'EFSA посочва дневен прием от всички източници от 650 мкг ретинолови еквиваленти за жените и 750 мкг за мъжете. Тези стойности са за нормално хранене. Няма установена клинична доза витамин A за лечение на грип при първите симптоми.',
+        },
+        sourceIds: ['vitaminAEfsa'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Lab study of human airway cells', bg: 'Лабораторно изследване на човешки клетки от дихателните пътища'},
@@ -349,20 +422,30 @@ export const articles = [
       title: 'Vitamin A and your airways’ first line of defense',
       summary: 'One of the first things an inhaled virus meets is a layer of mucus. In a study of human airway cells grown in the lab, a form of vitamin A restored the cells’ ability to make it.',
       findings: 'Researchers grew human airway cells without vitamin A–related compounds. The cells lost their mucus-making features. After researchers added retinoic acid, a form your body can make from vitamin A, mucus-making cells reappeared within 24 hours. By 72 hours the cells were releasing measurable amounts of mucin, a main ingredient in mucus.',
-      whyItMatters: 'Mucus catches particles and microbes. Tiny hairs called cilia sweep it out of the airways. This is part of innate immunity, the defense your body has ready before it meets a virus. The study shows why getting enough vitamin A matters for that barrier. The timing measured here comes from cells in a lab.',
+      whyItMatters: 'The mucus and tiny hairs in your airways work together to clear particles and microbes. Adequate vitamin A helps maintain that first layer of defense. The speed seen in this experiment came from airway cells grown in a lab. A flu benefit from starting supplements at the first symptoms has yet to be shown.',
       safety: 'Too much preformed vitamin A, such as retinol, can be harmful, especially during pregnancy. If you have flu symptoms and a higher risk of complications, contact a healthcare professional promptly about treatment.',
     },
     bg: {
       title: 'Витамин A и първата линия на защита на дихателните пътища',
       summary: 'Слоят слуз е сред първите прегради, които вдишаният вирус среща. В лабораторно изследване форма на витамин A възстановява способността на човешки клетки от дихателните пътища да образуват слуз.',
       findings: 'Учените отглеждат човешки клетки от дихателните пътища без съединения, сродни на витамин A. Клетките губят способността да образуват слуз. След добавяне на ретиноева киселина, която организмът може да образува от витамин A, клетки, произвеждащи слуз, се появяват отново до 24 часа. До 72 часа те отделят измеримо количество муцин, една от основните съставки на слузта.',
-      whyItMatters: 'Слузта улавя частици и микроорганизми. Малки реснички я придвижват навън от дихателните пътища. Това е част от вродения имунитет, защитата, която е в готовност още преди срещата с вирус. Изследването показва защо достатъчното количество витамин A е важно за тази бариера. Посочените срокове са измерени при клетки в лаборатория.',
+      whyItMatters: 'Слузта и малките реснички в дихателните пътища заедно отстраняват частици и микроорганизми. Достатъчният прием на витамин A подпомага тази първа линия на защита. Бързата реакция в експеримента е наблюдавана при клетки в лаборатория. Полза при грип от прием на добавка при първите симптоми още не е доказана.',
       safety: 'Прекомерният прием на форми на витамин A като ретинол може да е вреден, особено при бременност. При симптоми на грип и повишен риск от усложнения потърсете навреме медицински специалист, за да обсъдите лечението.',
     },
   },
   {
-    id: 'fermented-foods', section: 'research', category: 'food', evidence: 'human', updatedOn: '2026-12-27',
+    id: 'fermented-foods', section: 'research', category: 'food', evidence: 'human', updatedOn: '2026-12-28',
     sourceIds: ['fermentedTrial', 'dairySafety', 'spectorInterview'],
+    researchProtocol: [
+      {
+        title: {en: 'Fermented foods in the Stanford trial', bg: 'Ферментирали храни в изпитването на Станфорд'},
+        body: {
+          en: 'The 10-week trial built toward six servings a day from a mix of foods such as live-culture yogurt, kefir and fermented vegetables. A single serving is easier to fit into meals, but its effect on the same markers was not measured.',
+          bg: 'В 10-седмичното изпитване участниците постепенно достигат цел от шест порции дневно от различни храни, например кисело мляко с живи култури, кефир и ферментирали зеленчуци. Една порция се вписва по-лесно в менюто, но ефектът ѝ върху същите показатели не е измерен.',
+        },
+        sourceIds: ['fermentedTrial'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Stanford randomized diet trial', bg: 'Рандомизирано изпитване на хранителни режими в Станфорд'},
@@ -402,7 +485,7 @@ export const articles = [
       title: '19 inflammation markers fell on a fermented-food diet',
       summary: 'After a diet rich in fermented foods, people in a small Stanford trial had a wider variety of gut microbes and lower levels of several proteins linked to inflammation.',
       findings: 'Researchers assigned generally healthy adults to a diet high in fermented foods or one high in fiber. After ten weeks of dietary changes, 19 inflammatory proteins were lower in the fermented-food group. The study’s main immune score showed no clear change in either group.',
-      whyItMatters: 'The gut is a place where food, microbes and immune cells interact daily. The study detected a shift in that relationship through stool and blood tests. Whether the change affects the number of infections or long-term health remains open.',
+      whyItMatters: 'Changing what you eat can change the signals your gut sends to your immune system. This trial found lower levels of several inflammatory proteins and a wider mix of gut microbes. Whether that translates into fewer infections or better long-term health is still open.',
       action: 'If you like and tolerate dairy, try plain live-culture yogurt or kefir with a meal. The trial studied a mix of fermented foods consumed regularly at higher intakes.',
       safety: 'Choose products made from pasteurized milk. If your immune system is severely weakened, ask your care team which fermented foods are appropriate for you.',
     },
@@ -410,14 +493,24 @@ export const articles = [
       title: '19 показателя за възпаление спаднаха при хранене с повече ферментирали храни',
       summary: 'След хранене с повече ферментирали храни участниците в малко изпитване на Станфорд имат по-разнообразни чревни микроби и по-ниски нива на няколко белтъка, свързани с възпаление.',
       findings: 'Учените разпределят възрастни в добро общо здраве в две групи. Едната приема повече ферментирали храни, а другата повече фибри. След десет седмици нивата на 19 белтъка, свързани с възпаление, са по-ниски в групата с ферментирали храни. Основният имунен показател не се променя убедително в нито една от групите.',
-      whyItMatters: 'В червата храната, микробите и имунните клетки взаимодействат всеки ден. Чрез изследване на кръв и изпражнения учените установяват промяна в това взаимодействие. Остава открит въпросът дали тя влияе на честотата на инфекциите или на здравето в дългосрочен план.',
+      whyItMatters: 'Промяната в храненето може да промени сигналите от червата към имунната система. В изпитването спадат няколко възпалителни белтъка, а чревните микроорганизми стават по-разнообразни. Остава открит въпросът дали това означава по-малко инфекции или по-добро здраве в дългосрочен план.',
       action: 'Ако харесвате и понасяте млечни продукти, опитайте кисело мляко с живи култури или кефир към едно хранене. В изпитването участниците редовно приемат по-големи количества от различни ферментирали храни.',
       safety: 'Избирайте продукти от пастьоризирано мляко. Ако имунната ви система е силно отслабена, обсъдете с лекуващия екип кои ферментирали храни са подходящи за вас.',
     },
   },
   {
-    id: 'balance-training', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-27',
-    sourceIds: ['fallReview', 'balanceExercises', 'attiaInterview'],
+    id: 'balance-training', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-28',
+    sourceIds: ['fallReview', 'balanceExercises', 'attiaInterview', 'fallsGuideline'],
+    researchProtocol: [
+      {
+        title: {en: 'Fall-prevention program', bg: 'Програма за предотвратяване на падания'},
+        body: {
+          en: 'International guidance for older adults recommends balance and functional exercises at least three times a week for at least 12 weeks, tailored to ability and made gradually more challenging. Continued practice helps maintain the effect.',
+          bg: 'Международните насоки за хора в напреднала възраст препоръчват упражнения за баланс и ежедневни движения поне три пъти седмично в продължение на поне 12 седмици. Натоварването се съобразява с възможностите и постепенно се увеличава. Продължаването на упражненията помага да се запази ефектът.',
+        },
+        sourceIds: ['fallsGuideline'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Cochrane review of fall prevention', bg: 'Преглед на Cochrane за предотвратяване на падания'},
@@ -457,7 +550,7 @@ export const articles = [
       title: 'Balance training cut falls by nearly a quarter',
       summary: 'Across 39 trials, older adults who practiced balance and everyday movements fell 24% less often than the comparison groups. Researchers counted actual falls.',
       findings: 'The Cochrane review combined randomized trials of older adults living in the community. The 24% estimate came from programs focused on balance and movements such as stepping or transferring weight. The routines varied across trials and generally involved regular practice.',
-      whyItMatters: 'A fall can interrupt daily life and make people less confident about walking or going out. Practicing movements that keep you steady gives you something concrete to work on before those tasks become harder.',
+      whyItMatters: 'Fewer falls can mean fewer injuries and more confidence walking, shopping or getting out on your own. The trials counted actual falls. Programs that train both balance and everyday movement help protect independence as you age.',
       action: 'Start beside a fixed kitchen counter. With your hand on it, try placing one heel just ahead of the other foot’s toes, then switch sides. Build from there with a regular balance and strength program that fits your ability.',
       safety: 'Keep a secure support within reach. If you have fallen recently, feel dizzy, or are unsteady on your feet, ask a physiotherapist or clinician for a tailored plan.',
     },
@@ -465,7 +558,7 @@ export const articles = [
       title: 'Тренировките за баланс намалиха паданията с близо една четвърт',
       summary: 'В 39 изпитвания хората в напреднала възраст, които тренират баланс и ежедневни движения, падат с 24% по-рядко от участниците в контролните групи. Учените броят действителни падания.',
       findings: 'Прегледът на Cochrane обединява рандомизирани изпитвания с възрастни хора, които живеят в обичайната си среда. Оценката от 24% идва от програми за баланс и движения като пристъпване и пренасяне на тежестта. Програмите се различават, но обикновено изискват редовни упражнения.',
-      whyItMatters: 'Едно падане може да наруши ежедневието и да разклати увереността при ходене или излизане навън. Упражненията за стабилност дават възможност да тренирате конкретни движения, преди те да станат по-трудни.',
+      whyItMatters: 'По-малко падания могат да означават по-малко травми и повече увереност при ходене, пазаруване или самостоятелно излизане. Изпитванията броят действителни падания. Програмите за баланс и ежедневни движения помагат да запазите самостоятелността си с възрастта.',
       action: 'Застанете до стабилен кухненски плот и се подпрете с ръка. Поставете петата на единия крак пред пръстите на другия, после сменете страните. Продължете с редовна програма за сила и баланс, съобразена с възможностите ви.',
       safety: 'Дръжте се за сигурна опора. Ако скоро сте падали, имате замайване или се чувствате нестабилно, потърсете индивидуални насоки от физиотерапевт или медицински специалист.',
     },

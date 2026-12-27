@@ -1,7 +1,17 @@
 export const lifestyleStudies = [
   {
-    id: 'cycling-immune-aging', section: 'research', category: 'lifestyle', evidence: 'observational', updatedOn: '2026-12-27',
+    id: 'cycling-immune-aging', section: 'research', category: 'lifestyle', evidence: 'observational', updatedOn: '2026-12-28',
     sourceIds: ['cyclistImmuneStudy', 'steeleImmunity', 'activityStart'],
+    researchProtocol: [
+      {
+        title: {en: 'Long-time cyclists and a general activity target', bg: 'Дългогодишни колоездачи и обща цел за движение'},
+        body: {
+          en: 'The study observed adults who had cycled regularly for years. It assigned no rides or minimum distance. General adult guidance is at least 150 minutes a week of moderate aerobic activity. That is a population guideline, not an immune-cell threshold.',
+          bg: 'Изследването наблюдава възрастни, които карат редовно от години. То не задава брой карания или минимално разстояние. Общите насоки за възрастни са поне 150 минути умерена аеробна активност седмично. Това е обща препоръка за движение, а не праг за промени в имунните клетки.',
+        },
+        sourceIds: ['cyclistImmuneStudy', 'activityStart'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Immune-cell study in long-time cyclists', bg: 'Изследване на имунните клетки при дългогодишни колоездачи'},
@@ -41,7 +51,7 @@ export const lifestyleStudies = [
       title: 'Older cyclists had more newly released T cells',
       summary: 'Long-time cyclists in their 50s to 70s had a higher share of newly released T cells than inactive people of similar ages. For that measure, the cycling group looked similar to a younger comparison group.',
       findings: 'Researchers compared blood samples from 125 older cyclists, 75 inactive older adults and 55 younger adults. The study compared people’s existing activity habits, so the cyclists could also differ from the other groups in ways unrelated to riding.',
-      whyItMatters: 'New T cells help the immune system respond to things it has not encountered before. This study found a sign of better-preserved immune function worth investigating. The researchers did not count infections or compare vaccine responses.',
+      whyItMatters: 'T cells help you respond to infections you have never encountered. More newly produced T cells in long-time cyclists gives researchers a clue about immune aging. The study could not show that taking up cycling changes your infection risk. Cycling at a manageable pace is one way to build aerobic activity into ordinary errands.',
       action: 'If cycling is safe and comfortable for you, try making one short errand a regular bike trip or add a manageable ride to your week. Start at a pace you can sustain.',
       safety: 'Choose a safe route and wear a helmet. If you have health or mobility concerns about starting exercise, ask a healthcare professional which activities suit you.',
     },
@@ -49,14 +59,24 @@ export const lifestyleStudies = [
       title: 'По-възрастните колоездачи имат повече новоосвободени T-клетки',
       summary: 'Дългогодишни колоездачи на възраст между 55 и 79 години имат по-висок дял новоосвободени T-клетки от неактивни хора на сходна възраст. По този показател колоездачите са близо до по-младата група за сравнение.',
       findings: 'Учените сравняват кръвни проби от 125 по-възрастни колоездачи, 75 неактивни възрастни и 55 по-млади участници. Те наблюдават съществуващите навици за движение, затова между групите може да има разлики, несвързани с колоезденето.',
-      whyItMatters: 'Новите T-клетки помагат на имунитета да реагира при среща с непознати заплахи. Проучването открива признак за по-добре запазена имунна функция, който заслужава допълнително изследване. Учените не отчитат броя на инфекциите или отговора към ваксини.',
+      whyItMatters: 'Т-клетките ви помагат да реагирате на инфекции, които организмът ви не е срещал. Повечето нови Т-клетки при дългогодишни колоездачи дават насока за стареенето на имунитета. Проучването не установява дали започването на колоездене променя риска от инфекции. Карането с удобно темпо е начин да включите аеробно движение в ежедневните си задачи.',
       action: 'Ако колоезденето е безопасно и удобно за вас, опитайте редовно да вършите една близка задача с колело или добавете кратък маршрут към седмицата си. Започнете с темпо, което можете да поддържате.',
       safety: 'Изберете безопасен маршрут и носете каска. Ако имате здравословни затруднения или ограничена подвижност, обсъдете с медицински специалист кои дейности са подходящи.',
     },
   },
   {
-    id: 'gum-health', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-27',
+    id: 'gum-health', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-28',
     sourceIds: ['gumArteryTrial', 'gumSafety', 'steeleGums'],
+    researchProtocol: [
+      {
+        title: {en: 'Dental treatment and home care', bg: 'Лечение при зъболекар и грижа у дома'},
+        body: {
+          en: 'The trial compared professional intensive treatment with standard professional cleaning and followed people for two years. Home guidance includes brushing twice daily and cleaning between teeth daily. Persistent bleeding warrants a dental check.',
+          bg: 'Изпитването сравнява интензивно професионално лечение със стандартно почистване и проследява участниците две години. Грижата у дома включва миене на зъбите два пъти дневно и ежедневно почистване между тях. При продължаващо кървене потърсете зъболекар.',
+        },
+        sourceIds: ['gumArteryTrial', 'gumSafety'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Two-year randomized dental trial', bg: 'Двугодишно рандомизирано изпитване на стоматологично лечение'},
@@ -96,7 +116,7 @@ export const lifestyleStudies = [
       title: 'Treating gum disease slowed artery thickening',
       summary: 'Adults with gum disease who received intensive dental treatment had slightly thinner carotid artery walls than adults receiving standard cleaning two years later.',
       findings: 'Researchers assigned 135 adults with periodontitis to intensive treatment or standard care involving routine cleaning and polishing. The team used ultrasound at the start and through two years of follow-up. Vessel function was also better after intensive treatment.',
-      whyItMatters: 'Bleeding gums are common, and gum disease can damage the support around teeth. The trial links professional treatment to a measurable change beyond the mouth and gives people another reason to get persistent symptoms checked.',
+      whyItMatters: 'Healthy gums help you keep your teeth and eat comfortably as you age. Treating gum disease also changed a measure of artery health over two years. Whether it prevents a heart attack or stroke remains an open question.',
       action: 'Clean between your teeth daily using floss or a correctly sized interdental brush. Book a dental check if your gums regularly bleed when you brush or clean between your teeth.',
       safety: 'A dentist can tell whether bleeding is caused by periodontitis and whether you need professional treatment. Seek prompt dental advice for swollen gums with significant pain or loose teeth.',
     },
@@ -104,14 +124,24 @@ export const lifestyleStudies = [
       title: 'Лечението на венците забави удебеляването на артерия',
       summary: 'Две години след интензивно стоматологично лечение възрастни с пародонтит имат малко по-тънка стена на сънната артерия от участниците със стандартно почистване на зъбите.',
       findings: 'Учените разпределят на случаен принцип 135 възрастни с пародонтит на интензивно лечение или обичайно почистване и полиране. Измерват артерията с ултразвук в началото и през следващите две години. Функцията на съдовете също е по-добра след интензивното лечение.',
-      whyItMatters: 'Кървенето от венците е често, а пародонтитът може да увреди тъканите около зъбите. Изпитването свързва професионалното лечение с измерима промяна извън устата и дава още една причина трайните симптоми да се проверят.',
+      whyItMatters: 'Здравите венци помагат да запазите зъбите си и да се храните удобно с възрастта. Лечението на заболяване на венците променя и показател за състоянието на артериите за две години. Дали предпазва от инфаркт или инсулт остава открит въпрос.',
       action: 'Почиствайте между зъбите всеки ден с конец или междузъбна четка с подходящ размер. Запишете час при стоматолог, ако венците редовно кървят при миене или почистване между зъбите.',
       safety: 'Стоматолог може да установи дали кървенето се дължи на пародонтит и дали имате нужда от професионално лечение. Потърсете навреме стоматолог при подути венци със силна болка или разклатени зъби.',
     },
   },
   {
-    id: 'zoster-vaccine', section: 'research', category: 'lifestyle', evidence: 'natural-experiment', updatedOn: '2026-12-27',
+    id: 'zoster-vaccine', section: 'research', category: 'lifestyle', evidence: 'natural-experiment', updatedOn: '2026-12-28',
     sourceIds: ['zosterDementiaStudy', 'zosterDementiaReview', 'zosterEma'],
+    researchProtocol: [
+      {
+        title: {en: 'Approved Shingrix schedule in the EU', bg: 'Одобрена схема за Shingrix в ЕС'},
+        body: {
+          en: 'EMA lists two doses, usually two months apart. When needed, the second may be given within six months. Some people with weakened immunity can use a shorter interval under clinical guidance. This is the schedule for shingles prevention.',
+          bg: 'EMA посочва две дози, обикновено през два месеца. При нужда втората може да се постави в рамките на шест месеца. За някои хора с отслабен имунитет лекар може да определи по-кратък интервал. Това е схемата за предпазване от херпес зостер.',
+        },
+        sourceIds: ['zosterEma'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Natural experiment in Wales', bg: 'Естествен експеримент в Уелс'},
@@ -151,7 +181,7 @@ export const lifestyleStudies = [
       title: 'A shingles vaccine study found 20% fewer dementia diagnoses',
       summary: 'In Wales, a birth-date cutoff gave researchers a way to estimate what happened after an older shingles vaccine was offered. The study found fewer new dementia diagnoses over seven years.',
       findings: 'People born just before or after an eligibility cutoff had very different chances of receiving the older live vaccine. Researchers used that comparison to estimate a 3.5 percentage-point reduction in new diagnoses. Reviews still consider the evidence for dementia prevention uncertain.',
-      whyItMatters: 'Vaccination already helps prevent shingles and long-lasting nerve pain. The Welsh finding raises a separate question about how keeping this virus under control might affect later health.',
+      whyItMatters: 'Preventing shingles helps avoid a painful illness that can disrupt sleep and daily life, sometimes for months. A Welsh study also raises a question about brain health. It looked at an older live vaccine, and dementia prevention remains unproven for today’s vaccine.',
       action: 'Check shingles vaccination with your GP or pharmacist at your next preventive visit. Ask what is recommended for your age and health history where you live.',
       safety: 'Local eligibility and vaccine choice can vary. A clinician can check suitability if your immune system is weakened or you had a severe reaction to a vaccine.',
     },
@@ -159,14 +189,24 @@ export const lifestyleStudies = [
       title: 'Изследване на ваксина срещу херпес зостер отчита с 20% по-малко диагнози деменция',
       summary: 'В Уелс допустимостта за по-стара ваксина срещу херпес зостер зависи от рождената дата. Това дава на учените начин да оценят ефекта и те установяват по-малко нови диагнози деменция за седем години.',
       findings: 'Хората, родени малко преди или след определена дата, имат много различна вероятност да получат по-старата жива ваксина. От това сравнение учените оценяват спад от 3,5 процентни пункта при новите диагнози. Според прегледите ползата за предпазване от деменция остава несигурна.',
-      whyItMatters: 'Ваксината има ясна установена цел да предпазва от херпес зостер и продължителна болка в нервите. Резултатът от Уелс повдига отделен въпрос как контролът на вируса може да се отрази на здравето по-късно в живота.',
+      whyItMatters: 'Предпазването от херпес зостер намалява риска от болезнено заболяване, което понякога нарушава съня и ежедневието с месеци. Проучването в Уелс поставя и въпрос за здравето на мозъка. То разглежда по-стара жива ваксина, а предпазването от деменция със съвременната ваксина остава недоказано.',
       action: 'При следващия профилактичен преглед попитайте личния си лекар или фармацевт за ваксина срещу херпес зостер. Проверете какво се препоръчва за вашата възраст и здравословно състояние.',
       safety: 'Условията за поставяне и изборът на ваксина зависят от местните препоръки. При отслабен имунитет или предишна тежка реакция към ваксина се посъветвайте с лекар.',
     },
   },
   {
-    id: 'saline-nasal-spray', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-27',
+    id: 'saline-nasal-spray', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-28',
     sourceIds: ['salineSprayTrial', 'flu'],
+    researchProtocol: [
+      {
+        title: {en: 'Saline schedule in the trial', bg: 'Схема за физиологичен разтвор в изпитването'},
+        body: {
+          en: 'The trial tested two sprays per nostril at the first signs of illness or after possible exposure, up to six times a day. Directions vary by product. The result is about reported sick days in the study group.',
+          bg: 'В изпитването използват по две впръсквания във всяка ноздра при първи признаци на заболяване или след възможен контакт, до шест пъти дневно. Указанията се различават според продукта. Резултатът се отнася до съобщените дни на боледуване в изследваната група.',
+        },
+        sourceIds: ['salineSprayTrial'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'UK randomized respiratory illness trial', bg: 'Рандомизирано изпитване за дихателни инфекции във Великобритания'},
@@ -206,7 +246,7 @@ export const lifestyleStudies = [
       title: 'Saline spray users reported nearly two fewer sick days',
       summary: 'In a large UK trial, adults assigned a saline nasal spray reported an average of 6.4 sick days over six months compared with 8.2 in the usual-care group.',
       findings: 'Researchers assigned 13,799 adults with frequent respiratory illness or a risk factor for complications to four groups. One group used a saline spray at the start of symptoms or after possible exposure. The difference is in total sick days during follow-up, averaged across participants.',
-      whyItMatters: 'For people who frequently get respiratory symptoms, total days feeling unwell is a practical outcome. A simple spray was associated with fewer days affected in this trial.',
+      whyItMatters: 'Sick days can interrupt sleep, work and family plans. This trial measured about two fewer reported days with respiratory illness over six months among adults at higher risk. It did not establish stronger immunity or protection from serious flu.',
       action: 'Keep a ready-to-use saline nasal spray from a pharmacy if you want to try it for early cold-like symptoms. Follow the directions for the specific product.',
       safety: 'Seek medical advice promptly if you have flu symptoms and a higher risk of complications. Prescription flu antivirals work best when started early.',
     },
@@ -214,14 +254,24 @@ export const lifestyleStudies = [
       title: 'Солевият спрей се свърза с близо два дни по-малко боледуване',
       summary: 'В голямо британско изпитване възрастните в групата със солеви спрей за нос съобщават средно за 6,4 дни боледуване за шест месеца спрямо 8,2 дни с обичайни грижи.',
       findings: 'Учените разпределят 13 799 възрастни с чести дихателни инфекции или повишен риск от усложнения в четири групи. Едната използва солеви спрей при първи симптоми или след възможен контакт със заразен човек. Разликата е в общия брой дни със симптоми през периода, усреднен за участниците.',
-      whyItMatters: 'За хора с чести инфекции на дихателните пътища общият брой дни боледуване е практичен показател. В това изпитване групата със солеви спрей съобщава за по-малко засегнати дни.',
+      whyItMatters: 'Дните на боледуване могат да нарушат съня, работата и семейните планове. В изпитването възрастни с по-висок риск съобщават за около два дни по-малко с дихателно заболяване за шест месеца. Не е установено засилване на имунитета или предпазване от тежък грип.',
       action: 'Ако искате да опитате при първи признаци на настинка, дръжте готов солеви спрей за нос от аптека. Следвайте указанията за конкретния продукт.',
       safety: 'При симптоми на грип и повишен риск от усложнения потърсете навреме медицински специалист. Предписаните противогрипни лекарства действат най-добре, когато приемът започне рано.',
     },
   },
   {
-    id: 'post-meal-walk', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-27',
+    id: 'post-meal-walk', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-28',
     sourceIds: ['walkAfterMealsTrial', 'diabetesExercise'],
+    researchProtocol: [
+      {
+        title: {en: 'Ten minutes after meals', bg: 'Десет минути ходене след хранене'},
+        body: {
+          en: 'Adults with type 2 diabetes tried 10 minutes of walking after each of three main meals versus one 30-minute walk per day. Each schedule lasted two weeks. The biggest glucose difference was after dinner.',
+          bg: 'Хора с диабет тип 2 сравняват 10 минути ходене след всяко от трите основни хранения с една 30-минутна разходка на ден. Всеки режим продължава две седмици. Най-голямата разлика в глюкозата е след вечеря.',
+        },
+        sourceIds: ['walkAfterMealsTrial'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Randomized crossover trial in type 2 diabetes', bg: 'Рандомизирано кръстосано изпитване при диабет тип 2'},
@@ -261,7 +311,7 @@ export const lifestyleStudies = [
       title: 'The ten-minute walks that softened the dinner glucose rise',
       summary: 'In adults with type 2 diabetes, walking for ten minutes after each main meal lowered the glucose rise more than one untimed 30-minute walk. The biggest difference came after dinner.',
       findings: 'Forty-one adults tried both walking schedules. The overall rise over the three hours after meals was 12% smaller on the post-meal schedule. After the evening meal, it was 22% smaller than on the single-walk schedule.',
-      whyItMatters: 'The study kept total recommended walking time the same and changed when it happened. That gives people with type 2 diabetes a practical way to think about exercise timing alongside their usual management.',
+      whyItMatters: 'Managing blood sugar matters for long-term eye, nerve and kidney health in diabetes. The study offers a practical way to place movement when glucose is rising. It measured short-term glucose patterns in people with type 2 diabetes. Long-term outcomes were outside the trial.',
       action: 'Start with an easy ten-minute walk after dinner if this fits your mobility and exercise plan. Indoor walking is an option if weather or traffic makes an outdoor walk difficult.',
       safety: 'Exercise can lower blood sugar. If you take insulin or medicines that can cause low blood sugar, ask your diabetes team how to monitor and plan around activity.',
     },
@@ -269,14 +319,32 @@ export const lifestyleStudies = [
       title: 'Десетминутните разходки, които смекчиха покачването на захарта след вечеря',
       summary: 'При възрастни с диабет тип 2 десет минути ходене след всяко основно хранене намаляват покачването на кръвната захар повече от една 30-минутна разходка без определен час. Разликата е най-голяма след вечеря.',
       findings: 'Четиридесет и един възрастни изпробват и двата режима. Общото покачване в трите часа след храненията е с 12% по-малко при режима с разходки след хранене. След вечеря то е с 22% по-малко спрямо режима с една разходка.',
-      whyItMatters: 'Общото препоръчано време за ходене остава същото. Променя се кога се ходи. Това дава на хората с диабет тип 2 практичен начин да обмислят часа за движение като част от обичайния контрол на състоянието си.',
+      whyItMatters: 'Контролът на кръвната захар е важен за очите, нервите и бъбреците при диабет в дългосрочен план. Проучването предлага практичен начин движението да съвпадне с покачването на глюкозата. Измерена е краткосрочната промяна при хора с диабет тип 2. Дългосрочните резултати не са изследвани.',
       action: 'Ако е подходящо за подвижността и режима ви, опитайте спокойна десетминутна разходка след вечеря. При лошо време или натоварен трафик можете да ходите и на закрито.',
       safety: 'Движението може да понижи кръвната захар. Ако приемате инсулин или лекарства с риск от хипогликемия, обсъдете с лекуващия екип как да следите захарта около физическото натоварване.',
     },
   },
   {
-    id: 'daily-sunscreen', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-27',
-    sourceIds: ['sunscreenAgingTrial', 'sunscreenGuidance'],
+    id: 'daily-sunscreen', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-28',
+    sourceIds: ['sunscreenAgingTrial', 'sunscreenGuidance', 'sunscreenCancerTrial'],
+    researchProtocol: [
+      {
+        title: {en: 'Protection used in the trial and today’s guidance', bg: 'Защита в изпитването и съвременни насоки'},
+        body: {
+          en: 'The trial used daily broad-spectrum SPF 15+ on exposed areas. The American Academy of Dermatology now advises broad-spectrum, water-resistant SPF 30+ and reapplying about every two hours outdoors, or after swimming or sweating.',
+          bg: 'В изпитването ежедневно нанасят широкоспектърен SPF 15+ върху откритите зони. Съвременните насоки на Американската академия по дерматология препоръчват широкоспектърен, водоустойчив SPF 30+ и повторно нанасяне приблизително на всеки два часа навън или след плуване или изпотяване.',
+        },
+        sourceIds: ['sunscreenAgingTrial', 'sunscreenGuidance'],
+      },
+      {
+        title: {en: 'Skin cancer as an outcome', bg: 'Кожният рак като резултат'},
+        body: {
+          en: 'The same trial program counted fewer squamous-cell tumors on sunscreen-treated areas. The result was about tumor counts. It did not establish the same benefit against every type of skin cancer.',
+          bg: 'В същата изследователска програма има по-малко плоскоклетъчни тумори в зоните, третирани със слънцезащита. Резултатът е за броя на туморите. Проучването не установява същата полза за всеки вид кожен рак.',
+        },
+        sourceIds: ['sunscreenCancerTrial'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Randomized Australian skin-aging trial', bg: 'Австралийско рандомизирано изпитване за стареенето на кожата'},
@@ -316,7 +384,7 @@ export const lifestyleStudies = [
       title: 'Daily sunscreen slowed visible skin aging over 4½ years',
       summary: 'In an Australian trial, adults asked to wear sunscreen daily showed less visible skin aging than people who used it when they chose.',
       findings: 'The skin-aging analysis included 903 adults under 55. After 4½ years, the odds of an increase in visible aging were 24% lower in the daily-use group. The result reflects changes in skin texture in the area that was measured.',
-      whyItMatters: 'Sun exposure adds up during everyday activities. Regular protection can preserve skin texture over years, including on areas like the backs of the hands.',
+      whyItMatters: 'Limiting UV damage helps keep skin healthier as you age. The skin-aging trial measured visible changes. In the same Australian trial program, daily protection also reduced the total number of squamous-cell skin tumors in the areas where sunscreen was applied.',
       action: 'Put a broad-spectrum SPF 30+ sunscreen by the door. Before going outside, apply it to exposed skin, including often-missed spots like the ears and backs of the hands.',
       safety: 'Use shade and covering clothes as well. Reapply sunscreen according to its label, especially after swimming or sweating.',
     },
@@ -324,14 +392,24 @@ export const lifestyleStudies = [
       title: 'Ежедневната слънцезащита забави видимото стареене на кожата',
       summary: 'В австралийско изпитване възрастните с ежедневна слънцезащита имат по-слабо изразено видимо стареене на кожата от тези, които я използват по преценка.',
       findings: 'Анализът включва 903 възрастни под 55 години. След четири години и половина шансовете за видимо стареене са с 24% по-ниски в групата с ежедневна употреба. Резултатът отразява промени в структурата на кожата в измерената зона.',
-      whyItMatters: 'Излагането на слънце се натрупва при ежедневните занимания. Редовната защита може да запази структурата на кожата с години, включително в зони като гърба на ръцете.',
+      whyItMatters: 'Ограничаването на UV увреждането помага да запазите кожата по-здрава с възрастта. Изпитването за стареене измерва видими промени. В същата австралийска изследователска програма ежедневната защита намалява и общия брой плоскоклетъчни кожни тумори в зоните, където е нанасян кремът.',
       action: 'Дръжте широкоспектърен слънцезащитен продукт със SPF 30 или повече до входната врата. Преди да излезете, нанесете върху откритата кожа, включително ушите и гърба на ръцете, които често се пропускат.',
       safety: 'Използвайте също сянка и дрехи, които покриват кожата. Нанасяйте слънцезащитния продукт повторно според указанията, особено след плуване или изпотяване.',
     },
   },
   {
-    id: 'sauna-heart', section: 'research', category: 'lifestyle', evidence: 'observational', updatedOn: '2026-12-27',
+    id: 'sauna-heart', section: 'research', category: 'lifestyle', evidence: 'observational', updatedOn: '2026-12-28',
     sourceIds: ['saunaFinnishCohort', 'heatTrialReview', 'saunaSafety', 'patrickInterview'],
+    researchProtocol: [
+      {
+        title: {en: 'Frequency observed in Finland', bg: 'Наблюдавана честота във Финландия'},
+        body: {
+          en: 'Researchers compared men reporting one, two to three, or four to seven sessions a week. Longer sessions also showed an association with lower sudden cardiac death rates. The groups reflect existing habits, so a frequency or duration for longer life remains unknown.',
+          bg: 'Изследователите сравняват мъже, които съобщават за една, две до три или четири до седем сесии седмично. При по-дълги сесии също има връзка с по-ниска честота на внезапна сърдечна смърт. Това са наблюдавани навици, затова честота или продължителност за по-дълъг живот не е установена.',
+        },
+        sourceIds: ['saunaFinnishCohort'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Finnish study spanning about 21 years', bg: 'Финландско проучване с проследяване около 21 години'},
@@ -371,7 +449,7 @@ export const lifestyleStudies = [
       title: 'Frequent sauna users had fewer fatal heart and vascular events',
       summary: 'In a long Finnish study, men who used a sauna four to seven times a week had about half the estimated rate of cardiovascular death of men who went once a week.',
       findings: 'Researchers followed 2,315 middle-aged men for a median of 20.7 years. They recorded each man’s usual sauna habits and tracked causes of death. The comparison is observational, so differences in other habits may help explain the result.',
-      whyItMatters: 'The long follow-up makes regular heat exposure an interesting research topic. The effect of choosing to start sauna use on long-term heart risk is still uncertain.',
+      whyItMatters: 'The Finnish study followed deaths over two decades, which makes the heart-health signal worth investigating. Frequent sauna users may also have differed in exercise and other habits. Reviews of shorter randomized studies do not establish that sauna itself extends life.',
       action: 'If you already tolerate saunas comfortably, keep sessions short enough to feel well and drink water afterward. Treat the study’s frequency groups as observations.',
       safety: 'Avoid sauna use with alcohol and leave if you feel dizzy or unwell. If you have low blood pressure or a heart condition, check with your clinician first.',
     },
@@ -379,14 +457,24 @@ export const lifestyleStudies = [
       title: 'Хората, които ползват сауна по-често, имат по-ниска сърдечносъдова смъртност',
       summary: 'В дълго финландско проучване при мъжете, които ходят на сауна четири до седем пъти седмично, оценената сърдечносъдова смъртност е около половината от тази при ходещите веднъж седмично.',
       findings: 'Учените проследяват 2 315 мъже на средна възраст за период с медиана 20,7 години. Записват обичайните им посещения на сауна и отчитат причините за смърт. Проучването е наблюдателно и разлики в други навици може да обяснят част от резултата.',
-      whyItMatters: 'Дългото проследяване прави редовното излагане на топлина интересна тема за изследване. Дългосрочният ефект върху сърдечния риск при започване на посещения на сауна остава несигурен.',
+      whyItMatters: 'Финландското проучване проследява смъртността две десетилетия, затова връзката със здравето на сърцето заслужава внимание. Хората, които ходят по-често на сауна, може да се различават и по движението и други навици. По-кратките рандомизирани изпитвания не установяват, че самата сауна удължава живота.',
       action: 'Ако вече понасяте сауна добре, правете кратки посещения, при които се чувствате комфортно, и пийте вода след това. Честотата в проучването описва навиците на участниците.',
       safety: 'Избягвайте сауната с алкохол и излезте при замайване или неразположение. При ниско кръвно налягане или сърдечно заболяване се посъветвайте с лекар предварително.',
     },
   },
   {
-    id: 'caffeine-and-sleep', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-27',
+    id: 'caffeine-and-sleep', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-28',
     sourceIds: ['caffeineTimingTrial', 'caffeineSafety', 'walkerInterview'],
+    researchProtocol: [
+      {
+        title: {en: 'Caffeine amount and timing', bg: 'Количество и час на прием на кофеин'},
+        body: {
+          en: 'The trial tested one dose of 100 or 400 mg, taken 4, 8 or 12 hours before bed. The 400 mg dose disturbed aspects of sleep even 12 hours later. In this small trial, a clear effect from 100 mg was not detected.',
+          bg: 'В изпитването дават еднократна доза от 100 или 400 мг, приета 4, 8 или 12 часа преди лягане. Дозата от 400 мг нарушава някои показатели на съня дори 12 часа по-късно. При 100 мг малкото изпитване не открива убедителен ефект.',
+        },
+        sourceIds: ['caffeineTimingTrial'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Randomized caffeine and sleep trial', bg: 'Рандомизирано изпитване на кофеина и съня'},
@@ -426,22 +514,32 @@ export const lifestyleStudies = [
       title: 'A big caffeine dose changed sleep 12 hours later',
       summary: 'A sleep study in 23 men found that a large single dose of caffeine delayed sleep and changed sleep stages even when taken 12 hours before bedtime.',
       findings: 'The men tried placebo or one dose of 100 or 400 mg of caffeine, taken four, eight or 12 hours before bed on different nights. The differences were clearer after the 400 mg dose. In this small group the researchers did not detect a clear effect from the 100 mg dose.',
-      whyItMatters: 'A strong energy drink or pre-workout can contain more caffeine than you realize. If you are taking a large dose, the amount matters alongside the time you take it.',
-      action: 'Check the caffeine on the label of your afternoon drink or pre-workout. If sleep is difficult, try moving the largest dose earlier or choose a smaller or decaffeinated drink.',
+      whyItMatters: 'Protecting sleep can help you feel more alert and function better the next day. This study shows why the amount of caffeine can matter as much as the clock. It measured sleep in a small group of men. Your own response can vary.',
+      action: 'If you have trouble falling asleep, look at when you usually have your last coffee, tea or energy drink. Try moving it earlier or choosing a smaller or decaffeinated drink and see how you sleep.',
       safety: 'The trial’s high dose was a research condition. Ask a clinician about caffeine limits if you are pregnant, breastfeeding, have a health condition or take medicines that may interact.',
     },
     bg: {
       title: 'Висока доза кофеин промени съня 12 часа по-късно',
       summary: 'В изпитване с 23 мъже висока единична доза кофеин забавя заспиването и променя фазите на съня дори когато е приета 12 часа преди лягане.',
       findings: 'В различни вечери участниците получават плацебо или 100 или 400 мг кофеин четири, осем или 12 часа преди лягане. Разликите са по-ясни при 400 мг. В тази малка група учените не откриват ясен ефект при дозата от 100 мг.',
-      whyItMatters: 'Енергийната напитка или предтренировъчната добавка може да съдържа повече кофеин, отколкото очаквате. При по-висок прием значение имат както количеството, така и часът.',
-      action: 'Проверете количеството кофеин на етикета на следобедната си напитка или добавка. Ако спите трудно, опитайте да приемате най-голямото количество по-рано или изберете по-малка порция или безкофеинова напитка.',
+      whyItMatters: 'Пълноценният сън помага да сте по-бодри и да се справяте по-лесно на следващия ден. Изпитването показва защо количеството кофеин може да е толкова важно, колкото и часът. Измерен е сънят при малка група мъже. Индивидуалната реакция може да е различна.',
+      action: 'Ако заспивате трудно, вижте кога обикновено пиете последното си кафе, чай или енергийна напитка. Опитайте да я изпиете по-рано или изберете по-малка порция или безкофеинова напитка и проследете как спите.',
       safety: 'Високата доза е използвана като условие в изпитването. Ако сте бременна, кърмите, имате здравословен проблем или приемате лекарства с възможни взаимодействия, обсъдете подходящия прием на кофеин с лекар.',
     },
   },
   {
-    id: 'stair-exercise', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-27',
+    id: 'stair-exercise', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-28',
     sourceIds: ['stairExerciseTrial', 'activityStart', 'patrickInterview'],
+    researchProtocol: [
+      {
+        title: {en: 'Stair routine in the six-week trial', bg: 'Режим със стълби в шестседмичното изпитване'},
+        body: {
+          en: 'Inactive young adults climbed three flights vigorously, three separate times on a training day, three days per week. The bouts were separated by one to four hours. The study tested vigorous effort. Choose an everyday pace that suits your balance and fitness.',
+          bg: 'Млади хора с ниска активност изкачват енергично три етажа по три отделни пъти в тренировъчен ден, три дни седмично. Между изкачванията има от един до четири часа. Изпитването използва висока интензивност. В ежедневието изберете темпо, съобразено със стабилността и физическата ви форма.',
+        },
+        sourceIds: ['stairExerciseTrial'],
+      },
+    ],
     study: {
       preview: {
         label: {en: 'Six-week randomized fitness trial', bg: 'Шестседмично рандомизирано изпитване за физическа форма'},
@@ -481,7 +579,7 @@ export const lifestyleStudies = [
       title: 'Three flights at a time improved aerobic fitness in six weeks',
       summary: 'In a small trial of inactive young adults, brief, vigorous stair climbs repeated during the day modestly improved peak oxygen uptake.',
       findings: 'Twenty-four adults were randomly assigned to a stair program or a control group. Each training bout was a vigorous climb of three flights. The group did three separate bouts on training days, three days a week, for six weeks.',
-      whyItMatters: 'A short bout of movement can fit between everyday tasks. The experiment suggests that several short efforts can add up to a change in fitness for some people.',
+      whyItMatters: 'An aerobic reserve makes it easier to take stairs, walk uphill or keep up when you are in a hurry. The trial found an improvement in fitness in previously inactive young adults. It was too small and short to measure heart disease or lifespan.',
       action: 'Try taking one convenient flight at a pace you can manage, using the rail as needed. Build gradually if that feels comfortable.',
       safety: 'If you are unsteady on stairs, choose a safer activity on level ground. Ask for advice before starting vigorous exercise if you have a heart or lung condition.',
     },
@@ -489,7 +587,7 @@ export const lifestyleStudies = [
       title: 'Кратки изкачвания подобриха аеробната форма за шест седмици',
       summary: 'В малко изпитване при неактивни млади възрастни кратки енергични изкачвания по стълби, повтаряни през деня, подобряват умерено върховото потребление на кислород.',
       findings: 'Двадесет и четири възрастни са разпределени на случаен принцип в група с изкачвания и контролна група. Всяко усилие включва енергично изкачване на три стълбищни рамена. Участниците правят по три отделни изкачвания на ден, три дни седмично, в продължение на шест седмици.',
-      whyItMatters: 'Едно кратко усилие може да се вмести между ежедневните задачи. Изпитването подсказва, че няколко кратки натоварвания могат заедно да доведат до промяна във формата при част от хората.',
+      whyItMatters: 'Аеробната издръжливост улеснява изкачването на стълби, ходенето нагоре и бързането. Изпитването установява подобрение във физическата форма при млади хора, които преди това се движат малко. То е твърде малко и кратко, за да измери сърдечни заболявания или дълголетие.',
       action: 'Опитайте да изкачите един удобен за вас участък в темпо, което понасяте, като ползвате парапета при нужда. Увеличавайте постепенно, ако се чувствате добре.',
       safety: 'Ако сте нестабилни по стълби, изберете по-безопасна дейност на равно. При сърдечно или белодробно заболяване потърсете съвет преди енергично натоварване.',
     },

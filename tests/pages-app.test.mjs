@@ -142,7 +142,18 @@ test('Pages runs the actual app without a backend, fake account or stored health
   await click(`.biohacks-cards [data-id="${id}"]`);
   assert.ok($('.biohacks-takeaway .biohacks-study-art img').getAttribute('src').endsWith(`/assets/biohacks/${id}.webp`));
   assert.equal($('.biohacks-findings dd').textContent,result);
-  assert.equal($('.biohacks-action h2').textContent.trim(),'Why it matters');
+  assert.equal($('.biohacks-action h2').textContent.trim(),'Why it matters for healthy aging');
+  assert.equal($('.biohacks-protocol h2').textContent,'Amounts and routines studied');
+  assert.match($('.biohacks-protocol-note').textContent,/Ask your healthcare provider/);
+  assert.ok($('.biohacks-protocol [data-longevity-source]'));
+  if(id==='creatine-strength'){
+   assert.match($('.biohacks-protocol').textContent,/5 g\/day for six weeks/);
+   assert.match($('.biohacks-protocol').textContent,/0\.2 g\/kg/);
+   await click('#language-toggle');
+   assert.equal($('.biohacks-protocol h2').textContent,'Изследвани количества и режими');
+   assert.match($('.biohacks-protocol').textContent,/0,2 г\/кг/);
+   await click('#language-toggle');
+  }
   await click('.biohacks-mechanism summary');
   assert.match($('.biohacks-mechanism[open]').textContent,method);
   await click('.longevity-screen .task-back');

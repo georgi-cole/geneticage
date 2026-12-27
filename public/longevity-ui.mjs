@@ -46,6 +46,11 @@ const articleText = (article, field) => localized({en: article.en[field], bg: ar
 export const longevityArticle = id => articles.find(article => article.id === id);
 export const longevitySource = id => Object.hasOwn(sources, id) ? sources[id] : undefined;
 
+function articleSource(id) {
+  const {url, label} = longevitySource(id);
+  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-longevity-source="${esc(id)}">${localized(label)} ${uiIcon('external')}</a>`;
+}
+
 function disclaimerBlock() {
   return `<details class="biohacks-disclosure longevity-disclaimer">
     <summary>${uiIcon('spark')}<span>About this guidance</span>${uiIcon('down')}</summary>
@@ -174,6 +179,21 @@ function studyFindings(article) {
   </section>`;
 }
 
+function researchProtocol(article) {
+  if (!article.researchProtocol?.length) return '';
+  return `<section class="biohacks-findings biohacks-protocol">
+    <h2>Amounts and routines studied</h2>
+    ${article.category === 'supplements'
+      ? '<p class="biohacks-protocol-note">Study doses are for information. Ask your healthcare provider which supplement and dose, if any, are appropriate for you.</p>'
+      : ''}
+    ${article.researchProtocol.map(({title, body, sourceIds}) => `<div class="biohacks-protocol-entry">
+      <h3>${localized(title)}</h3>
+      <p>${localized(body)}</p>
+      <ul class="source-list">${sourceIds.map(id => `<li>${articleSource(id)}</li>`).join('')}</ul>
+    </div>`).join('')}
+  </section>`;
+}
+
 function studyMechanism({mechanism}) {
   return `<details class="biohacks-disclosure biohacks-mechanism">
     <summary>${uiIcon('science')}<span>The science behind it</span>${uiIcon('down')}</summary>
@@ -187,7 +207,7 @@ function articleDetail(article) {
   const study = article.study;
   const guide = article.guide;
   const practice = article.en.action
-    ? `<section class="biohacks-action"><h2>${uiIcon('check')} What you can do</h2><p>${articleText(article, 'action')}</p>
+    ? `<section class="biohacks-action"><h2>${uiIcon('check')} ${article.category === 'supplements' ? 'What to ask your healthcare provider' : 'What you can do'}</h2><p>${articleText(article, 'action')}</p>
         ${guide ? `<dl class="biohacks-guide-steps">${guide.steps.map(({title, body}) =>
           `<div><dt>${localized(title)}</dt><dd>${localized(body)}</dd></div>`).join('')}</dl>` : ''}
       </section>`
@@ -202,17 +222,15 @@ function articleDetail(article) {
       ${studyArtwork(article)}
     </header>
     ${study ? studyFindings(article) : ''}
-    ${study ? `<section class="biohacks-action"><h2>${uiIcon('pulse')} Why it matters</h2><p>${articleText(article, 'whyItMatters')}</p></section>`
+    ${study ? `<section class="biohacks-action"><h2>${uiIcon('pulse')} Why it matters for healthy aging</h2><p>${articleText(article, 'whyItMatters')}</p></section>`
       : `<section class="biohacks-findings"><h2>What the evidence shows</h2><p>${articleText(article, 'findings')}</p></section>`}
+    ${researchProtocol(article)}
     ${practice}
     ${studyMechanism(study || guide)}
     <details class="biohacks-disclosure biohacks-evidence">
       <summary>${uiIcon('report')}<span>Sources & safety</span>${uiIcon('down')}</summary>
       <div class="biohacks-evidence-body">
-        <h2>Sources</h2><ul class="source-list">${article.sourceIds.map(id => {
-          const {url, label} = longevitySource(id);
-          return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-longevity-source="${esc(id)}">${localized(label)} ${uiIcon('external')}</a></li>`;
-        }).join('')}</ul>
+        <h2>Sources</h2><ul class="source-list">${article.sourceIds.map(id => `<li>${articleSource(id)}</li>`).join('')}</ul>
         <h2>${article.category === 'supplements' ? 'Supplement safety' : 'Safety and suitability'}</h2><p>${articleText(article, 'safety')}</p>
         <div class="biohacks-review">
           <p><span>Content updated</span> <time datetime="${esc(article.updatedOn)}">${formatDate(article.updatedOn)}</time></p>

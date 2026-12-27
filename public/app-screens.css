@@ -129,6 +129,11 @@ footer {display:none}
 .biohacks-findings {display:grid;gap:12px;padding:clamp(15px,3vw,23px);border:1px solid var(--line);border-radius:16px;background:var(--paper)}
 .biohacks-findings h2,.biohacks-mechanism h2 {font-size:15px;font-weight:700}
 .biohacks-findings p {font-size:14px;line-height:1.55}
+.biohacks-protocol-note {color:var(--muted)}
+.biohacks-protocol-entry {display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.biohacks-protocol-entry h3 {margin:0;font-size:14px;font-weight:700;color:var(--accent)}
+.biohacks-protocol-entry p {margin:0}
+.biohacks-protocol-entry .source-list {margin:0}
 .biohacks-measures {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
 .biohacks-measures div {display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:11px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent-soft) 64%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line))}
 .biohacks-measures dt {font-size:12px;line-height:1.35;color:var(--muted)}
@@ -149,7 +154,7 @@ footer {display:none}
 .biohacks-evidence-body {display:grid;gap:10px;padding:14px 16px}
 .biohacks-evidence-body h2 {font-size:14px;font-weight:700}
 .biohacks-evidence-body .source-list {margin:0}
-.biohacks-evidence-body .source-list svg {height:13px;width:13px;vertical-align:middle}
+.biohacks-evidence-body .source-list svg,.biohacks-protocol .source-list svg {height:13px;width:13px;vertical-align:middle}
 .biohacks-review {padding-top:8px;border-top:1px solid var(--line);color:var(--muted)}
 .biohacks-review p {font-size:12px}
 .longevity-disclaimer p {padding:12px 14px;color:var(--muted);font-size:13px}

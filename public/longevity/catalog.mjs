@@ -656,11 +656,40 @@ export const articles = [
     "section": "research",
     "category": "supplements",
     "evidence": "primate",
-    "updatedOn": "2026-12-27",
+    "updatedOn": "2026-12-28",
     "sourceIds": [
       "vitaminCPrimate",
       "vitaminCAgeEstimates",
-      "vitaminC"
+      "vitaminC",
+      "vitaminCEfsa"
+    ],
+    "researchProtocol": [
+      {
+        "title": {
+          "en": "Primate study",
+          "bg": "Проучване при примати"
+        },
+        "body": {
+          "en": "Older macaques received 30 mg/kg of vitamin C daily for 40 months. A human dose for this immune-aging effect has yet to be established.",
+          "bg": "По-възрастни макаци получават 30 мг/кг витамин C дневно в продължение на 40 месеца. Дозата за подобен ефект върху стареенето на имунитета при хора остава неизвестна."
+        },
+        "sourceIds": [
+          "vitaminCPrimate"
+        ]
+      },
+      {
+        "title": {
+          "en": "Adult dietary reference",
+          "bg": "Референтен хранителен прием за възрастни"
+        },
+        "body": {
+          "en": "EFSA’s daily reference intakes from all sources are 95 mg for women and 110 mg for men. Peppers, kiwis and citrus are everyday sources.",
+          "bg": "Референтните стойности на EFSA за дневен прием от всички източници са 95 мг за жените и 110 мг за мъжете. Чушки, киви и цитруси са достъпни източници."
+        },
+        "sourceIds": [
+          "vitaminCEfsa"
+        ]
+      }
     ],
     "study": {
       "preview": {
@@ -722,14 +751,14 @@ export const articles = [
       "title": "Vitamin C made older monkeys’ bone marrow look younger",
       "summary": "The monkeys that got vitamin C had a larger share of the starter cells that can grow into B cells and T cells. Those help the body learn to recognize infections and respond to vaccines.",
       "findings": "Researchers assigned older female monkeys to daily vitamin C or water for 40 months. They took samples from the bone marrow, where new blood cells begin. One lab test estimated cell age from which genes were switched on. The other estimated age from chemical marks on the cells’ DNA.",
-      "whyItMatters": "People often respond less strongly to vaccines as they get older. This study gives researchers a specific change to look for in people. A human trial could track those same starter cells and test whether a shift in the marrow leads to better vaccine responses or fewer infections.",
+      "whyItMatters": "Your bone marrow supplies the cells that help you respond to vaccines and infections. The primate study found a change in those cells and in lab estimates of marrow age. The next question is whether that translates into better vaccine responses or fewer infections in people.",
       "safety": "High doses can upset your stomach. Check with a healthcare professional before taking a supplement if you have an iron-overload condition such as haemochromatosis."
     },
     "bg": {
       "title": "След прием на витамин C костният мозък на маймуните изглежда по-млад",
       "summary": "При маймуните, получавали витамин C, по-голям дял от клетките в костния мозък могат да се развият в B- и T-клетки. Те помагат на организма да се научи да разпознава инфекции и да реагира на ваксини.",
       "findings": "Учените разделят по-възрастни женски маймуни на две групи. В продължение на 40 месеца едната група получава витамин C всеки ден, а другата получава вода. Учените вземат проби от костния мозък, където се образуват кръвните клетки. Единият тест оценява възрастта на клетките според това кои гени са активни. Другият използва химичните белези по ДНК.",
-      "whyItMatters": "С възрастта хората често реагират по-слабо на ваксини. Проучването посочва конкретна промяна, която учените могат да потърсят при хората. Изпитване може да проследи същите начални клетки и да провери дали промяната в костния мозък води до по-добър отговор на ваксини или до по-малко инфекции.",
+      "whyItMatters": "Костният мозък произвежда клетките, които ви помагат да реагирате на ваксини и инфекции. Проучването при примати установява промяна в тези клетки и в лабораторните оценки на възрастта на костния мозък. Следващият въпрос е дали това води до по-добър отговор на ваксини или по-малко инфекции при хората.",
       "safety": "Високите дози могат да причинят стомашен дискомфорт. Ако имате заболяване с натрупване на желязо, например хемохроматоза, обсъдете евентуалния прием на добавка с медицински специалист."
     }
   },
@@ -738,11 +767,26 @@ export const articles = [
     "section": "research",
     "category": "supplements",
     "evidence": "human",
-    "updatedOn": "2026-12-27",
+    "updatedOn": "2026-12-28",
     "sourceIds": [
       "nrWalking",
       "nr",
       "nadFunction"
+    ],
+    "researchProtocol": [
+      {
+        "title": {
+          "en": "NR in the walking trial",
+          "bg": "NR в изпитването за ходене"
+        },
+        "body": {
+          "en": "Adults with peripheral artery disease took 1,000 mg of nicotinamide riboside (NR) daily for six months. The evidence does not establish a dose for energy or longevity in healthy adults, and NMN is a different compound.",
+          "bg": "Хора с периферна артериална болест приемат 1000 мг никотинамид рибозид (NR) дневно за шест месеца. Липсва установена доза за повече енергия или дълголетие при здрави възрастни, а NMN е различно съединение."
+        },
+        "sourceIds": [
+          "nrWalking"
+        ]
+      }
     ],
     "study": {
       "preview": {
@@ -804,14 +848,14 @@ export const articles = [
       "title": "An NAD⁺ booster put to the six-minute walk test",
       "summary": "How much farther can you walk in six minutes? In a small trial of people with poor blood flow in the legs, those who took nicotinamide riboside (NR) gained about 7 meters on the test. The placebo group lost about 11.",
       "findings": "Researchers assigned 90 adults with narrowed leg arteries to NR, NR plus resveratrol, or a placebo. After six months, the change in walking distance favored NR alone by 17.6 meters over placebo. The small trial leaves room for a wide range of possible benefits.",
-      "whyItMatters": "Poor circulation in the legs can make everyday walks difficult. This trial measured something people can feel in daily life. A larger trial can test whether that lead holds up. A review of NR and NMN trials found no reliable improvement in muscle strength or physical function across older adults overall.",
+      "whyItMatters": "Walking to the shops or keeping up on a family outing is a real measure of independence. The extra distance was seen in people with poor leg circulation. A review of NR and NMN trials found no reliable improvement in physical function across older adults overall.",
       "safety": "Short trials provide limited information about long-term safety. Discuss the exact product with a clinician or pharmacist if you are considering it."
     },
     "bg": {
       "title": "Прекурсор на NAD⁺ в шестминутен тест за ходене",
       "summary": "Колко по-далеч можете да стигнете за шест минути? В малко изпитване при хора с нарушено кръвообращение в краката приемалите никотинамид рибозид (NR) изминават около 7 метра повече на теста. Групата с плацебо изминава около 11 метра по-малко.",
       "findings": "Учените разпределят на случаен принцип 90 възрастни със стеснени артерии на краката. Те получават NR, NR с ресвератрол или плацебо. След шест месеца разликата в промяната на разстоянието е 17,6 метра в полза на групата само с NR спрямо плацебо. Малкият брой участници ограничава точността на тази оценка.",
-      "whyItMatters": "Нарушеното кръвообращение в краката може да затрудни дори обикновена разходка. Затова учените измерват нещо, което хората могат да усетят в ежедневието си. По-голямо изпитване може да потвърди резултата. Преглед на изпитвания с NR и NMN не установява убедително подобрение в мускулната сила или физическите способности при хората в напреднала възраст като цяло.",
+      "whyItMatters": "Да стигнете пеша до магазина или да вървите в крак със семейството си е част от самостоятелността. По-дългото разстояние е отчетено при хора с нарушено кръвообращение в краката. Преглед на изпитвания с NR и NMN не намира убедително подобрение във физическите способности при хората в напреднала възраст като цяло.",
       "safety": "Кратките изпитвания дават ограничена информация за безопасността при продължителен прием. Ако обмисляте добавка, обсъдете конкретния продукт с лекар или фармацевт."
     }
   },
@@ -820,22 +864,71 @@ export const articles = [
     "section": "research",
     "category": "supplements",
     "evidence": "human",
-    "updatedOn": "2026-12-27",
+    "updatedOn": "2026-12-28",
     "sourceIds": [
       "creatineStrengthReview",
       "creatineStrengthUpdate",
+      "creatineFiveGramTrial",
       "creatineSafety",
-      "patrickInterview"
+      "patrickInterview",
+      "creatineCognitionTrial",
+      "creatineCognitionReview",
+      "creatineEfsa",
+      "creatineSleepTrial"
+    ],
+    "researchProtocol": [
+      {
+        "title": {
+          "en": "Strength and lean mass",
+          "bg": "Сила и чиста телесна маса"
+        },
+        "body": {
+          "en": "A common maintenance amount in exercise studies is 3–5 g/day of creatine monohydrate. In a small 12-week trial, older women who took 5 g/day and did strength exercise three days a week gained more strength and lean mass than those who exercised with placebo.",
+          "bg": "В изпитвания с упражнения често се използва поддържащо количество от 3–5 г креатин монохидрат дневно. В малко 12-седмично изпитване по-възрастни жени приемат по 5 г дневно и правят силови упражнения три дни седмично. Силата и чистата им телесна маса се увеличават повече, отколкото при упражнения с плацебо."
+        },
+        "sourceIds": [
+          "creatineFiveGramTrial",
+          "creatineSafety"
+        ]
+      },
+      {
+        "title": {
+          "en": "Memory and everyday thinking",
+          "bg": "Памет и мислене в ежедневието"
+        },
+        "body": {
+          "en": "A trial in 123 adults tested 5 g/day for six weeks and found at most a small, uncertain effect. A pooled review suggests a possible memory benefit. EFSA found the evidence insufficient to establish a general cognition benefit.",
+          "bg": "Изпитване при 123 възрастни използва 5 г дневно за шест седмици и намира най-много малък, несигурен ефект. Обединен преглед подсказва възможна полза за паметта. Според EFSA данните са недостатъчни за установяване на обща полза за мисловните способности."
+        },
+        "sourceIds": [
+          "creatineCognitionTrial",
+          "creatineCognitionReview",
+          "creatineEfsa"
+        ]
+      },
+      {
+        "title": {
+          "en": "Thinking after a night without sleep",
+          "bg": "Мислене след нощ без сън"
+        },
+        "body": {
+          "en": "In a lab study, 29 adults took one 0.2 g/kg dose during a 21-hour period awake. Compared with placebo, performance dropped less on some reasoning and attention tasks. This large, one-off amount was tested under supervision. Effects on normal sleep and recovery remain unknown.",
+          "bg": "В лабораторно изпитване 29 възрастни получават еднократна доза от 0,2 г/кг в рамките на 21 часа будуване. В сравнение с плацебо представянето им спада по-малко при някои задачи за логика и внимание. Голямата еднократна доза е изпитана под наблюдение. Ефектът върху нормалния сън и възстановяването остава неизвестен."
+        },
+        "sourceIds": [
+          "creatineSleepTrial"
+        ]
+      }
     ],
     "study": {
       "preview": {
         "label": {
-          "en": "Review of 22 randomized trials",
-          "bg": "Преглед на 22 рандомизирани изпитвания"
+          "en": "Human studies · strength and thinking",
+          "bg": "Изпитвания при хора · сила и мислене"
         },
         "summary": {
-          "en": "Older adults who took creatine alongside strength training gained more lean mass and strength.",
-          "bg": "По-възрастните участници, които съчетават креатин със силови тренировки, увеличават повече чистата си маса и силата си."
+          "en": "Trials found a strength benefit with exercise. Lab studies found early signs for thinking after sleep loss.",
+          "bg": "Изпитванията показват полза за силата при упражнения и ранни данни за мисленето след недоспиване."
         }
       },
       "measures": [
@@ -863,12 +956,12 @@ export const articles = [
       "mechanism": [
         {
           "title": {
-            "en": "Fast energy for a hard effort",
-            "bg": "Бърза енергия за кратко усилие"
+            "en": "How muscle and brain cells recharge",
+            "bg": "Как мускулите и мозъкът възстановяват енергията си"
           },
           "body": {
-            "en": "Muscles store creatine as phosphocreatine. During a hard effort, it helps quickly refill ATP, the molecule muscles use to contract. That can help during repeated efforts such as sets of lifts.",
-            "bg": "Мускулите съхраняват креатина като фосфокреатин. При натоварване той помага бързо да се възстанови АТФ, молекулата, която мускулите използват за съкращение. Това може да помогне при повтарящи се усилия, като серии от упражнения с тежести."
+            "en": "Muscle and brain cells store some creatine as phosphocreatine. It helps replenish ATP, the fuel cells use when they work. This helps explain why researchers study both repeated muscle effort and thinking when the brain is under strain from sleep loss.",
+            "bg": "Мускулните и мозъчните клетки съхраняват част от креатина като фосфокреатин. Той помага за възстановяването на АТФ, горивото, което клетките използват при работа. Затова учените изследват креатина и при повтарящо се мускулно усилие, и при мисловни задачи, когато мозъкът е натоварен от недоспиване."
           }
         },
         {
@@ -884,20 +977,20 @@ export const articles = [
       ]
     },
     "en": {
-      "title": "Creatine gave older lifters an edge in 22 trials",
-      "summary": "In a review of 22 trials, older adults taking creatine with strength training gained about 1.37 kg more lean mass than people training with a placebo. They also made greater strength gains.",
-      "findings": "The review combined data from 721 adults who took creatine or a placebo while doing resistance training. Training typically took place two or three times a week. The trials lasted between seven and 52 weeks.",
-      "whyItMatters": "Strength helps with carrying groceries and getting up from a chair. A 2026 review found a small added strength benefit with creatine and training in older adults. The result is most useful for people who already have a repeatable strength routine.",
-      "action": "Start with regular strength sessions and track what you can lift or how many repetitions you can do. If you are considering creatine monohydrate, bring the product label and your medication list to a clinician or pharmacist.",
-      "safety": "Creatine can increase water weight and can cause stomach discomfort. If you have kidney disease, ask your clinician before taking it. Tell your clinician if you take creatine before kidney blood tests."
+      "title": "Creatine for everyday strength. What about the brain?",
+      "summary": "Older adults who took creatine alongside strength exercise gained more strength and lean mass in a review of 22 trials. Smaller studies also suggest it may help with some thinking tasks after a night without sleep.",
+      "findings": "Strength exercise in the 22 trials generally took place two or three times a week. A separate 2026 review still found a small strength benefit, while the results for muscle mass and physical function were uncertain. Studies of thinking tested very different doses and circumstances, from normal daily use to a single dose during sleep loss.",
+      "whyItMatters": "Leg strength helps you stand up from a low seat, carry shopping and stay independent as you age. Creatine may add a small strength benefit to regular resistance exercise. The brain research is earlier. Possible reductions in performance loss after a missed night of sleep are different from feeling more alert every day or sleeping better.",
+      "action": "If you are curious about creatine, tell your healthcare provider which outcome matters to you and bring the product label and your medication list. Ask whether creatine monohydrate fits your health history and whether you need to change how you interpret kidney blood tests.",
+      "safety": "Creatine can increase water weight and cause stomach discomfort. Check first with a healthcare professional if you have kidney disease. Tell them about creatine before a kidney blood test. The sleep-loss studies used large single doses under supervision."
     },
     "bg": {
-      "title": "Креатинът даде предимство при силови тренировки в 22 изпитвания",
-      "summary": "Преглед на 22 изпитвания установява, че по-възрастните участници, които тренират с креатин, натрупват средно с 1,37 кг повече чиста маса от тези, които тренират с плацебо. Силата им също се увеличава повече.",
-      "findings": "Прегледът обединява данни за 721 възрастни, които приемат креатин или плацебо и правят силови упражнения. Тренировките обикновено са два или три пъти седмично. Изпитванията продължават между седем и 52 седмици.",
-      "whyItMatters": "Силата помага при носене на покупки и ставане от стол. Преглед от 2026 г. установява малка допълнителна полза за силата при по-възрастни хора, които съчетават тренировки с креатин. Резултатът е най-полезен за хора с устойчив режим на силови тренировки.",
-      "action": "Започнете с редовни силови упражнения и следете каква тежест вдигате или колко повторения правите. Ако обмисляте креатин монохидрат, покажете етикета на продукта и списъка с лекарствата си на лекар или фармацевт.",
-      "safety": "Креатинът може да увеличи теглото чрез задържане на вода и да причини стомашен дискомфорт. Ако имате бъбречно заболяване, посъветвайте се с лекар преди прием. Споменете приема на креатин преди кръвни изследвания за бъбречна функция."
+      "title": "Креатин за сила в ежедневието. А за мозъка?",
+      "summary": "Преглед на 22 изпитвания показва повече сила и чиста телесна маса при по-възрастни хора, които съчетават креатин със силови упражнения. По-малки проучвания подсказват възможна полза за някои мисловни задачи след безсънна нощ.",
+      "findings": "Силовите упражнения в 22-те изпитвания обикновено са два или три пъти седмично. Отделен преглед от 2026 г. отчита малка полза за силата, но резултатите за мускулната маса и физическите способности са несигурни. Изпитванията за мислене използват много различни дози и условия, от всекидневен прием до еднократна доза при недоспиване.",
+      "whyItMatters": "Силата на краката ви помага да станете от нисък стол, да носите покупки и да запазите самостоятелността си с възрастта. Креатинът може да добави малка полза за силата към редовните упражнения със съпротивление. Данните за мозъка са по-ранни. По-доброто справяне с някои задачи след безсънна нощ не показва, че ще сте по-бодри всеки ден или ще спите по-добре.",
+      "action": "Ако обмисляте креатин, кажете на медицинския си специалист какъв резултат ви интересува и покажете етикета на продукта и списъка с лекарствата си. Попитайте дали креатин монохидрат е подходящ за вас и дали приемът може да повлияе на тълкуването на бъбречните изследвания.",
+      "safety": "Креатинът може да увеличи теглото чрез задържане на вода и да причини стомашен дискомфорт. При бъбречно заболяване първо се консултирайте с медицински специалист. Кажете за приема преди кръвни изследвания за бъбречна функция. При изпитванията с недоспиване използват големи еднократни дози под наблюдение."
     }
   },
   {
@@ -977,11 +1070,26 @@ export const articles = [
     "section": "research",
     "category": "food",
     "evidence": "human",
-    "updatedOn": "2026-12-27",
+    "updatedOn": "2026-12-28",
     "sourceIds": [
       "fermentedTrial",
       "dairySafety",
       "spectorInterview"
+    ],
+    "researchProtocol": [
+      {
+        "title": {
+          "en": "Fermented foods in the Stanford trial",
+          "bg": "Ферментирали храни в изпитването на Станфорд"
+        },
+        "body": {
+          "en": "The 10-week trial built toward six servings a day from a mix of foods such as live-culture yogurt, kefir and fermented vegetables. A single serving is easier to fit into meals, but its effect on the same markers was not measured.",
+          "bg": "В 10-седмичното изпитване участниците постепенно достигат цел от шест порции дневно от различни храни, например кисело мляко с живи култури, кефир и ферментирали зеленчуци. Една порция се вписва по-лесно в менюто, но ефектът ѝ върху същите показатели не е измерен."
+        },
+        "sourceIds": [
+          "fermentedTrial"
+        ]
+      }
     ],
     "study": {
       "preview": {
@@ -1043,7 +1151,7 @@ export const articles = [
       "title": "19 inflammation markers fell on a fermented-food diet",
       "summary": "After a diet rich in fermented foods, people in a small Stanford trial had a wider variety of gut microbes and lower levels of several proteins linked to inflammation.",
       "findings": "Researchers assigned generally healthy adults to a diet high in fermented foods or one high in fiber. After ten weeks of dietary changes, 19 inflammatory proteins were lower in the fermented-food group. The study’s main immune score showed no clear change in either group.",
-      "whyItMatters": "The gut is a place where food, microbes and immune cells interact daily. The study detected a shift in that relationship through stool and blood tests. Whether the change affects the number of infections or long-term health remains open.",
+      "whyItMatters": "Changing what you eat can change the signals your gut sends to your immune system. This trial found lower levels of several inflammatory proteins and a wider mix of gut microbes. Whether that translates into fewer infections or better long-term health is still open.",
       "action": "If you like and tolerate dairy, try plain live-culture yogurt or kefir with a meal. The trial studied a mix of fermented foods consumed regularly at higher intakes.",
       "safety": "Choose products made from pasteurized milk. If your immune system is severely weakened, ask your care team which fermented foods are appropriate for you."
     },
@@ -1051,7 +1159,7 @@ export const articles = [
       "title": "19 показателя за възпаление спаднаха при хранене с повече ферментирали храни",
       "summary": "След хранене с повече ферментирали храни участниците в малко изпитване на Станфорд имат по-разнообразни чревни микроби и по-ниски нива на няколко белтъка, свързани с възпаление.",
       "findings": "Учените разпределят възрастни в добро общо здраве в две групи. Едната приема повече ферментирали храни, а другата повече фибри. След десет седмици нивата на 19 белтъка, свързани с възпаление, са по-ниски в групата с ферментирали храни. Основният имунен показател не се променя убедително в нито една от групите.",
-      "whyItMatters": "В червата храната, микробите и имунните клетки взаимодействат всеки ден. Чрез изследване на кръв и изпражнения учените установяват промяна в това взаимодействие. Остава открит въпросът дали тя влияе на честотата на инфекциите или на здравето в дългосрочен план.",
+      "whyItMatters": "Промяната в храненето може да промени сигналите от червата към имунната система. В изпитването спадат няколко възпалителни белтъка, а чревните микроорганизми стават по-разнообразни. Остава открит въпросът дали това означава по-малко инфекции или по-добро здраве в дългосрочен план.",
       "action": "Ако харесвате и понасяте млечни продукти, опитайте кисело мляко с живи култури или кефир към едно хранене. В изпитването участниците редовно приемат по-големи количества от различни ферментирали храни.",
       "safety": "Избирайте продукти от пастьоризирано мляко. Ако имунната ви система е силно отслабена, обсъдете с лекуващия екип кои ферментирали храни са подходящи за вас."
     }
@@ -1061,11 +1169,27 @@ export const articles = [
     "section": "research",
     "category": "lifestyle",
     "evidence": "human",
-    "updatedOn": "2026-12-27",
+    "updatedOn": "2026-12-28",
     "sourceIds": [
       "fallReview",
       "balanceExercises",
-      "attiaInterview"
+      "attiaInterview",
+      "fallsGuideline"
+    ],
+    "researchProtocol": [
+      {
+        "title": {
+          "en": "Fall-prevention program",
+          "bg": "Програма за предотвратяване на падания"
+        },
+        "body": {
+          "en": "International guidance for older adults recommends balance and functional exercises at least three times a week for at least 12 weeks, tailored to ability and made gradually more challenging. Continued practice helps maintain the effect.",
+          "bg": "Международните насоки за хора в напреднала възраст препоръчват упражнения за баланс и ежедневни движения поне три пъти седмично в продължение на поне 12 седмици. Натоварването се съобразява с възможностите и постепенно се увеличава. Продължаването на упражненията помага да се запази ефектът."
+        },
+        "sourceIds": [
+          "fallsGuideline"
+        ]
+      }
     ],
     "study": {
       "preview": {
@@ -1127,7 +1251,7 @@ export const articles = [
       "title": "Balance training cut falls by nearly a quarter",
       "summary": "Across 39 trials, older adults who practiced balance and everyday movements fell 24% less often than the comparison groups. Researchers counted actual falls.",
       "findings": "The Cochrane review combined randomized trials of older adults living in the community. The 24% estimate came from programs focused on balance and movements such as stepping or transferring weight. The routines varied across trials and generally involved regular practice.",
-      "whyItMatters": "A fall can interrupt daily life and make people less confident about walking or going out. Practicing movements that keep you steady gives you something concrete to work on before those tasks become harder.",
+      "whyItMatters": "Fewer falls can mean fewer injuries and more confidence walking, shopping or getting out on your own. The trials counted actual falls. Programs that train both balance and everyday movement help protect independence as you age.",
       "action": "Start beside a fixed kitchen counter. With your hand on it, try placing one heel just ahead of the other foot’s toes, then switch sides. Build from there with a regular balance and strength program that fits your ability.",
       "safety": "Keep a secure support within reach. If you have fallen recently, feel dizzy, or are unsteady on your feet, ask a physiotherapist or clinician for a tailored plan."
     },
@@ -1135,7 +1259,7 @@ export const articles = [
       "title": "Тренировките за баланс намалиха паданията с близо една четвърт",
       "summary": "В 39 изпитвания хората в напреднала възраст, които тренират баланс и ежедневни движения, падат с 24% по-рядко от участниците в контролните групи. Учените броят действителни падания.",
       "findings": "Прегледът на Cochrane обединява рандомизирани изпитвания с възрастни хора, които живеят в обичайната си среда. Оценката от 24% идва от програми за баланс и движения като пристъпване и пренасяне на тежестта. Програмите се различават, но обикновено изискват редовни упражнения.",
-      "whyItMatters": "Едно падане може да наруши ежедневието и да разклати увереността при ходене или излизане навън. Упражненията за стабилност дават възможност да тренирате конкретни движения, преди те да станат по-трудни.",
+      "whyItMatters": "По-малко падания могат да означават по-малко травми и повече увереност при ходене, пазаруване или самостоятелно излизане. Изпитванията броят действителни падания. Програмите за баланс и ежедневни движения помагат да запазите самостоятелността си с възрастта.",
       "action": "Застанете до стабилен кухненски плот и се подпрете с ръка. Поставете петата на единия крак пред пръстите на другия, после сменете страните. Продължете с редовна програма за сила и баланс, съобразена с възможностите ви.",
       "safety": "Дръжте се за сигурна опора. Ако скоро сте падали, имате замайване или се чувствате нестабилно, потърсете индивидуални насоки от физиотерапевт или медицински специалист."
     }
@@ -1145,11 +1269,26 @@ export const articles = [
     "section": "research",
     "category": "food",
     "evidence": "human",
-    "updatedOn": "2026-12-27",
+    "updatedOn": "2026-12-28",
     "sourceIds": [
       "mealTimingReview",
       "mealTimingSafety",
       "sinclairMeals"
+    ],
+    "researchProtocol": [
+      {
+        "title": {
+          "en": "How the review compared meal times",
+          "bg": "Как прегледът сравнява часовете за хранене"
+        },
+        "body": {
+          "en": "Researchers grouped early schedules by a last meal before 17:00 and late schedules by a last meal after 19:00. They compared windows shorter than, equal to or longer than eight hours. These were study categories, and the ideal window length remains uncertain.",
+          "bg": "Изследователите групират като ранни режимите с последно хранене преди 17:00 ч., а като късни тези след 19:00 ч. Те сравняват периоди за хранене под, равни на и над осем часа. Това са групи за сравнение, а най-подходящата продължителност остава несигурна."
+        },
+        "sourceIds": [
+          "mealTimingReview"
+        ]
+      }
     ],
     "study": {
       "preview": {
@@ -1211,7 +1350,7 @@ export const articles = [
       "title": "The earlier dinner window that lowered fasting insulin",
       "summary": "A review of 41 trials found that people who confined meals to earlier hours had lower fasting insulin than those who followed later schedules.",
       "findings": "The researchers compared trials of different meal schedules and window lengths. They grouped windows by the time of the last meal. Compared with late windows, early windows lowered fasting insulin by an estimated 3.32 µIU/mL on average.",
-      "whyItMatters": "The result gives you a different variable to consider if most of your eating lands late in the day. The studies measured metabolic markers. They leave open how much benefit comes from a small change in your usual dinner time.",
+      "whyItMatters": "Blood sugar control tends to get harder as people age. Lower fasting insulin is one sign that the body may need less insulin to manage glucose. The trials compared full eating schedules. Whether shifting just your usual dinner changes diabetes risk remains open.",
       "action": "If dinner often falls close to bedtime, move it earlier on a few days when that fits. Keep meals adequate and choose a schedule you can comfortably repeat.",
       "safety": "If you take insulin or other medicines that can cause low blood sugar, discuss meal timing with your diabetes team before changing your schedule."
     },
@@ -1219,7 +1358,7 @@ export const articles = [
       "title": "По-ранното хранене понижи инсулина на гладно",
       "summary": "Преглед на 41 изпитвания установява, че участниците, които се хранят в по-ранните часове, имат по-нисък инсулин на гладно от тези с по-късен режим.",
       "findings": "Учените сравняват различни часове и периоди за хранене. Разделят режимите според часа на последното хранене. При по-ранен режим инсулинът на гладно е средно с 3,32 µIU/mL по-нисък спрямо по-късния.",
-      "whyItMatters": "Ако по-голямата част от храненето ви е късно през деня, часът е още нещо, което можете да обмислите. В изпитванията са измерени метаболитни показатели. Остава неизвестно колко би помогнало малко изместване на обичайния час за вечеря.",
+      "whyItMatters": "С годините контролът на кръвната захар често става по-труден. По-ниският инсулин на гладно е един знак, че организмът може да се справя с глюкозата с по-малко инсулин. Изпитванията сравняват цели режими на хранене. Остава открито дали преместването само на вечерята влияе на риска от диабет.",
       "action": "Ако често вечеряте непосредствено преди лягане, опитайте да вечеряте по-рано в дни, в които това ви е удобно. Хранете се достатъчно и изберете режим, който можете да спазвате без затруднение.",
       "safety": "Ако приемате инсулин или други лекарства, които могат да понижат прекомерно кръвната захар, обсъдете промяната в часовете за хранене с лекаря, който проследява диабета ви."
     }
@@ -1229,10 +1368,26 @@ export const articles = [
     "section": "research",
     "category": "food",
     "evidence": "human",
-    "updatedOn": "2026-12-27",
+    "updatedOn": "2026-12-28",
     "sourceIds": [
       "saltStrokeTrial",
       "whoSalt"
+    ],
+    "researchProtocol": [
+      {
+        "title": {
+          "en": "Salt blend in the stroke trial",
+          "bg": "Състав на солта в изпитването за инсулт"
+        },
+        "body": {
+          "en": "Households used a blend of 75% sodium chloride and 25% potassium chloride in place of regular household salt for an average of 4.7 years. The change was a substitution. Check whether potassium salt is suitable for everyone sharing the meals.",
+          "bg": "Домакинствата заменят обикновената сол със смес от 75% натриев хлорид и 25% калиев хлорид средно за 4,7 години. Сместа заема мястото на обичайната сол. Проверете дали калиевата сол е подходяща за всички, които ядат от храната."
+        },
+        "sourceIds": [
+          "saltStrokeTrial",
+          "whoSalt"
+        ]
+      }
     ],
     "study": {
       "preview": {
@@ -1294,7 +1449,7 @@ export const articles = [
       "title": "A salt swap cut stroke rates by 14% in a high-risk group",
       "summary": "People in rural China who switched to a potassium-enriched, lower-sodium salt had fewer strokes over nearly five years than those who kept using regular salt.",
       "findings": "Researchers assigned 600 villages to regular salt or a substitute made with 25% potassium chloride. Participants had previously had a stroke or were at least 60 with high blood pressure. The stroke rate was 29.14 vs 33.65 per 1,000 person-years.",
-      "whyItMatters": "High blood pressure is a major risk factor for stroke. In this trial, a change to the salt people cooked with made a measurable difference in a population with a high starting risk.",
+      "whyItMatters": "Preventing a stroke can protect speech, movement and the ability to live independently. This is one of the studies in the library that counted strokes and deaths over years. The size of the benefit applies to the older, higher-risk adults studied.",
       "action": "If you use table salt, check the label for a lower-sodium blend that contains potassium. Before switching, check whether it is suitable for everyone who shares the food.",
       "safety": "Ask a clinician or pharmacist before using a potassium salt substitute if you have kidney disease, take potassium or medicines that raise it, or if you are pregnant. WHO’s recommendation also excludes children."
     },
@@ -1302,7 +1457,7 @@ export const articles = [
       "title": "Смяна на солта намали честотата на инсултите с 14% при висок риск",
       "summary": "В селски райони на Китай хората, които преминават към сол с по-малко натрий и повече калий, получават по-малко инсулти за близо пет години от тези, които продължават да използват обикновена сол.",
       "findings": "Учените разпределят на случаен принцип 600 села да използват обикновена сол или заместител с 25% калиев хлорид. Участниците са преживели инсулт или са на поне 60 години с високо кръвно налягане. Честотата е 29,14 спрямо 33,65 инсулта на 1000 човеко-години.",
-      "whyItMatters": "Високото кръвно налягане е основен рисков фактор за инсулт. В това изпитване промяната на солта за готвене води до измерима разлика при хора с висок изходен риск.",
+      "whyItMatters": "Предпазването от инсулт може да съхрани говора, движението и възможността за самостоятелен живот. Това проучване проследява инсулти и смъртни случаи в продължение на години. Размерът на ползата се отнася до изследваните по-възрастни хора с повишен риск.",
       "action": "Ако използвате готварска сол, потърсете на етикета смес с по-малко натрий, която съдържа калий. Преди да я използвате, проверете дали е подходяща за всички, които ще ядат от храната.",
       "safety": "Посъветвайте се с лекар или фармацевт, преди да използвате заместител на солта с калий, ако имате бъбречно заболяване, приемате калий или лекарства, които го повишават, или сте бременна. Препоръката на СЗО не обхваща и деца."
     }
@@ -1360,11 +1515,27 @@ export const articles = [
     "section": "research",
     "category": "lifestyle",
     "evidence": "observational",
-    "updatedOn": "2026-12-27",
+    "updatedOn": "2026-12-28",
     "sourceIds": [
       "cyclistImmuneStudy",
       "steeleImmunity",
       "activityStart"
+    ],
+    "researchProtocol": [
+      {
+        "title": {
+          "en": "Long-time cyclists and a general activity target",
+          "bg": "Дългогодишни колоездачи и обща цел за движение"
+        },
+        "body": {
+          "en": "The study observed adults who had cycled regularly for years. It assigned no rides or minimum distance. General adult guidance is at least 150 minutes a week of moderate aerobic activity. That is a population guideline, not an immune-cell threshold.",
+          "bg": "Изследването наблюдава възрастни, които карат редовно от години. То не задава брой карания или минимално разстояние. Общите насоки за възрастни са поне 150 минути умерена аеробна активност седмично. Това е обща препоръка за движение, а не праг за промени в имунните клетки."
+        },
+        "sourceIds": [
+          "cyclistImmuneStudy",
+          "activityStart"
+        ]
+      }
     ],
     "study": {
       "preview": {
@@ -1426,7 +1597,7 @@ export const articles = [
       "title": "Older cyclists had more newly released T cells",
       "summary": "Long-time cyclists in their 50s to 70s had a higher share of newly released T cells than inactive people of similar ages. For that measure, the cycling group looked similar to a younger comparison group.",
       "findings": "Researchers compared blood samples from 125 older cyclists, 75 inactive older adults and 55 younger adults. The study compared people’s existing activity habits, so the cyclists could also differ from the other groups in ways unrelated to riding.",
-      "whyItMatters": "New T cells help the immune system respond to things it has not encountered before. This study found a sign of better-preserved immune function worth investigating. The researchers did not count infections or compare vaccine responses.",
+      "whyItMatters": "T cells help you respond to infections you have never encountered. More newly produced T cells in long-time cyclists gives researchers a clue about immune aging. The study could not show that taking up cycling changes your infection risk. Cycling at a manageable pace is one way to build aerobic activity into ordinary errands.",
       "action": "If cycling is safe and comfortable for you, try making one short errand a regular bike trip or add a manageable ride to your week. Start at a pace you can sustain.",
       "safety": "Choose a safe route and wear a helmet. If you have health or mobility concerns about starting exercise, ask a healthcare professional which activities suit you."
     },
@@ -1434,7 +1605,7 @@ export const articles = [
       "title": "По-възрастните колоездачи имат повече новоосвободени T-клетки",
       "summary": "Дългогодишни колоездачи на възраст между 55 и 79 години имат по-висок дял новоосвободени T-клетки от неактивни хора на сходна възраст. По този показател колоездачите са близо до по-младата група за сравнение.",
       "findings": "Учените сравняват кръвни проби от 125 по-възрастни колоездачи, 75 неактивни възрастни и 55 по-млади участници. Те наблюдават съществуващите навици за движение, затова между групите може да има разлики, несвързани с колоезденето.",
-      "whyItMatters": "Новите T-клетки помагат на имунитета да реагира при среща с непознати заплахи. Проучването открива признак за по-добре запазена имунна функция, който заслужава допълнително изследване. Учените не отчитат броя на инфекциите или отговора към ваксини.",
+      "whyItMatters": "Т-клетките ви помагат да реагирате на инфекции, които организмът ви не е срещал. Повечето нови Т-клетки при дългогодишни колоездачи дават насока за стареенето на имунитета. Проучването не установява дали започването на колоездене променя риска от инфекции. Карането с удобно темпо е начин да включите аеробно движение в ежедневните си задачи.",
       "action": "Ако колоезденето е безопасно и удобно за вас, опитайте редовно да вършите една близка задача с колело или добавете кратък маршрут към седмицата си. Започнете с темпо, което можете да поддържате.",
       "safety": "Изберете безопасен маршрут и носете каска. Ако имате здравословни затруднения или ограничена подвижност, обсъдете с медицински специалист кои дейности са подходящи."
     }
@@ -1444,11 +1615,27 @@ export const articles = [
     "section": "research",
     "category": "lifestyle",
     "evidence": "human",
-    "updatedOn": "2026-12-27",
+    "updatedOn": "2026-12-28",
     "sourceIds": [
       "gumArteryTrial",
       "gumSafety",
       "steeleGums"
+    ],
+    "researchProtocol": [
+      {
+        "title": {
+          "en": "Dental treatment and home care",
+          "bg": "Лечение при зъболекар и грижа у дома"
+        },
+        "body": {
+          "en": "The trial compared professional intensive treatment with standard professional cleaning and followed people for two years. Home guidance includes brushing twice daily and cleaning between teeth daily. Persistent bleeding warrants a dental check.",
+          "bg": "Изпитването сравнява интензивно професионално лечение със стандартно почистване и проследява участниците две години. Грижата у дома включва миене на зъбите два пъти дневно и ежедневно почистване между тях. При продължаващо кървене потърсете зъболекар."
+        },
+        "sourceIds": [
+          "gumArteryTrial",
+          "gumSafety"
+        ]
+      }
     ],
     "study": {
       "preview": {
@@ -1510,7 +1697,7 @@ export const articles = [
       "title": "Treating gum disease slowed artery thickening",
       "summary": "Adults with gum disease who received intensive dental treatment had slightly thinner carotid artery walls than adults receiving standard cleaning two years later.",
       "findings": "Researchers assigned 135 adults with periodontitis to intensive treatment or standard care involving routine cleaning and polishing. The team used ultrasound at the start and through two years of follow-up. Vessel function was also better after intensive treatment.",
-      "whyItMatters": "Bleeding gums are common, and gum disease can damage the support around teeth. The trial links professional treatment to a measurable change beyond the mouth and gives people another reason to get persistent symptoms checked.",
+      "whyItMatters": "Healthy gums help you keep your teeth and eat comfortably as you age. Treating gum disease also changed a measure of artery health over two years. Whether it prevents a heart attack or stroke remains an open question.",
       "action": "Clean between your teeth daily using floss or a correctly sized interdental brush. Book a dental check if your gums regularly bleed when you brush or clean between your teeth.",
       "safety": "A dentist can tell whether bleeding is caused by periodontitis and whether you need professional treatment. Seek prompt dental advice for swollen gums with significant pain or loose teeth."
     },
@@ -1518,7 +1705,7 @@ export const articles = [
       "title": "Лечението на венците забави удебеляването на артерия",
       "summary": "Две години след интензивно стоматологично лечение възрастни с пародонтит имат малко по-тънка стена на сънната артерия от участниците със стандартно почистване на зъбите.",
       "findings": "Учените разпределят на случаен принцип 135 възрастни с пародонтит на интензивно лечение или обичайно почистване и полиране. Измерват артерията с ултразвук в началото и през следващите две години. Функцията на съдовете също е по-добра след интензивното лечение.",
-      "whyItMatters": "Кървенето от венците е често, а пародонтитът може да увреди тъканите около зъбите. Изпитването свързва професионалното лечение с измерима промяна извън устата и дава още една причина трайните симптоми да се проверят.",
+      "whyItMatters": "Здравите венци помагат да запазите зъбите си и да се храните удобно с възрастта. Лечението на заболяване на венците променя и показател за състоянието на артериите за две години. Дали предпазва от инфаркт или инсулт остава открит въпрос.",
       "action": "Почиствайте между зъбите всеки ден с конец или междузъбна четка с подходящ размер. Запишете час при стоматолог, ако венците редовно кървят при миене или почистване между зъбите.",
       "safety": "Стоматолог може да установи дали кървенето се дължи на пародонтит и дали имате нужда от професионално лечение. Потърсете навреме стоматолог при подути венци със силна болка или разклатени зъби."
     }
@@ -1781,10 +1968,10 @@ export const articles = [
       }
     },
     "en": {
-      "title": "A little more lean mass when protein met strength training"
+      "title": "Protein and the muscle you need as you age"
     },
     "bg": {
-      "title": "Протеинът добави малък бонус към силовите тренировки"
+      "title": "Протеин за мускулите, на които разчитате с възрастта"
     }
   },
   {
@@ -1795,8 +1982,8 @@ export const articles = [
     "study": {
       "preview": {
         "label": {
-          "en": "Review of 26 trials",
-          "bg": "Преглед на 26 изпитвания"
+          "en": "Review of 38 trials",
+          "bg": "Преглед на 38 изпитвания"
         },
         "summary": {
           "en": "Beans, lentils and chickpeas lowered LDL a little when they were eaten regularly.",
@@ -2132,6 +2319,104 @@ export const sources = {
     "label": {
       "en": "FDA · Microplastics in food and evidence gaps",
       "bg": "FDA · Микропластмаси в храните и ограничения на данните"
+    }
+  },
+  "vitaminCEfsa": {
+    "url": "https://doi.org/10.2903/j.efsa.2013.3418",
+    "label": {
+      "en": "EFSA · Dietary reference values for vitamin C",
+      "bg": "EFSA · Референтен прием на витамин C"
+    }
+  },
+  "vitaminAEfsa": {
+    "url": "https://www.efsa.europa.eu/en/press/news/150305",
+    "label": {
+      "en": "EFSA · Adult dietary reference intakes for vitamin A",
+      "bg": "EFSA · Референтен прием на витамин A при възрастни"
+    }
+  },
+  "teaEuLimit": {
+    "url": "https://eur-lex.europa.eu/eli/reg/2022/2340/oj",
+    "label": {
+      "en": "European Union · EGCG limits for green tea extract",
+      "bg": "Европейски съюз · Ограничения за EGCG в екстракта от зелен чай"
+    }
+  },
+  "creatineCognitionTrial": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37968687/",
+    "label": {
+      "en": "Sandkühler and colleagues · Creatine and cognitive performance",
+      "bg": "Sandkühler и съавтори · Креатин и мисловни способности"
+    }
+  },
+  "creatineFiveGramTrial": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23053133/",
+    "label": {
+      "en": "Randomized trial · Creatine and everyday movements in older women",
+      "bg": "Рандомизирано изпитване · Креатин и ежедневни движения при по-възрастни жени"
+    }
+  },
+  "creatineCognitionReview": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39070254/",
+    "label": {
+      "en": "Xu and colleagues · Creatine and cognition review",
+      "bg": "Xu и съавтори · Преглед за креатина и мисловните способности"
+    }
+  },
+  "creatineEfsa": {
+    "url": "https://doi.org/10.2903/j.efsa.2024.9100",
+    "label": {
+      "en": "EFSA · Assessment of the creatine cognition claim",
+      "bg": "EFSA · Оценка на данните за креатина и мисловните способности"
+    }
+  },
+  "creatineSleepTrial": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42075005/",
+    "label": {
+      "en": "Gordji-Nejad and colleagues · Creatine during sleep deprivation",
+      "bg": "Gordji-Nejad и съавтори · Креатин при недоспиване"
+    }
+  },
+  "proteinEfsa": {
+    "url": "https://www.efsa.europa.eu/en/press/news/120209",
+    "label": {
+      "en": "EFSA · Population reference intake for protein",
+      "bg": "EFSA · Референтен прием на протеин"
+    }
+  },
+  "pulseUpdate": {
+    "url": "https://doi.org/10.1161/JAHA.125.046659",
+    "label": {
+      "en": "Journal of the American Heart Association · 2026 review of 38 pulse trials",
+      "bg": "Journal of the American Heart Association · Преглед от 2026 г. на 38 изпитвания с бобови храни"
+    }
+  },
+  "fallsGuideline": {
+    "url": "https://doi.org/10.1093/ageing/afac205",
+    "label": {
+      "en": "World guidelines · Falls prevention for older adults",
+      "bg": "Световни насоки · Предотвратяване на падания при възрастни хора"
+    }
+  },
+  "sunscreenCancerTrial": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10475183/",
+    "label": {
+      "en": "Green and colleagues · Daily sunscreen and skin cancer",
+      "bg": "Green и съавтори · Ежедневна слънцезащита и рак на кожата"
+    }
+  },
+  "beetrootReview": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39069465/",
+    "label": {
+      "en": "2024 review · Beetroot juice and hypertension",
+      "bg": "Преглед от 2024 г. · Сок от цвекло и хипертония"
+    }
+  },
+  "vitaminDEfsa": {
+    "url": "https://doi.org/10.2903/j.efsa.2016.4547",
+    "label": {
+      "en": "EFSA · Dietary reference values for vitamin D",
+      "bg": "EFSA · Референтен прием на витамин D"
     }
   },
   "creatineStrengthUpdate": {
@@ -2524,6 +2809,13 @@ export const sources = {
     "label": {
       "en": "McDonald and colleagues · American Gut microbiome study",
       "bg": "McDonald и съавтори · Изследване на микробиома American Gut"
+    }
+  },
+  "healthyAgingDiet": {
+    "url": "https://doi.org/10.1038/s41591-025-03570-5",
+    "label": {
+      "en": "Nature Medicine · Food patterns and healthy aging over 30 years",
+      "bg": "Nature Medicine · Начини на хранене и здравословно стареене за 30 години"
     }
   },
   "spectorPlantInterview": {
