@@ -29,7 +29,7 @@ The follow-up dependency patch removes the remaining 12 moderate affected packag
 | Dependency family | Exposure and next step |
 | --- | --- |
 | Drizzle Kit → old esbuild loader | `@esbuild-kit/core-utils` resolves to esbuild 0.28.2. The unrelated-origin response no longer grants CORS access; normal file serving and loader transforms remain functional. The actual Drizzle config/schema export is byte-for-byte unchanged. Drizzle's independent esbuild 0.25.12 is already patched. |
-| eslint-config-next → TypeScript ESLint → minimatch | Only `@typescript-eslint/typescript-estree@8.72.1` resolves to minimatch 11.0.4. Bounded adversarial expansion, ordinary globs, dotfiles, Windows paths and the actual parser's default-project allow/deny behavior are checked. Other callers retain their existing compatible minimatch versions. |
+| eslint-config-next → TypeScript ESLint → minimatch | The override pins minimatch 11.0.10 for `@typescript-eslint/typescript-estree@8.72.1`. The compatibility test checks the expansion limit, ordinary globs, dotfiles, Windows paths and the parser’s default-project behavior. |
 
 Focused regression tests live in `tests/dependency-compat.test.mjs`. A fresh read-only compatibility investigation and candidate review accompany the patch. Stable parent releases do not yet remove these transitive versions; re-evaluate and remove each override when upstream adopts a patched compatible range. Keep the lockfile and compatibility checks together. This dependency report is not a full application security audit or clinical validation.
 
