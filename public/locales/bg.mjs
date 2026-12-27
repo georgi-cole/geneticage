@@ -976,7 +976,6 @@ export const BG=Object.freeze({
   "Flu guidance and safety": "Насоки при грип и безопасност",
   "What the evidence shows": "Какво показват данните",
   "The science behind it": "Науката зад резултата",
-  "How much younger did the marrow look?": "Колко по-млад изглежда костният мозък?",
   "Why it matters": "Защо това е важно",
   "What you can do": "Какво можете да направите",
   "Safety and suitability": "Безопасност и за кого е подходящо",

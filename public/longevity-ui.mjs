@@ -1,14 +1,6 @@
 import {escapeHTML as esc, uiIcon} from './ui-components.mjs';
 import {articles, featuredArticleIds, sources} from './longevity/catalog.mjs';
 
-const evidenceLabels = {
-  guideline: 'Public health guidance',
-  primate: 'Primate study',
-  human: 'Human trials',
-  observational: 'Observational human research',
-  safety: 'Flu guidance and safety',
-};
-
 const topics = {
   movement: ['fitness', 'Movement & strength', 'copper'],
   food: ['leaf', 'Food choices', 'sage'],
@@ -42,7 +34,7 @@ function articleLink(article) {
   const [symbol, label, tint] = topics[article.id] || ['biohacks', '', 'copper'];
   return `<li><button class="biohacks-topic" type="button" data-action="longevity-article" data-id="${esc(article.id)}" data-tint="${tint}">
     <span class="biohacks-symbol">${uiIcon(symbol)}</span>
-    <span class="biohacks-topic-text"><strong>${label || articleText(article, 'title')}</strong>${article.section === 'research' ? `<span>${evidenceLabels[article.evidence]}</span>` : ''}</span>
+    <span class="biohacks-topic-text"><strong>${label || articleText(article, 'title')}</strong>${article.study ? localized(article.study.preview.summary) : ''}</span>
     ${uiIcon('forward')}
   </button></li>`;
 }
@@ -66,7 +58,7 @@ function featuredStory(article) {
   const preview = article.study?.preview;
   return `<button class="biohacks-hero" type="button" data-action="longevity-article" data-id="${esc(article.id)}" data-cover="${esc(article.id)}">
     <span class="biohacks-hero-text">
-      <span class="biohacks-feature-label">${preview ? localized(preview.label) : isStudy ? evidenceLabels[article.evidence] : 'Featured guide'}</span>
+      <span class="biohacks-feature-label">${preview ? localized(preview.label) : 'Featured guide'}</span>
       <strong>${articleText(article, 'title')}</strong>
       <span class="biohacks-hero-summary">${preview ? localized(preview.summary) : articleText(article, 'summary')}</span>
       <span class="biohacks-hero-action">${isStudy ? 'See the results' : 'Open guide'} ${uiIcon('forward')}</span>
@@ -99,9 +91,10 @@ function formatDate(value) {
 }
 
 function studyFindings(article) {
+  const {findingsTitle, measures} = article.study;
   return `<section class="biohacks-findings">
-    <h2>How much younger did the marrow look?</h2>
-    <dl class="biohacks-measures">${article.study.measures.map(({value, label}) =>
+    <h2>${findingsTitle ? localized(findingsTitle) : 'What the study found'}</h2>
+    <dl class="biohacks-measures">${measures.map(({value, label}) =>
       `<div><dt>${localized(label)}</dt><dd>${localized(value)}</dd></div>`).join('')}</dl>
     <p>${articleText(article, 'findings')}</p>
   </section>`;
@@ -120,7 +113,7 @@ function articleDetail(article) {
   const study = article.study;
   return `<article class="longevity-reading"${study ? ` data-cover="${esc(article.id)}"` : ''}>
     <header class="biohacks-takeaway" data-tint="${tint}">
-      <div class="biohacks-study"><span class="biohacks-symbol">${uiIcon(symbol)}</span>${study?.preview ? localized(study.preview.label) : `<span>${evidenceLabels[article.evidence]}</span>`}</div>
+      <div class="biohacks-study"><span class="biohacks-symbol">${uiIcon(symbol)}</span>${study ? localized(study.preview.label) : '<span>Public health guidance</span>'}</div>
       <h1>${articleText(article, 'title')}</h1>
       <p>${articleText(article, 'summary')}</p>
     </header>

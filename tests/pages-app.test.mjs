@@ -78,16 +78,34 @@ test('Pages runs the actual app without a backend, fake account or stored health
  await click('.biohacks-switch [data-section="research"]');
  assert.equal($('.biohacks-hero').dataset.id,'vitamin-c');
  assert.equal(document.activeElement.dataset.section,'research');
+ for(const [id,result,method] of [
+  ['nad-precursors','+17.6 m',/why the trial focused on the legs/i],
+  ['green-tea','−4.1% LDL',/catechins such as EGCG/],
+  ['resveratrol','≈8% faster',/ultrasound/],
+ ]){
+  await click(`.biohacks-cards [data-id="${id}"]`);
+  assert.equal($('.biohacks-findings dd').textContent,result);
+  assert.equal($('.biohacks-action h2').textContent.trim(),'Why it matters');
+  await click('.biohacks-mechanism summary');
+  assert.match($('.biohacks-mechanism[open]').textContent,method);
+  await click('.longevity-screen .task-back');
+ }
  await click('.biohacks-cards [data-id="vitamin-a-flu"]');
  assert.match($('.longevity-reading h1').textContent,/vitamin A/i);
- assert.match($('.biohacks-safety').textContent,/Avoid self-treating/);
+ assert.match($('.biohacks-findings').textContent,/22,668/);
+ assert.match($('.biohacks-action').textContent,/antivirals work best when started early/);
+ await click('.biohacks-mechanism summary');
+ assert.match($('.biohacks-mechanism[open]').textContent,/retinoic acid/);
  assert.equal($('.biohacks-evidence').open,false);
  await click('.biohacks-evidence summary');
  assert.equal($('.biohacks-evidence').open,true);
+ assert.match($('.biohacks-evidence[open]').textContent,/Avoid self-treating/);
  assert.match($('.longevity-reading').textContent,/Clinical review pending/);
- assert.ok([...document.querySelectorAll('.longevity-reading a')].some(link=>link.href==='https://www.cdc.gov/flu/treatment/'));
+ assert.ok($('.biohacks-evidence [href="https://www.cdc.gov/flu/treatment/antiviral-drugs.html"]'));
  await click('#language-toggle');
  assert.match($('.longevity-reading h1').textContent,/витамин A/i);
+ assert.match($('.biohacks-mechanism[open]').textContent,/ретиноева киселина/);
+ assert.equal($('.biohacks-findings h2').textContent,'Какво установи проучването');
  assert.equal($('.biohacks-evidence').open,true);
  await click('.longevity-disclaimer summary');
  assert.equal($('.longevity-disclaimer').open,true);

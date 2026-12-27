@@ -14,12 +14,19 @@ export const sources = {
   vitaminCAgeEstimates: source('https://english.cas.ac.cn/newsroom/research-news/202607/t20260721_1178724.shtml', 'Chinese Academy of Sciences · The two marrow age estimates', 'Китайска академия на науките · Двете оценки за възрастта на костния мозък'),
   vitaminC: source('https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/', 'NIH · Vitamin C and food sources', 'NIH · Витамин C и хранителни източници'),
   nr: source('https://doi.org/10.1038/s41467-018-03421-7', 'Martens and colleagues · Randomized NR trial, 2018', 'Martens и съавтори · Рандомизирано изпитване с NR, 2018 г.'),
+  nrWalking: source('https://doi.org/10.1038/s41467-024-49092-5', 'McDermott and colleagues · NICE walking trial, 2024', 'McDermott и съавтори · Изпитване NICE за способността за ходене, 2024 г.'),
   nadFunction: source('https://doi.org/10.1002/jcsm.13799', 'Prokopidis and colleagues · NR and NMN systematic review, 2025', 'Prokopidis и съавтори · Систематичен преглед на NR и NMN, 2025 г.'),
   teaCohort: source('https://pubmed.ncbi.nlm.nih.gov/16968850/', 'Kuriyama and colleagues · Ohsaki cohort, 2006', 'Kuriyama и съавтори · Кохортно проучване Ohsaki, 2006 г.'),
+  teaLDL: source('https://pubmed.ncbi.nlm.nih.gov/27806972/', 'Samavat and colleagues · Minnesota Green Tea Trial, cholesterol results', 'Samavat и съавтори · Изпитване в Минесота, резултати за холестерола'),
+  teaLiver: source('https://pubmed.ncbi.nlm.nih.gov/26051348/', 'Dostal and colleagues · Minnesota Green Tea Trial, safety results', 'Dostal и съавтори · Изпитване в Минесота, резултати за безопасността'),
+  teaMechanism: source('https://doi.org/10.1093/bbb/zbag167', 'Bioscience, Biotechnology, and Biochemistry · How plant compounds affect cholesterol', 'Bioscience, Biotechnology, and Biochemistry · Как растителните съединения влияят на холестерола'),
   teaSafety: source('https://www.nccih.nih.gov/health/green-tea', 'NCCIH · Green tea and extract safety', 'NCCIH · Безопасност на зеления чай и екстрактите'),
-  resveratrol: source('https://pubmed.ncbi.nlm.nih.gov/38433010/', 'Systematic review · Resveratrol trials in older adults, 2024', 'Систематичен преглед · Изпитвания с ресвератрол при хора в напреднала възраст, 2024 г.'),
+  resveratrolTrial: source('https://pubmed.ncbi.nlm.nih.gov/32900519/', 'Thaung Zaw and colleagues · Two-year resveratrol trial, 2021', 'Thaung Zaw и съавтори · Двугодишно изпитване с ресвератрол, 2021 г.'),
+  resveratrolReview: source('https://pubmed.ncbi.nlm.nih.gov/40771919/', 'Systematic review · Resveratrol after menopause, 2025', 'Систематичен преглед · Ресвератрол след менопаузата, 2025 г.'),
+  resveratrolSafety: source('https://medlineplus.gov/druginfo/natural/307.html', 'MedlinePlus · Resveratrol and medicine interactions', 'MedlinePlus · Взаимодействия на ресвератрола с лекарства'),
+  vitaminARespiratory: source('https://www.cochrane.org/evidence/CD015306_oral-vitamin-supplements-prevent-acute-upper-respiratory-tract-infections-children-seven-years-age', 'Cochrane · Vitamin A and upper airway infections in children, 2024', 'Cochrane · Витамин A и инфекции на горните дихателни пътища при деца, 2024 г.'),
   vitaminA: source('https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/', 'NIH · Vitamin A and supplement safety', 'NIH · Витамин A и безопасност на добавките'),
-  flu: source('https://www.cdc.gov/flu/treatment/', 'CDC · Flu treatment and when to seek care', 'CDC · Лечение на грипа и кога да потърсите лекар'),
+  flu: source('https://www.cdc.gov/flu/treatment/antiviral-drugs.html', 'CDC · Flu antiviral treatment and timing', 'CDC · Антивирусно лечение на грипа и кога да започне'),
 };
 
 export const featuredArticleIds = {research: 'vitamin-c', guides: 'movement'};
@@ -102,6 +109,7 @@ export const articles = [
     id: 'vitamin-c', section: 'research', evidence: 'primate', updatedOn: '2026-12-27',
     sourceIds: ['vitaminCPrimate', 'vitaminCAgeEstimates', 'vitaminC'],
     study: {
+      findingsTitle: {en: 'How much younger did the marrow look?', bg: 'Колко по-млад изглежда костният мозък?'},
       preview: {
         label: {en: '40-month primate study', bg: '40-месечно проучване при примати'},
         summary: {
@@ -153,73 +161,213 @@ export const articles = [
   },
   {
     id: 'nad-precursors', section: 'research', evidence: 'human', updatedOn: '2026-12-27',
-    sourceIds: ['nr', 'nadFunction'],
+    sourceIds: ['nrWalking', 'nr', 'nadFunction'],
+    study: {
+      preview: {
+        label: {en: 'Six-month randomized trial', bg: 'Шестмесечно рандомизирано изпитване'},
+        summary: {
+          en: 'NR had a 17.6-meter edge in people with narrowed leg arteries.',
+          bg: 'При хора със стеснени артерии на краката NR има преднина от 17,6 метра.',
+        },
+      },
+      measures: [
+        {
+          value: {en: '+17.6 m', bg: '+17,6 м'},
+          label: {en: 'Difference in walking distance vs placebo after six months', bg: 'Разлика в изминатото разстояние спрямо плацебо след шест месеца'},
+        },
+        {
+          value: {en: '90 adults', bg: '90 възрастни'},
+          label: {en: 'Enrolled with narrowed arteries in their legs', bg: 'Участници със стеснени артерии на краката'},
+        },
+      ],
+      mechanism: [
+        {
+          title: {en: 'What NR supplies', bg: 'Какво прави NR'},
+          body: {
+            en: 'Cells turn NR into NAD⁺, a molecule they use to get energy from food. In a separate six-week trial, older and middle-aged adults had more NAD⁺ inside blood cells after taking NR.',
+            bg: 'Клетките превръщат NR в NAD⁺, молекула, която им помага да извличат енергия от храната. В отделно шестседмично изпитване при хора на средна и напреднала възраст приемът на NR повишава NAD⁺ в кръвните клетки.',
+          },
+        },
+        {
+          title: {en: 'Why the trial focused on the legs', bg: 'Защо учените изследват краката'},
+          body: {
+            en: 'Narrowed arteries limit how much oxygen reaches the leg muscles during a walk. Researchers wanted to see if supporting how those muscles use energy could help people walk farther. The trial left open whether the walking change came from higher NAD⁺ in the muscles.',
+            bg: 'Стеснените артерии ограничават притока на кислород към мускулите на краката при ходене. Учените проверяват дали подпомагането на енергийния обмен в мускулите позволява на хората да изминат по-голямо разстояние. Остава открит въпросът дали промяната се дължи на повече NAD⁺ в мускулите.',
+          },
+        },
+      ],
+    },
     en: {
-      title: 'Can NAD⁺ precursors help you stay strong?',
-      summary: 'Raising a molecule measured in blood and improving physical function are different outcomes.',
-      findings: 'NAD⁺ helps cells convert nutrients into energy. A short randomized trial of nicotinamide riboside (NR) in middle-aged and older adults found an increase in blood NAD⁺. A systematic review covering trials of NR and nicotinamide mononucleotide (NMN) found no consistent improvement in muscle strength or physical function. A benefit for human lifespan remains unestablished.',
-      action: 'When reading a product claim, check which precursor was tested and whether the study measured the outcome you care about, such as walking ability or strength.',
+      title: 'An NAD⁺ booster put to the six-minute walk test',
+      summary: 'How much farther can you walk in six minutes? In a small trial of people with poor blood flow in the legs, those who took nicotinamide riboside (NR) gained about 7 meters on the test. The placebo group lost about 11.',
+      findings: 'Researchers assigned 90 adults with narrowed leg arteries to NR, NR plus resveratrol, or a placebo. After six months, the change in walking distance favored NR alone by 17.6 meters over placebo. The small trial leaves room for a wide range of possible benefits.',
+      whyItMatters: 'Poor circulation in the legs can make everyday walks difficult. This trial measured something people can feel in daily life. A larger trial can test whether that lead holds up. A review of NR and NMN trials found no reliable improvement in muscle strength or physical function across older adults overall.',
       safety: 'Short trials provide limited information about long-term safety. Discuss the exact product with a clinician or pharmacist if you are considering it.',
     },
     bg: {
-      title: 'Помагат ли прекурсорите на NAD⁺ за запазване на силата?',
-      summary: 'Повишаването на нивото на дадена молекула в кръвта и подобряването на физическите способности са различни резултати.',
-      findings: 'NAD⁺ участва в процесите, чрез които клетките получават енергия от хранителните вещества. Кратко рандомизирано изпитване с никотинамид рибозид (NR) при хора на средна и напреднала възраст установява повишение на NAD⁺ в кръвта. Систематичен преглед на изпитвания с NR и никотинамид мононуклеотид (NMN) не намира последователно подобрение на мускулната сила или физическите способности. Полза за продължителността на живота при хората остава недоказана.',
-      action: 'Когато четете твърдение за продукт, вижте кой прекурсор е изследван и дали учените са измерили резултата, който ви интересува, например способност за ходене или сила.',
+      title: 'Прекурсор на NAD⁺ в шестминутен тест за ходене',
+      summary: 'Колко по-далеч можете да стигнете за шест минути? В малко изпитване при хора с нарушено кръвообращение в краката приемалите никотинамид рибозид (NR) изминават около 7 метра повече на теста. Групата с плацебо изминава около 11 метра по-малко.',
+      findings: 'Учените разпределят на случаен принцип 90 възрастни със стеснени артерии на краката. Те получават NR, NR с ресвератрол или плацебо. След шест месеца разликата в промяната на разстоянието е 17,6 метра в полза на групата само с NR спрямо плацебо. Малкият брой участници ограничава точността на тази оценка.',
+      whyItMatters: 'Нарушеното кръвообращение в краката може да затрудни дори обикновена разходка. Затова учените измерват нещо, което хората могат да усетят в ежедневието си. По-голямо изпитване може да потвърди резултата. Преглед на изпитвания с NR и NMN не установява убедително подобрение в мускулната сила или физическите способности при хората в напреднала възраст като цяло.',
       safety: 'Кратките изпитвания дават ограничена информация за безопасността при продължителен прием. Ако обмисляте добавка, обсъдете конкретния продукт с лекар или фармацевт.',
     },
   },
   {
-    id: 'green-tea', section: 'research', evidence: 'observational', updatedOn: '2026-12-27',
-    sourceIds: ['teaCohort', 'teaSafety'],
+    id: 'green-tea', section: 'research', evidence: 'human', updatedOn: '2026-12-27',
+    sourceIds: ['teaLDL', 'teaLiver', 'teaCohort', 'teaMechanism', 'teaSafety'],
+    study: {
+      preview: {
+        label: {en: 'One-year randomized trial', bg: 'Едногодишно рандомизирано изпитване'},
+        summary: {
+          en: 'LDL fell by 4.1%. Elevated liver enzymes were also more common.',
+          bg: 'LDL спада с 4,1%. Повишените чернодробни ензими също са по-чести.',
+        },
+      },
+      measures: [
+        {
+          value: {en: '−4.1% LDL', bg: '−4,1% LDL'},
+          label: {en: 'Change with green tea extract vs +0.9% with placebo', bg: 'Промяна с екстракта спрямо +0,9% с плацебо'},
+        },
+        {
+          value: {en: '6.7% vs 0.7%', bg: '6,7% срещу 0,7%'},
+          label: {en: 'Participants with elevated ALT, a liver enzyme', bg: 'Участнички с повишен ALT, чернодробен ензим'},
+        },
+      ],
+      mechanism: [
+        {
+          title: {en: 'What’s in the capsule', bg: 'Какво има в капсулата'},
+          body: {
+            en: 'The extract was rich in catechins, compounds found in tea leaves. Lab studies suggest that catechins such as EGCG can reduce how much cholesterol the gut absorbs. The trial measured blood cholesterol, so it leaves the exact mechanism open.',
+            bg: 'Екстрактът е богат на катехини, съединения от чаените листа. Лабораторни изследвания показват, че катехини като EGCG могат да намалят усвояването на холестерол в червата. Изпитването измерва холестерола в кръвта и не установява точния механизъм.',
+          },
+        },
+        {
+          title: {en: 'What researchers saw in tea drinkers', bg: 'Какво показват данните за хората, които пият чай'},
+          body: {
+            en: 'The Ohsaki study tracked more than 40,000 adults in Japan. People who reported drinking more green tea were less likely to die from cardiovascular disease during follow-up. The researchers observed people’s habits, so the role of tea is hard to separate from other differences between the groups.',
+            bg: 'Проучването Ohsaki проследява над 40 000 възрастни в Япония. Хората, които съобщават, че пият повече зелен чай, по-рядко умират от сърдечносъдови заболявания през периода на проследяване. Учените наблюдават навиците на участниците и е трудно да отделят ролята на чая от другите разлики между групите.',
+          },
+        },
+      ],
+    },
     en: {
-      title: 'What can green tea tell us about heart health?',
-      summary: 'Brewed tea and concentrated extracts have different evidence and safety considerations.',
-      findings: 'In the Ohsaki study, adults in Japan who reported drinking more green tea had lower overall and cardiovascular mortality during follow-up. This was an observational study of tea as a drink. Differences in habits or health could partly explain the association. It does not show that extract capsules prolong life.',
-      action: 'If you enjoy green tea, consider it an ordinary beverage. Check whether a headline is about brewed tea, an enriched drink or a concentrated extract before applying it to a product.',
-      safety: 'Uncommon cases of liver injury have been reported, mostly with extracts in tablets or capsules. Green tea products can also interact with some medicines. Ask a pharmacist about the specific product and your medication list.',
+      title: 'Green tea extract lowered LDL. What happened to the liver?',
+      summary: 'In a year-long trial of women after menopause, LDL cholesterol fell by 4.1% with concentrated green tea extract. The same trial tracked a liver enzyme that rose above normal more often in the extract group.',
+      findings: 'The Minnesota trial assigned women to concentrated green tea extract or a placebo. LDL rose by 0.9% in the placebo group. Elevated ALT, one of the enzymes doctors check for liver injury, occurred in 6.7% of the extract group and 0.7% of the placebo group.',
+      whyItMatters: 'High LDL can contribute to plaque buildup in arteries. The trial found a modest drop in LDL and had no way to tell whether the capsules prevented heart attacks or strokes. The liver results matter when weighing that small change, especially because the trial used a concentrated extract.',
+      safety: 'Liver injury has been reported, mostly with extracts in tablets or capsules. Green tea products can also interact with some medicines. Ask a pharmacist about the specific product and your medication list.',
     },
     bg: {
-      title: 'Какво показват данните за зеления чай и здравето на сърцето?',
-      summary: 'За чая като напитка и концентрираните екстракти има различни данни за ефектите и безопасността.',
-      findings: 'В проучването Ohsaki при възрастни в Япония хората, които съобщават, че пият повече зелен чай, имат по-ниска обща и сърдечносъдова смъртност през периода на проследяване. Проучването е наблюдателно и разглежда чая като напитка. Разлики в навиците или здравето могат отчасти да обяснят връзката. Проучването не показва, че капсулите с екстракт удължават живота.',
-      action: 'Ако обичате зелен чай, приемайте го като обикновена напитка. Когато четете за даден ефект, проверете дали изследването е за запарен чай, обогатена напитка или концентриран екстракт.',
+      title: 'Екстрактът от зелен чай понижава LDL. А какво става с черния дроб?',
+      summary: 'В едногодишно изпитване при жени след менопаузата LDL холестеролът спада с 4,1% при прием на концентриран екстракт от зелен чай. В същата група по-често се отчита повишение на един чернодробен ензим над нормата.',
+      findings: 'В изпитването в Минесота жените получават на случаен принцип концентриран екстракт от зелен чай или плацебо. При плацебо LDL се повишава с 0,9%. Повишен ALT, един от ензимите, които лекарите следят при съмнение за чернодробно увреждане, се отчита при 6,7% с екстракта и 0,7% с плацебо.',
+      whyItMatters: 'Високият LDL може да допринесе за натрупване на плаки в артериите. В изпитването LDL спада умерено, а дали капсулите предпазват от инфаркт или инсулт остава неизвестно. Промяната в чернодробния показател е важна, когато преценяваме този малък спад, особено при концентриран екстракт.',
       safety: 'Има редки съобщения за увреждане на черния дроб, предимно при екстракти в таблетки или капсули. Продукти със зелен чай могат да взаимодействат и с някои лекарства. Обсъдете конкретния продукт и лекарствата си с фармацевт.',
     },
   },
   {
     id: 'resveratrol', section: 'research', evidence: 'human', updatedOn: '2026-12-27',
-    sourceIds: ['resveratrol'],
+    sourceIds: ['resveratrolTrial', 'resveratrolReview', 'resveratrolSafety'],
+    study: {
+      preview: {
+        label: {en: 'Two-year randomized trial', bg: 'Двугодишно рандомизирано изпитване'},
+        summary: {
+          en: 'Blood moved about 8% faster in one brain artery in a trial after menopause.',
+          bg: 'При жени след менопаузата кръвта в една мозъчна артерия се движи с около 8% по-бързо.',
+        },
+      },
+      measures: [
+        {
+          value: {en: '≈8% faster', bg: '≈8% по-бързо'},
+          label: {en: 'Speed of blood in the artery at rest vs placebo', bg: 'Скорост на кръвта в артерията в покой спрямо плацебо'},
+        },
+        {
+          value: {en: '125 women', bg: '125 жени'},
+          label: {en: 'Took part after menopause', bg: 'Участнички след менопаузата'},
+        },
+      ],
+      mechanism: [
+        {
+          title: {en: 'How working brain cells get more blood', bg: 'Как активните мозъчни клетки получават повече кръв'},
+          body: {
+            en: 'When an area of the brain works harder, nearby blood vessels normally widen to deliver more oxygen. In the trial, an ultrasound test picked up a stronger blood-flow response during thinking tasks in the resveratrol period.',
+            bg: 'Когато дадена област на мозъка работи по-усилено, близките кръвоносни съдове обикновено се разширяват, за да доставят повече кислород. Ултразвуковото изследване отчита по-силна реакция на кръвотока при мисловни задачи през периода с ресвератрол.',
+          },
+        },
+        {
+          title: {en: 'What the ultrasound measured', bg: 'Какво измерва ултразвукът'},
+          body: {
+            en: 'The ultrasound tracks how fast blood moves through a major artery in the brain. That gives researchers a window into how the vessels react. The speed reading alone leaves open how much blood reached individual regions of the brain.',
+            bg: 'Ултразвукът проследява колко бързо се движи кръвта през една от основните мозъчни артерии. Това помага на учените да видят как реагират кръвоносните съдове. Само по скоростта не може да се определи колко кръв достига до отделните части на мозъка.',
+          },
+        },
+      ],
+    },
     en: {
-      title: 'Could resveratrol support thinking skills as we age?',
-      summary: 'Human studies report mixed results for specific health measures. A lifespan benefit has yet to be demonstrated.',
-      findings: 'A review of randomized trials in older adults found some promising signals on cognitive measures in specific groups. In the reviewed trials among older adults with diabetes or peripheral artery disease, resveratrol was no more effective than placebo. The trials studied those health measures and conditions, rather than how long people lived.',
-      action: 'Ask which outcome a claim refers to and whether the study included people like you. A short-term change on a test is a starting point for research.',
-      safety: 'The available studies provide limited guidance about long-term use. If you are considering a supplement, show the product and your medication list to a clinician or pharmacist.',
+      title: 'Resveratrol sped up blood flow in a key brain artery',
+      summary: 'In a trial of women after menopause, blood moved about 8% faster through a major brain artery at rest while they took resveratrol. Their combined score on thinking tests also rose slightly.',
+      findings: 'The trial enrolled 125 women after menopause. Each was assigned to a year of resveratrol and a year of placebo in random order. Researchers compared the women’s ultrasound readings and performance on thinking tests across the two periods.',
+      whyItMatters: 'Brain cells rely on blood vessels to deliver extra oxygen when they work harder. The results give researchers a reason to test whether that response helps preserve everyday thinking skills. A later review of trials after menopause found no clear benefit on memory or thinking tests overall. Whether resveratrol reduces dementia risk remains unknown.',
+      safety: 'Resveratrol may increase bleeding risk when taken with medicines that slow clotting, such as warfarin. Ask a pharmacist or clinician to check for interactions before taking it.',
     },
     bg: {
-      title: 'Може ли ресвератролът да подпомогне мисловните способности с възрастта?',
-      summary: 'Изследванията при хора дават смесени резултати за конкретни здравни показатели. Полза за продължителността на живота все още не е доказана.',
-      findings: 'Преглед на рандомизирани изпитвания при хора в напреднала възраст отчита някои обещаващи резултати за познавателните способности в отделни групи. В разгледаните изпитвания при възрастни хора с диабет или периферна артериална болест ресвератролът не показва предимство пред плацебо. Изпитванията проследяват тези състояния и здравни показатели, а не продължителността на живота.',
-      action: 'Проверете за какъв резултат се отнася твърдението и дали участниците имат сходни характеристики с вашите. Краткосрочна промяна в резултат от тест е отправна точка за допълнителни изследвания.',
-      safety: 'Наличните изследвания дават ограничена информация за продължителна употреба. Ако обмисляте добавка, покажете конкретния продукт и списъка с лекарствата си на лекар или фармацевт.',
+      title: 'Ресвератролът ускори кръвотока в ключова мозъчна артерия',
+      summary: 'В изпитване при жени след менопаузата кръвта преминава с около 8% по-бързо през една от основните мозъчни артерии в покой през периода с ресвератрол. Общият резултат на тестовете за мисловни способности също леко се повишава.',
+      findings: 'Изпитването включва 125 жени след менопаузата. За всяка участничка се определя на случаен принцип в кой ред да премине през една година с ресвератрол и една година с плацебо. Учените сравняват ултразвуковите измервания и резултатите от мисловните тестове през двата периода.',
+      whyItMatters: 'Когато мозъчните клетки работят по-усилено, те разчитат на кръвоносните съдове да им доставят повече кислород. Резултатът дава основание да се провери дали тази реакция помага да запазим мисловните си способности в ежедневието. По-късен преглед на изпитвания при жени след менопаузата не намира убедителна обща полза за паметта или мисловните способности. Остава неизвестно дали ресвератролът намалява риска от деменция.',
+      safety: 'Ресвератролът може да увеличи риска от кървене при прием с лекарства, които забавят съсирването, като варфарин. Лекар или фармацевт може да провери за взаимодействия преди прием.',
     },
   },
   {
     id: 'vitamin-a-flu', section: 'research', evidence: 'safety', updatedOn: '2026-12-27',
-    sourceIds: ['vitaminA', 'flu'],
+    sourceIds: ['vitaminARespiratory', 'flu', 'vitaminA'],
+    study: {
+      preview: {
+        label: {en: 'Cochrane review and flu guidance', bg: 'Преглед на Cochrane и насоки за грип'},
+        summary: {
+          en: 'Trials in children found no clear drop in upper airway infections.',
+          bg: 'Изпитвания при деца не откриват ясен спад на инфекциите на горните дихателни пътища.',
+        },
+      },
+      measures: [
+        {
+          value: {en: '22,668', bg: '22 668'},
+          label: {en: 'Children in three pooled prevention trials', bg: 'Деца в три изпитвания за профилактика'},
+        },
+        {
+          value: {en: 'No clear drop', bg: 'Без ясен спад'},
+          label: {en: 'In upper airway infections over two weeks', bg: 'На инфекциите на горните дихателни пътища за две седмици'},
+        },
+      ],
+      mechanism: [
+        {
+          title: {en: 'Why the idea sounds plausible', bg: 'Откъде идва идеята'},
+          body: {
+            en: 'Your body turns vitamin A into retinoic acid. It helps maintain the protective lining in the airways and helps immune cells develop. Correcting a deficiency can matter because those defenses depend on having enough vitamin A.',
+            bg: 'Организмът превръща витамин A в ретиноева киселина. Тя помага да се поддържа защитната лигавица на дихателните пътища и участва в развитието на имунните клетки. Коригирането на недостиг е важно, защото за тези защитни функции е нужно достатъчно количество витамин A.',
+          },
+        },
+        {
+          title: {en: 'What an early flu treatment does', bg: 'Как действа ранното лечение на грип'},
+          body: {
+            en: 'Flu antivirals interfere with how the virus multiplies or spreads. Starting early gives the medicine more opportunity to work. A trial of early vitamin A use would need to show shorter illness or fewer complications in people with flu.',
+            bg: 'Антивирусните лекарства срещу грип пречат на вируса да се размножава или разпространява. Започнати рано, те имат по-голям шанс да подействат. Изпитване на ранен прием на витамин A би трябвало да покаже по-кратко боледуване или по-малко усложнения при хора с грип.',
+          },
+        },
+      ],
+    },
     en: {
-      title: 'Does vitamin A help when the flu starts?',
-      summary: 'Vitamin A supports normal immunity. Taking extra vitamin A when flu symptoms begin has no established benefit.',
-      findings: 'Adequate vitamin A intake supports normal immune function. This does not establish that starting a supplement speeds recovery from influenza. For people at higher risk of flu complications, clinical guidance recommends prompt assessment and early antiviral treatment when indicated.',
-      action: 'If you develop flu symptoms and are at higher risk of complications, contact a healthcare professional promptly about treatment options.',
-      safety: 'Too much preformed vitamin A can be harmful and carries particular risks during pregnancy. Avoid self-treating flu with high-dose vitamin A.',
+      title: 'Vitamin A and the first 48 hours of flu',
+      summary: 'Trials in children found no clear drop in upper airway infections with vitamin A. Starting vitamin A at the first signs of flu has no established benefit.',
+      findings: 'A Cochrane review pooled three trials with 22,668 children and found similar numbers of upper airway infections over two weeks with and without vitamin A. The evidence was uncertain. These were prevention studies in children, so whether vitamin A speeds recovery from confirmed flu in adults remains unanswered.',
+      whyItMatters: 'The first 48 hours matter because prescription flu antivirals work best when started early. If you develop flu symptoms and are at higher risk of complications, contact a healthcare professional promptly. Treatment can still help some people after that window.',
+      safety: 'Too much preformed vitamin A, such as retinol, can be harmful and carries particular risks during pregnancy. Avoid self-treating flu with high-dose vitamin A.',
     },
     bg: {
-      title: 'Помага ли витамин A при първи признаци на грип?',
-      summary: 'Витамин A подпомага нормалната функция на имунната система. Допълнителният прием при първи симптоми на грип няма установена полза.',
-      findings: 'Достатъчният прием на витамин A е важен за нормалната имунна функция. От това не следва, че започването на добавка ускорява възстановяването от грип. При хора с по-висок риск от усложнения клиничните насоки препоръчват бърза консултация и ранно антивирусно лечение, когато е показано.',
-      action: 'Ако имате симптоми на грип и сте с повишен риск от усложнения, потърсете навреме медицински специалист, за да обсъдите възможностите за лечение.',
+      title: 'Витамин A и първите 48 часа при грип',
+      summary: 'Изпитвания при деца не откриват ясен спад на инфекциите на горните дихателни пътища при прием на витамин A. Няма установена полза от започване на приема при първи признаци на грип.',
+      findings: 'Преглед на Cochrane обединява три изпитвания с 22 668 деца. За две седмици броят на инфекциите на горните дихателни пътища е сходен при прием на витамин A и при контролите. Сигурността на тези данни е ниска. Изпитванията са за профилактика при деца, затова остава открит въпросът дали витамин A ускорява възстановяването при възрастни с потвърден грип.',
+      whyItMatters: 'Първите 48 часа са важни, защото антивирусните лекарства срещу грип действат най-добре, когато приемът започне рано. При симптоми на грип и повишен риск от усложнения потърсете медицински специалист възможно най-скоро. При някои хора лечението може да помогне и след този срок.',
       safety: 'Прекомерният прием на предварително формиран витамин A (например ретинол) може да е вреден и крие особени рискове при бременност. Избягвайте самолечение на грип с високи дози витамин A.',
     },
   },

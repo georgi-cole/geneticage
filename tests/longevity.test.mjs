@@ -12,8 +12,9 @@ test('longevity articles have stable IDs, bilingual copy, valid citations and tr
   for (const article of articles) {
     assert.match(article.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     assert.ok(['guides', 'research'].includes(article.section), article.id);
-    assert.ok(['guideline', 'primate', 'human', 'observational', 'safety'].includes(article.evidence), article.id);
+    assert.ok(['guideline', 'primate', 'human', 'safety'].includes(article.evidence), article.id);
     if (article.section === 'guides') assert.equal(article.evidence, 'guideline', article.id);
+    assert.equal(Boolean(article.study), article.section === 'research', article.id);
     assert.match(article.updatedOn, /^\d{4}-\d{2}-\d{2}$/);
     assert.equal(new Date(article.updatedOn).toISOString().slice(0, 10), article.updatedOn);
     assert.equal(Boolean(article.reviewedBy?.trim()), Boolean(article.reviewedOn), article.id);
@@ -29,6 +30,9 @@ test('longevity articles have stable IDs, bilingual copy, valid citations and tr
     if (article.study) {
       for (const field of ['label', 'summary']) {
         assert.ok(article.study.preview[field].en.trim() && article.study.preview[field].bg.trim(), article.id);
+      }
+      if (article.study.findingsTitle) {
+        assert.ok(article.study.findingsTitle.en.trim() && article.study.findingsTitle.bg.trim(), article.id);
       }
       assert.ok(article.study.measures.length && article.study.mechanism.length, article.id);
       for (const {value, label} of article.study.measures) {
