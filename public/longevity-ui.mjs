@@ -13,6 +13,20 @@ const topics = {
   'vitamin-a-flu': ['shield', '', 'blue'],
   'fermented-foods': ['leaf', '', 'sage'],
   'balance-training': ['fitness', '', 'blue'],
+  'creatine-strength': ['fitness', '', 'blue'],
+  'earlier-dinner': ['eclipse', '', 'copper'],
+  'potassium-salt': ['pulse', '', 'blue'],
+  'plant-variety': ['leaf', '', 'sage'],
+  'ultra-processed-foods': ['leaf', '', 'copper'],
+  'cycling-immune-aging': ['fitness', '', 'blue'],
+  'gum-health': ['pulse', '', 'sage'],
+  'zoster-vaccine': ['shield', '', 'lilac'],
+  'saline-nasal-spray': ['shield', '', 'blue'],
+  'post-meal-walk': ['fitness', '', 'sage'],
+  'daily-sunscreen': ['sun', '', 'copper'],
+  'sauna-heart': ['pulse', '', 'copper'],
+  'caffeine-and-sleep': ['eclipse', '', 'lilac'],
+  'stair-exercise': ['fitness', '', 'blue'],
 };
 
 const disclaimer = {

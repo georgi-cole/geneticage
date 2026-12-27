@@ -4,16 +4,16 @@ The three collections follow the action readers would take. **What you take** co
 
 Andrew Steele’s [*Ageless*](https://andrewsteele.co.uk/ageless/references/chapter-10-live-longer/) and David Sinclair’s [*Lifespan*](https://www.simonandschuster.com/books/Lifespan/David-Sinclair/9781501191978) provide the starting themes. Use [The Diary Of A CEO episode guides](https://stevenbartlett.com/doac/episodes/) to find the guest and timestamp. Use human studies and public health guidance for the claim and practical advice.
 
-## Articles in the draft app
+## First articles from podcast leads
 
 | Collection | Headline | Podcast lead and supporting evidence |
 |---|---|---|
 | What you eat | 19 inflammation markers fell on a fermented-food diet | At 48:07, Spector discusses fermented foods. A 36-person trial found greater gut microbial diversity and changes in several inflammatory markers. The primary immune score showed no clear change. [Tim Spector episode](https://stevenbartlett.com/doac/episodes/tim-spector-gut-brain/) · [Stanford trial](https://doi.org/10.1016/j.cell.2021.06.019) |
 | What you do | Balance training cut falls by nearly a quarter | At 42:34, Attia discusses falls after 65. In 39 randomized trials, balance and functional exercise programs reduced the rate of falls by 24%. [Peter Attia episode](https://stevenbartlett.com/doac/episodes/peter-attia-longevity/) · [Cochrane review](https://pubmed.ncbi.nlm.nih.gov/31792067/) |
 
-## New podcast leads
+## Five more podcast topics in the draft app
 
-| Collection | Working headline | Daily action and actual finding |
+| Collection | Article topic | Daily action and actual finding |
 |---|---|---|
 | What you take | Creatine gave older lifters an edge in 22 trials | Patrick discusses creatine at 1:36:09. Older adults taking it alongside resistance training gained an average of 1.37 kg more lean tissue in a review. Some of that tissue measurement can reflect water. Build a repeatable strength routine, and discuss the exact supplement with a clinician or pharmacist if considering it. [Rhonda Patrick episode](https://stevenbartlett.com/doac/episodes/rhonda-patrick-longevity/) · [Trial review](https://pubmed.ncbi.nlm.nih.gov/29138605/) |
 | What you eat | More plants on the plate, more variety in the gut | Spector talks about plant variety at 30:34. Participants in an observational project who reported more than 30 plant types a week had a different, more diverse gut microbiome than people eating fewer than 10. Add one plant you rarely eat to the weekly shopping list. The groups in the study provide a comparison rather than a required target. [Tim Spector episode](https://stevenbartlett.com/doac/episodes/tim-spector-gut-brain/) · [American Gut study](https://doi.org/10.1128/mSystems.00031-18) |
@@ -21,9 +21,9 @@ Andrew Steele’s [*Ageless*](https://andrewsteele.co.uk/ageless/references/chap
 | What you do | A big caffeine dose can outlast the buzz | Walker discusses caffeine and sleep. A 23-man crossover trial found that a single 400 mg dose disrupted aspects of sleep even when taken many hours before bed. Check the dose in a late energy drink or pre-workout. If sleep is suffering, move it earlier, choose a smaller dose, or switch to decaf. [Matthew Walker episode](https://stevenbartlett.com/doac/episodes/matthew-walker-sleep/) · [Caffeine trial](https://pubmed.ncbi.nlm.nih.gov/39377163/) |
 | What you do | Can a stairwell train aerobic fitness? | Patrick and Attia discuss training to improve aerobic fitness. A small six-week trial found a modest improvement with brief stair climbs in inactive young adults. A practical starting point is taking the stairs when it is safe, at a pace you can manage. The trial used repeated vigorous bouts. [Rhonda Patrick episode](https://stevenbartlett.com/doac/episodes/rhonda-patrick-longevity/) · [Stair-climbing trial](https://pubmed.ncbi.nlm.nih.gov/30649897/) |
 
-## Earlier longevity and immunity leads
+## Nine more longevity and immunity topics in the draft app
 
-| Collection | Working headline | Daily action and actual finding |
+| Collection | Article topic | Daily action and actual finding |
 |---|---|---|
 | What you eat | Moving dinner earlier lowered fasting insulin | Shift a habitually late dinner earlier when it fits. A review of 41 randomized trials found lower fasting insulin with earlier eating windows than with later ones. [Meal-timing review](https://pubmed.ncbi.nlm.nih.gov/41586347/) |
 | What you eat | A salt swap cut stroke rates by 14% | Check whether a potassium-enriched, lower-sodium salt suits your household. The large trial enrolled people in rural China at elevated stroke risk. Kidney disease and medicines that raise potassium require clinical advice before a switch. [Stroke trial](https://pubmed.ncbi.nlm.nih.gov/34459569/) · [WHO guidance](https://www.ncbi.nlm.nih.gov/books/NBK612027/) |

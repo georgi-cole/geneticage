@@ -57,7 +57,9 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.equal($('.mobile-nav [data-route="longevity"]').getAttribute('aria-current'),'page');
  assert.deepEqual([...document.querySelectorAll('.biohacks-switch button')].map(button=>button.textContent),['What you take','What you eat','What you do']);
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'supplements');
- assert.equal(document.querySelectorAll('.biohacks-story .biohacks-study-art img').length,5);
+ assert.deepEqual([...document.querySelectorAll('.biohacks-story .biohacks-study-art img')].map(img=>img.closest('.biohacks-story').dataset.id),[
+  'vitamin-c','nad-precursors','green-tea','resveratrol','vitamin-a-flu','creatine-strength',
+ ]);
  assert.equal($('.biohacks-story').dataset.id,'vitamin-c');
  assert.match($('.biohacks-story .biohacks-story-text').textContent,/3½ to 4 years younger/);
  await click('.biohacks-story');
@@ -76,7 +78,9 @@ test('Pages runs the actual app without a backend, fake account or stored health
  await click('.longevity-screen .task-back');
  assert.equal(document.activeElement.dataset.id,'vitamin-c');
  await click('.biohacks-switch [data-section="food"]');
- assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),['fermented-foods']);
+ assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),[
+  'fermented-foods','earlier-dinner','potassium-salt','plant-variety','ultra-processed-foods',
+ ]);
  await click('.biohacks-story');
  assert.match($('.biohacks-takeaway h1').textContent,/19 inflammation markers/);
  assert.match($('.biohacks-action:last-of-type').textContent,/live-culture yogurt/);
@@ -86,7 +90,10 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'food');
  assert.equal(document.activeElement.dataset.id,'fermented-foods');
  await click('.biohacks-switch [data-section="lifestyle"]');
- assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),['balance-training']);
+ assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),[
+  'balance-training','cycling-immune-aging','gum-health','zoster-vaccine','saline-nasal-spray',
+  'post-meal-walk','daily-sunscreen','sauna-heart','caffeine-and-sleep','stair-exercise',
+ ]);
  await click('.biohacks-story');
  assert.match($('.biohacks-findings dd').textContent,/24% fewer/);
  await click('.longevity-screen .task-back');

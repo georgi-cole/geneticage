@@ -1,4 +1,7 @@
 import {references} from '../evidence.mjs';
+import {foodStudies} from './food-studies.mjs';
+import {lifestyleStudies} from './lifestyle-studies.mjs';
+import {supplementStudies} from './supplement-studies.mjs';
 
 const existingUrl = id => references.find(reference => reference.id === id).url;
 const source = (url, en, bg) => ({url, label: {en, bg}});
@@ -35,6 +38,39 @@ export const sources = {
   fallReview: source('https://pubmed.ncbi.nlm.nih.gov/31792067/', 'Sherrington and colleagues · Cochrane review of fall prevention', 'Sherrington и съавтори · Преглед на Cochrane за предотвратяване на падания'),
   balanceExercises: source('https://www.nhs.uk/live-well/exercise/balance-exercises/', 'NHS · Balance exercises at home', 'NHS · Упражнения за баланс у дома'),
   attiaInterview: source('https://stevenbartlett.com/doac/episodes/peter-attia-longevity/', 'Peter Attia · The Diary Of A CEO, falls after 65 at 42:34', 'Peter Attia · The Diary Of A CEO, падания след 65 г. от 42:34'),
+  creatineStrengthReview: source('https://pubmed.ncbi.nlm.nih.gov/29138605/', 'Chilibeck and colleagues · Creatine with resistance training', 'Chilibeck и съавтори · Креатин при силови тренировки'),
+  creatineSafety: source('https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/', 'NIH · Creatine and exercise supplements', 'NIH · Креатин и добавки за физическо натоварване'),
+  patrickInterview: source('https://stevenbartlett.com/doac/episodes/rhonda-patrick-longevity/', 'Rhonda Patrick · The Diary Of A CEO, creatine, exercise and sauna', 'Rhonda Patrick · The Diary Of A CEO, креатин, упражнения и сауна'),
+  mealTimingReview: source('https://pubmed.ncbi.nlm.nih.gov/41586347/', 'BMJ Medicine · Review of meal timing and metabolic outcomes', 'BMJ Medicine · Преглед на часовете за хранене и метаболитните показатели'),
+  mealTimingSafety: source('https://www.niddk.nih.gov/health-information/professionals/diabetes-discoveries-practice/patients-intermittent-fasting', 'NIDDK · Eating windows and type 2 diabetes', 'NIDDK · Периоди за хранене и диабет тип 2'),
+  sinclairMeals: source('https://www.lifespanpodcast.com/what-to-eat-when-to-eat-for-longevity/', 'David Sinclair · Lifespan, food and meal timing', 'David Sinclair · Lifespan, избор на храна и часове за хранене'),
+  saltStrokeTrial: source('https://pubmed.ncbi.nlm.nih.gov/34459569/', 'Neal and colleagues · Salt Substitute and Stroke Study', 'Neal и съавтори · Изпитване на заместител на солта и риска от инсулт'),
+  whoSalt: source('https://www.ncbi.nlm.nih.gov/books/NBK612027/', 'WHO · Lower-sodium salt substitutes and suitability', 'СЗО · Заместители на солта с по-малко натрий и за кого са подходящи'),
+  plantDiversityStudy: source('https://doi.org/10.1128/mSystems.00031-18', 'McDonald and colleagues · American Gut microbiome study', 'McDonald и съавтори · Изследване на микробиома American Gut'),
+  spectorPlantInterview: source('https://stevenbartlett.com/doac/episodes/tim-spector-gut-brain/', 'Tim Spector · The Diary Of A CEO, plant variety at 30:34', 'Tim Spector · The Diary Of A CEO, разнообразие на растителните храни от 30:34'),
+  hallProcessingTrial: source('https://pubmed.ncbi.nlm.nih.gov/31105044/', 'Hall and colleagues · NIH ultra-processed food trial', 'Hall и съавтори · Изпитване на NIH с ултрапреработени храни'),
+  processingFollowup: source('https://pubmed.ncbi.nlm.nih.gov/40760353/', 'Dicken and colleagues · Eight-week study of food processing', 'Dicken и съавтори · Осемседмично изпитване за степента на преработка на храната'),
+  vanTullekenInterview: source('https://www.youtube.com/watch?v=dzUDhstqXbg', 'Chris van Tulleken · The Diary Of A CEO, ultra-processed food', 'Chris van Tulleken · The Diary Of A CEO, ултрапреработени храни'),
+  cyclistImmuneStudy: source('https://pubmed.ncbi.nlm.nih.gov/29517845/', 'Duggal and colleagues · Immune aging in long-time cyclists', 'Duggal и съавтори · Стареене на имунитета при дългогодишни колоездачи'),
+  steeleImmunity: source('https://www.sciencefocus.com/the-human-body/immune-system-slow-ageing-process-2', 'Andrew Steele · Exercise and immune aging', 'Andrew Steele · Движение и стареене на имунитета'),
+  gumArteryTrial: source('https://doi.org/10.1093/eurheartj/ehaf555', 'European Heart Journal · Gum treatment and carotid artery thickness', 'European Heart Journal · Лечение на венците и дебелина на стената на сънната артерия'),
+  gumSafety: source('https://www.nhs.uk/conditions/gum-disease/', 'NHS · Signs of gum disease and dental care', 'NHS · Признаци на заболяване на венците и стоматологични грижи'),
+  steeleGums: source('https://geneticsunzipped.com/transcripts/2021/1/28/if-i-could-turn-back-time-andrew-steele', 'Andrew Steele · Genetics Unzipped, dental health and aging', 'Andrew Steele · Genetics Unzipped, здраве на зъбите и стареене'),
+  zosterDementiaStudy: source('https://pubmed.ncbi.nlm.nih.gov/40175543/', 'Eyting and colleagues · Welsh shingles vaccine study', 'Eyting и съавтори · Проучване на ваксина срещу херпес зостер в Уелс'),
+  zosterDementiaReview: source('https://pubmed.ncbi.nlm.nih.gov/43083809/', 'Systematic review · Shingles vaccination and dementia risk', 'Систематичен преглед · Ваксина срещу херпес зостер и риск от деменция'),
+  zosterEma: source('https://www.ema.europa.eu/en/medicines/human/EPAR/shingrix', 'EMA · Shingles vaccination and approved use', 'EMA · Ваксинация срещу херпес зостер и одобрена употреба'),
+  salineSprayTrial: source('https://pubmed.ncbi.nlm.nih.gov/39004091/', 'Little and colleagues · Respiratory illness and nasal sprays', 'Little и съавтори · Дихателни инфекции и спрейове за нос'),
+  walkAfterMealsTrial: source('https://pubmed.ncbi.nlm.nih.gov/27747394/', 'Reynolds and colleagues · Walking after meals in type 2 diabetes', 'Reynolds и съавтори · Ходене след хранене при диабет тип 2'),
+  diabetesExercise: source('https://www.ncbi.nlm.nih.gov/books/NBK279012/', 'Endotext · Physical activity and blood sugar in diabetes', 'Endotext · Физическа активност и кръвна захар при диабет'),
+  sunscreenAgingTrial: source('https://pubmed.ncbi.nlm.nih.gov/23732711/', 'Hughes and colleagues · Sunscreen and visible skin aging', 'Hughes и съавтори · Слънцезащита и видимо стареене на кожата'),
+  sunscreenGuidance: source('https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/choosing-right-sunscreen', 'American Academy of Dermatology · Choosing sunscreen', 'Американска академия по дерматология · Избор на слънцезащитен продукт'),
+  saunaFinnishCohort: source('https://pubmed.ncbi.nlm.nih.gov/25705824/', 'Laukkanen and colleagues · Sauna and cardiovascular mortality', 'Laukkanen и съавтори · Сауна и сърдечносъдова смъртност'),
+  heatTrialReview: source('https://pubmed.ncbi.nlm.nih.gov/41049507/', 'Systematic review · Passive heating and cardiometabolic outcomes', 'Систематичен преглед · Пасивно загряване и кардиометаболитни показатели'),
+  saunaSafety: source('https://www.harvardhealth.org/heart-health/can-regular-sauna-sessions-support-a-healthy-heart', 'Harvard Health · Sauna and heart safety', 'Harvard Health · Сауна и безопасност за сърцето'),
+  caffeineTimingTrial: source('https://pubmed.ncbi.nlm.nih.gov/39377163/', 'Gardiner and colleagues · Caffeine dose, timing and sleep', 'Gardiner и съавтори · Доза и час на прием на кофеин и сън'),
+  caffeineSafety: source('https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much', 'FDA · Caffeine intake and safety', 'FDA · Прием на кофеин и безопасност'),
+  walkerInterview: source('https://stevenbartlett.com/doac/episodes/matthew-walker-sleep/', 'Matthew Walker · The Diary Of A CEO, sleep and stimulant timing', 'Matthew Walker · The Diary Of A CEO, сън и време на прием на стимуланти'),
+  stairExerciseTrial: source('https://pubmed.ncbi.nlm.nih.gov/30649897/', 'Jenkins and colleagues · Stair climbing as short exercise bouts', 'Jenkins и съавтори · Кратки натоварвания с изкачване на стълби'),
 };
 
 export const longevityCategories = {
@@ -494,4 +530,7 @@ export const articles = [
       safety: 'Дръжте се за сигурна опора. Ако скоро сте падали, имате замайване или се чувствате нестабилно, потърсете индивидуални насоки от физиотерапевт или медицински специалист.',
     },
   },
+  ...supplementStudies,
+  ...foodStudies,
+  ...lifestyleStudies,
 ];
