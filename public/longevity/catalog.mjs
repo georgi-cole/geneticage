@@ -11,6 +11,7 @@ export const sources = {
   quitting: source('https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/index.html', 'CDC · How to quit smoking', 'CDC · Как да откажете цигарите'),
   quitBenefits: source('https://www.cdc.gov/tobacco/about/benefits-of-quitting.html', 'CDC · Health benefits of quitting smoking', 'CDC · Ползи за здравето от отказването на цигарите'),
   vitaminCPrimate: source('https://doi.org/10.1016/j.stem.2026.06.006', 'Ye and colleagues · Cell Stem Cell, 2026', 'Ye и съавтори · Cell Stem Cell, 2026 г.'),
+  vitaminCAgeEstimates: source('https://english.cas.ac.cn/newsroom/research-news/202607/t20260721_1178724.shtml', 'Chinese Academy of Sciences · The two marrow age estimates', 'Китайска академия на науките · Двете оценки за възрастта на костния мозък'),
   vitaminC: source('https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/', 'NIH · Vitamin C and food sources', 'NIH · Витамин C и хранителни източници'),
   nr: source('https://doi.org/10.1038/s41467-018-03421-7', 'Martens and colleagues · Randomized NR trial, 2018', 'Martens и съавтори · Рандомизирано изпитване с NR, 2018 г.'),
   nadFunction: source('https://doi.org/10.1002/jcsm.13799', 'Prokopidis and colleagues · NR and NMN systematic review, 2025', 'Prokopidis и съавтори · Систематичен преглед на NR и NMN, 2025 г.'),
@@ -99,47 +100,54 @@ export const articles = [
   },
   {
     id: 'vitamin-c', section: 'research', evidence: 'primate', updatedOn: '2026-12-27',
-    sourceIds: ['vitaminCPrimate', 'vitaminC'],
+    sourceIds: ['vitaminCPrimate', 'vitaminCAgeEstimates', 'vitaminC'],
     study: {
+      preview: {
+        label: {en: '40-month primate study', bg: '40-месечно проучване при примати'},
+        summary: {
+          en: 'Two lab tests estimated the marrow was about 3½ to 4 years younger.',
+          bg: 'Според два лабораторни теста костният мозък изглежда с около 3,5 до 4 години по-млад.',
+        },
+      },
       measures: [
         {
-          value: {en: '40 months', bg: '40 месеца'},
-          label: {en: 'Study length in older monkeys', bg: 'Продължителност на проучването при по-възрастни маймуни'},
+          value: {en: '≈4 years', bg: '≈4 години'},
+          label: {en: 'Younger based on gene activity', bg: 'По-млад според активността на гените'},
         },
         {
-          value: {en: '≈4 years', bg: '≈4 години'},
-          label: {en: 'Lower estimated age of bone marrow cells', bg: 'По-ниска изчислена възраст на клетките в костния мозък'},
+          value: {en: '≈3½ years', bg: '≈3,5 години'},
+          label: {en: 'Younger based on chemical marks on DNA', bg: 'По-млад според химичните белези по ДНК'},
         },
       ],
       mechanism: [
         {
           title: {en: 'How aging shifts the balance', bg: 'Как възрастта променя баланса'},
           body: {
-            en: 'Bone marrow makes new blood cells through several routes. One route makes lymphoid cells, including B cells that produce antibodies and T cells that help recognize and fight infections. Another makes myeloid cells, including some of the first cells to respond to infection. In older monkeys, production tipped toward the myeloid route. Vitamin C partly shifted that balance back.',
-            bg: 'Костният мозък образува нови кръвни клетки по няколко пътя. По единия се развиват лимфоидни клетки, сред които B-клетки, които произвеждат антитела, и T-клетки, които помагат за разпознаване и овладяване на инфекции. По другия се развиват миелоидни клетки, сред които са едни от първите клетки, които реагират при инфекция. При по-възрастните маймуни образуването се измества към миелоидните клетки. Приемът на витамин C частично измества баланса обратно.',
+            en: 'Young bone marrow has a larger pool of starter cells for B and T cells. As the marrow ages, fewer cells take that path and more develop into myeloid cells, which include some of the first responders to an infection. In monkeys given vitamin C, that balance shifted partway back toward the younger pattern.',
+            bg: 'В по-младия костен мозък има повече клетки, от които се развиват B- и T-клетки. С възрастта по-малко клетки следват този път, а повече се развиват в миелоидни клетки. Сред тях са едни от първите клетки, които реагират при инфекция. При маймуните с прием на витамин C балансът частично се доближава до този при по-младите животни.',
           },
         },
         {
-          title: {en: 'A clue from a protein', bg: 'Следа към възможния механизъм'},
+          title: {en: 'The clue they tested in human cells', bg: 'Какво провериха в човешки клетки'},
           body: {
-            en: 'Vitamin C changed signals between cells involving a protein called progranulin. When the researchers tested that protein on human blood-forming cells and T cells in the lab, they saw some similar changes, including less damage linked to cell stress. That gives researchers a specific mechanism to investigate in people.',
-            bg: 'Витамин C променя сигналите между клетките, в които участва белтъкът програнулин. Когато учените изследват действието на този белтък върху човешки кръвотворни клетки и T-клетки в лаборатория, наблюдават някои сходни промени, сред които по-малко увреждания, свързани с клетъчния стрес. Това насочва следващите изследвания при хора към конкретен механизъм.',
+            en: 'The researchers picked up a change in a protein called progranulin, which helps cells send signals. They added the protein to human blood-forming cells and T cells in the lab. Some of the same changes appeared, including less damage from cell stress. That makes progranulin a lead for understanding how vitamin C affected the marrow.',
+            bg: 'Учените забелязват промяна в програнулина, белтък, който помага на клетките да обменят сигнали. Те добавят белтъка към човешки кръвотворни клетки и T-клетки в лаборатория. Наблюдават някои сходни промени, включително по-малко увреждания от клетъчен стрес. Това дава насока как витамин C може да е повлиял на костния мозък.',
           },
         },
       ],
     },
     en: {
-      title: 'Can vitamin C slow immune aging?',
-      summary: 'Older monkeys given vitamin C had more of the starter cells that can become B and T cells, two types of immune cells that help fight infections.',
-      findings: 'Researchers assigned older female monkeys to receive either vitamin C or water, then compared their bone marrow. With vitamin C, the balance of blood-forming cells was closer to what they saw in younger monkeys. The four years came from a model that estimates cell age by looking at which genes are active. Whether extra vitamin C helps people fight infections or respond better to vaccines as they age is still an open question.',
-      action: 'Vitamin C helps the immune system work normally. If you rarely eat foods rich in it, check where you get it from before buying a supplement. Bell peppers, oranges and strawberries are good sources.',
+      title: 'Vitamin C made older monkeys’ bone marrow look younger',
+      summary: 'The monkeys that got vitamin C had a larger share of the starter cells that can grow into B cells and T cells. Those help the body learn to recognize infections and respond to vaccines.',
+      findings: 'Researchers assigned older female monkeys to daily vitamin C or water for 40 months. They took samples from the bone marrow, where new blood cells begin. One lab test estimated cell age from which genes were switched on. The other estimated age from chemical marks on the cells’ DNA.',
+      whyItMatters: 'People often respond less strongly to vaccines as they get older. This study gives researchers a specific change to look for in people. A human trial could track those same starter cells and test whether a shift in the marrow leads to better vaccine responses or fewer infections.',
       safety: 'High doses can upset your stomach. Check with a healthcare professional before taking a supplement if you have an iron-overload condition such as haemochromatosis.',
     },
     bg: {
-      title: 'Може ли витамин C да забави стареенето на имунната система?',
-      summary: 'По-възрастните маймуни, които приемат витамин C, имат повече клетки, от които могат да се развият B- и T-клетки. Те помагат на организма да се бори с инфекции.',
-      findings: 'Учените разделят по-възрастни женски маймуни на група с прием на витамин C и контролна група, която получава вода. След това сравняват костния им мозък. При прием на витамин C балансът на кръвотворните клетки е по-близък до този при по-млади маймуни. Оценката за четири години идва от модел, който изчислява възрастта на клетките според това кои гени са активни. Остава отворен въпросът дали допълнителният прием при хора помага срещу инфекции или подобрява отговора към ваксини с напредването на възрастта.',
-      action: 'Витамин C е необходим за нормалната работа на имунната система. Ако рядко ядете храни, богати на него, вижте какво получавате с храната, преди да купите добавка. Чушките, портокалите и ягодите са добри източници.',
+      title: 'След прием на витамин C костният мозък на маймуните изглежда по-млад',
+      summary: 'При маймуните, получавали витамин C, по-голям дял от клетките в костния мозък могат да се развият в B- и T-клетки. Те помагат на организма да се научи да разпознава инфекции и да реагира на ваксини.',
+      findings: 'Учените разделят по-възрастни женски маймуни на две групи. В продължение на 40 месеца едната група получава витамин C всеки ден, а другата получава вода. Учените вземат проби от костния мозък, където се образуват кръвните клетки. Единият тест оценява възрастта на клетките според това кои гени са активни. Другият използва химичните белези по ДНК.',
+      whyItMatters: 'С възрастта хората често реагират по-слабо на ваксини. Проучването посочва конкретна промяна, която учените могат да потърсят при хората. Изпитване може да проследи същите начални клетки и да провери дали промяната в костния мозък води до по-добър отговор на ваксини или до по-малко инфекции.',
       safety: 'Високите дози могат да причинят стомашен дискомфорт. Ако имате заболяване с натрупване на желязо, например хемохроматоза, обсъдете евентуалния прием на добавка с медицински специалист.',
     },
   },

@@ -63,12 +63,13 @@ export function reportLongevityLink(goal) {
 
 function featuredStory(article) {
   const isStudy = article.section === 'research';
+  const preview = article.study?.preview;
   return `<button class="biohacks-hero" type="button" data-action="longevity-article" data-id="${esc(article.id)}" data-cover="${esc(article.id)}">
     <span class="biohacks-hero-text">
-      <span class="biohacks-feature-label">${isStudy ? evidenceLabels[article.evidence] : 'Featured guide'}</span>
+      <span class="biohacks-feature-label">${preview ? localized(preview.label) : isStudy ? evidenceLabels[article.evidence] : 'Featured guide'}</span>
       <strong>${articleText(article, 'title')}</strong>
-      <span class="biohacks-hero-summary">${articleText(article, 'summary')}</span>
-      <span class="biohacks-hero-action">${isStudy ? 'Explore the study' : 'Open guide'} ${uiIcon('forward')}</span>
+      <span class="biohacks-hero-summary">${preview ? localized(preview.summary) : articleText(article, 'summary')}</span>
+      <span class="biohacks-hero-action">${isStudy ? 'See the results' : 'Open guide'} ${uiIcon('forward')}</span>
     </span>
   </button>`;
 }
@@ -99,7 +100,7 @@ function formatDate(value) {
 
 function studyFindings(article) {
   return `<section class="biohacks-findings">
-    <h2>What the study found</h2>
+    <h2>How much younger did the marrow look?</h2>
     <dl class="biohacks-measures">${article.study.measures.map(({value, label}) =>
       `<div><dt>${localized(label)}</dt><dd>${localized(value)}</dd></div>`).join('')}</dl>
     <p>${articleText(article, 'findings')}</p>
@@ -119,22 +120,25 @@ function articleDetail(article) {
   const study = article.study;
   return `<article class="longevity-reading"${study ? ` data-cover="${esc(article.id)}"` : ''}>
     <header class="biohacks-takeaway" data-tint="${tint}">
-      <div class="biohacks-study"><span class="biohacks-symbol">${uiIcon(symbol)}</span><span>${evidenceLabels[article.evidence]}</span></div>
+      <div class="biohacks-study"><span class="biohacks-symbol">${uiIcon(symbol)}</span>${study?.preview ? localized(study.preview.label) : `<span>${evidenceLabels[article.evidence]}</span>`}</div>
       <h1>${articleText(article, 'title')}</h1>
       <p>${articleText(article, 'summary')}</p>
     </header>
     ${study ? studyFindings(article) : ''}
-    <section class="biohacks-action"><h2>${uiIcon('check')} ${study ? 'What this means for you' : 'What you can do'}</h2><p>${articleText(article, 'action')}</p></section>
-    <section class="biohacks-safety"><h2>${uiIcon('shield')} Safety and suitability</h2><p>${articleText(article, 'safety')}</p></section>
+    ${study
+      ? `<section class="biohacks-action"><h2>${uiIcon('pulse')} Why it matters</h2><p>${articleText(article, 'whyItMatters')}</p></section>`
+      : `<section class="biohacks-action"><h2>${uiIcon('check')} What you can do</h2><p>${articleText(article, 'action')}</p></section>
+         <section class="biohacks-safety"><h2>${uiIcon('shield')} Safety and suitability</h2><p>${articleText(article, 'safety')}</p></section>`}
     ${study ? studyMechanism(study) : ''}
     <details class="biohacks-disclosure biohacks-evidence">
-      <summary>${uiIcon('report')}<span>${study ? 'Sources & review' : 'Evidence & sources'}</span>${uiIcon('down')}</summary>
+      <summary>${uiIcon('report')}<span>${study ? 'Sources & safety' : 'Evidence & sources'}</span>${uiIcon('down')}</summary>
       <div class="biohacks-evidence-body">
         ${study ? '' : `<h2>What the evidence shows</h2><p>${articleText(article, 'findings')}</p>`}
         <h2>Sources</h2><ul class="source-list">${article.sourceIds.map(id => {
           const {url, label} = longevitySource(id);
           return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-longevity-source="${esc(id)}">${localized(label)} ${uiIcon('external')}</a></li>`;
         }).join('')}</ul>
+        ${study ? `<h2>Supplement safety</h2><p>${articleText(article, 'safety')}</p>` : ''}
         <div class="biohacks-review">
           <p><span>Content updated</span> <time datetime="${esc(article.updatedOn)}">${formatDate(article.updatedOn)}</time></p>
           ${article.reviewedOn ? `<p><span>Clinically reviewed</span> <time datetime="${esc(article.reviewedOn)}">${formatDate(article.reviewedOn)}</time> · <span data-no-translate>${esc(article.reviewedBy)}</span></p>` : '<p>Clinical review pending</p>'}

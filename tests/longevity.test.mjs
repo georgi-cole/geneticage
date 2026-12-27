@@ -22,11 +22,14 @@ test('longevity articles have stable IDs, bilingual copy, valid citations and tr
       assert.ok(article.reviewedOn >= article.updatedOn, article.id);
     }
 
-    for (const field of ['title', 'summary', 'findings', 'action', 'safety']) {
+    for (const field of ['title', 'summary', 'findings', article.study ? 'whyItMatters' : 'action', 'safety']) {
       assert.match(article.en[field], /[a-z]/i, `${article.id}.en.${field}`);
       assert.match(article.bg[field], /[а-я]/i, `${article.id}.bg.${field}`);
     }
     if (article.study) {
+      for (const field of ['label', 'summary']) {
+        assert.ok(article.study.preview[field].en.trim() && article.study.preview[field].bg.trim(), article.id);
+      }
       assert.ok(article.study.measures.length && article.study.mechanism.length, article.id);
       for (const {value, label} of article.study.measures) {
         assert.ok(value.en.trim() && value.bg.trim() && label.en.trim() && label.bg.trim(), article.id);

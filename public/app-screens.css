@@ -109,6 +109,7 @@ footer {display:none}
  .biohacks-hero[data-cover=vitamin-c] {background-position:center,86% center}
  .longevity-reading[data-cover=vitamin-c] .biohacks-takeaway {background-image:linear-gradient(90deg,#201412fa,#201412e6 63%,#20141288),var(--biohacks-hero-art);background-position:center,84% center}
  .biohacks-hero-summary {display:none}
+ .biohacks-hero[data-cover=vitamin-c] .biohacks-hero-summary {display:block;max-width:28ch;font-size:12px}
  .biohacks-cards[data-section=guides],.biohacks-cards[data-section=research] {grid-template-columns:1fr}
  .biohacks-topic {min-height:58px}
  .longevity-feature {column-gap:7px}
