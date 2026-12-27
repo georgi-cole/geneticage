@@ -58,7 +58,7 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.deepEqual([...document.querySelectorAll('.biohacks-switch button')].map(button=>button.textContent),['What you take','What you eat','What you do']);
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'supplements');
  assert.deepEqual([...document.querySelectorAll('.biohacks-story .biohacks-study-art img')].map(img=>img.closest('.biohacks-story').dataset.id),[
-  'vitamin-c','nad-precursors','green-tea','resveratrol','vitamin-a-flu','creatine-strength',
+  'vitamin-c','nad-precursors','green-tea','creatine-strength','resveratrol','vitamin-a-flu',
   'psyllium-ldl','zinc-cold','vitamin-d-autoimmunity','protein-strength',
  ]);
  assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,7);
@@ -106,7 +106,22 @@ test('Pages runs the actual app without a backend, fake account or stored health
  await click('.longevity-screen .task-back');
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'lifestyle');
  await click('[data-action="longevity-guides"]');
- assert.equal($('.biohacks-hero').dataset.id,'movement');
+ assert.equal($('.longevity-screen h1').textContent,'Health basics');
+ assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),[
+  'food','sleep','recovery','glucose','movement','quit-smoking','alcohol','radiation','pollution','microplastics',
+ ]);
+ assert.equal(document.querySelectorAll('.biohacks-story[data-locked]').length,0);
+ await click('.biohacks-story[data-id="food"]');
+ assert.equal($('.biohacks-takeaway h1').textContent,'Food basics');
+ assert.match($('.biohacks-guide-steps').textContent,/25 g/);
+ await click('.biohacks-mechanism summary');
+ assert.match($('.biohacks-mechanism[open]').textContent,/short-chain fatty acids/);
+ await click('#language-toggle');
+ assert.equal($('.biohacks-takeaway h1').textContent,'Основи на храненето');
+ assert.match($('.biohacks-mechanism[open]').textContent,/късоверижни мастни киселини/);
+ await click('#language-toggle');
+ await click('.longevity-screen .task-back');
+ assert.equal(document.activeElement.dataset.id,'food');
  assert.equal($('.biohacks-switch'),null);
  await click('.longevity-screen .task-back');
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'lifestyle');

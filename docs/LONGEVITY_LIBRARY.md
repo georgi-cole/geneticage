@@ -1,12 +1,10 @@
 # Biohacks
 
-Sites, Pages and Capacitor show the Biohacks catalogue next to Reports. The first three stories per category and four Health basics guides are available offline. The other cards show a public headline, finding and illustration. A locked card opens Biohacks Plus. The signed-in reader requests the full article from the account API, which checks the current subscription and sends a private, uncached response.
+Sites, Pages and Capacitor show the Biohacks catalogue next to Reports. The first three stories per category and ten Health basics guides are available offline. The other research cards show a public headline, finding and illustration. A locked card opens Biohacks Plus. The signed-in reader requests the full article from the account API, which checks the current subscription and sends a private, uncached response.
 
 The catalogue opens with three study filters. **What you take** covers supplements, **What you eat** covers food and meal timing, and **What you do** covers lifestyle and prevention. Every card shows a headline and a finding. Articles open with the main result and why it matters, with **What you can do** where the evidence supports an action. **The science behind it** and **Sources & safety** expand for more detail. The separate **Health basics** link opens the practical guides. The design draws on [Oura Explore](https://support.ouraring.com/hc/en-us/articles/4410672624019-Explore-Content), [Headspace's topic collections](https://www.headspace.com/content?origin=app) and [Health Literacy Online's guidance on actionable content](https://odphp.health.gov/healthliteracyonline/create-actionable-content).
 
-The [walking image](../public/assets/biohacks-walking.webp) was created with built-in ImageGen. If the featured guide changes topic, review the banner image for relevance.
-
-> Photorealistic editorial photograph for a compact healthy-aging guide banner. A hiker in muted amber, seen from behind and small in frame, walks along a winding trail through dark green coastal woodland at dawn. Warm copper light catches the winding trail and soft mist. Wide landscape, hiker and most detail on the right, with a quiet shaded left half for legible text overlay. Natural photographic texture, rich woodland greens and amber light, restrained premium look. No lettering, graphics, logos, or watermark.
+Health basics groups its illustrated cards under Food, sleep & movement, Smoking & alcohol, and Everyday exposures. The guides share the article header, **What you can do**, **The science behind it** and **Sources & safety**. The microbiome belongs in Food basics. Research articles retain the details of specific interventions such as fermented foods, post-meal walks and sunscreen. The [original walking banner](../public/assets/biohacks-walking.webp) is retained with the source assets.
 
 The [study artwork](../public/assets/biohacks/) was created with built-in ImageGen. Each square WebP has a transparent background. Cards and article headers set the light, reflection and contact shadow for the artwork using garnet in Blood Moon, charcoal and silver in Black Metal, and pale steel blue in Bionic.
 
@@ -16,14 +14,18 @@ The [study artwork](../public/assets/biohacks/) was created with built-in ImageG
 
 > Keep that lighting and the transparent canvas for the psyllium scoop, zinc lozenges, vitamin D softgel and sun, protein shaker, bowl of legumes, olive oil cruet, cut beetroot, blueberries, and broccoli sprouts.
 
+> Give Health basics the same macro photography and transparent canvas. Use a dinner plate and water glass, broken cigarette and glass lungs, wine and water glasses, silk sleep mask, recovery towel and massage ball, glucose meter, radon monitor, HEPA filter, plastic fragments in a petri dish, and resistance dumbbells.
+
 ## Editing an article
 
-1. Find the entry in [content/biohacks](../content/biohacks/). Keep its ID stable and use the matching `category`. Add English and Bulgarian copy, a study label and finding in `study.preview`, key results in `study.measures`, and the scientific explanation in `study.mechanism`. Add a practical action in both languages when supported. Register new references with the entry. Add a 560 px square transparent WebP named `<article-id>.webp` under `public/assets/biohacks/`. Update `featuredGuideId` to change the featured Health basics guide.
+1. Find the entry in [content/biohacks](../content/biohacks/). Keep its ID stable and use the matching `category` for studies or `guide.group` for Health basics. Add English and Bulgarian copy. Use `study.preview`, `study.measures` and `study.mechanism` for studies and `guide.steps` and `guide.mechanism` for guides. Add a practical action in both languages when supported. Register new references with the entry. Add a 560 px square transparent WebP named `<article-id>.webp` under `public/assets/biohacks/`.
 2. Record the evidence type, population, actual outcome and an important limitation in the findings. Check the source against the claim, including the formulation and population. Link directly to the guideline, PMID or DOI. Use public health guidance for actionable guides. For emerging research, say whether the study measured a clinical outcome, a biomarker or a mechanism. Include the relevant practical takeaway and safety information.
 3. Update `updatedOn` to the editorial revision date in `YYYY-MM-DD` format. A qualified clinician or pharmacist should review the final copy in both languages before public release. Set `reviewedOn` and `reviewedBy` only after that review, using the reviewer's name and credential. Remove those fields when substantive edits need a new review. The in-app label then reads **Clinical review pending**.
 4. Run `npm run biohacks:build` after editing the catalogue and commit the regenerated public file. IDs in `freeBiohacks` must stay the first three in each category. Newly published articles are included in Plus automatically. Review the rendered article in both languages. Run `npm run check` and the target builds. After changing shared labels in [the localization file](../design/localization/bg-longevity.tsv), run `npm run locale:build`.
 
 The [research queue](BIOHACKS_RESEARCH.md) records candidate headlines, practical actions, and where the evidence comes from. Episode links can document where a topic came up. Cite the trial, systematic review, or public health guidance for the claim itself.
+
+Edit the free guides in [health-basics.mjs](../content/biohacks/health-basics.mjs). Their evidence review uses recent studies and current guidance. Andrew Steele's discussion of smoking and everyday longevity, David Sinclair's exercise episode, and interviews with Tim Spector, Matthew Walker and Peter Attia provide editorial context. The sources distinguish interviews from evidence. Revisit uncertain topics such as microplastics as better human outcome studies become available.
 
 ## Updating published builds
 

@@ -1,7 +1,7 @@
 export const supplementStudies = [
   {
     id: 'creatine-strength', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-27',
-    sourceIds: ['creatineStrengthReview', 'creatineSafety', 'patrickInterview'],
+    sourceIds: ['creatineStrengthReview', 'creatineStrengthUpdate', 'creatineSafety', 'patrickInterview'],
     study: {
       preview: {
         label: {en: 'Review of 22 randomized trials', bg: 'Преглед на 22 рандомизирани изпитвания'},
@@ -41,7 +41,7 @@ export const supplementStudies = [
       title: 'Creatine gave older lifters an edge in 22 trials',
       summary: 'In a review of 22 trials, older adults taking creatine with strength training gained about 1.37 kg more lean mass than people training with a placebo. They also made greater strength gains.',
       findings: 'The review combined data from 721 adults who took creatine or a placebo while doing resistance training. Training typically took place two or three times a week. The trials lasted between seven and 52 weeks.',
-      whyItMatters: 'Strength helps with everyday tasks like carrying groceries and getting up from a chair. The trials show that creatine can add to improvements from training on tests of upper- and lower-body strength.',
+      whyItMatters: 'Strength helps with carrying groceries and getting up from a chair. A 2026 review found a small added strength benefit with creatine and training in older adults. The result is most useful for people who already have a repeatable strength routine.',
       action: 'Start with regular strength sessions and track what you can lift or how many repetitions you can do. If you are considering creatine monohydrate, bring the product label and your medication list to a clinician or pharmacist.',
       safety: 'Creatine can increase water weight and can cause stomach discomfort. If you have kidney disease, ask your clinician before taking it. Tell your clinician if you take creatine before kidney blood tests.',
     },
@@ -49,7 +49,7 @@ export const supplementStudies = [
       title: 'Креатинът даде предимство при силови тренировки в 22 изпитвания',
       summary: 'Преглед на 22 изпитвания установява, че по-възрастните участници, които тренират с креатин, натрупват средно с 1,37 кг повече чиста маса от тези, които тренират с плацебо. Силата им също се увеличава повече.',
       findings: 'Прегледът обединява данни за 721 възрастни, които приемат креатин или плацебо и правят силови упражнения. Тренировките обикновено са два или три пъти седмично. Изпитванията продължават между седем и 52 седмици.',
-      whyItMatters: 'Силата помага при ежедневни задачи като носене на покупки и ставане от стол. Изпитванията показват, че приемът на креатин може да допълни ефекта от тренировките върху силата в горната и долната част на тялото.',
+      whyItMatters: 'Силата помага при носене на покупки и ставане от стол. Преглед от 2026 г. установява малка допълнителна полза за силата при по-възрастни хора, които съчетават тренировки с креатин. Резултатът е най-полезен за хора с устойчив режим на силови тренировки.',
       action: 'Започнете с редовни силови упражнения и следете каква тежест вдигате или колко повторения правите. Ако обмисляте креатин монохидрат, покажете етикета на продукта и списъка с лекарствата си на лекар или фармацевт.',
       safety: 'Креатинът може да увеличи теглото чрез задържане на вода и да причини стомашен дискомфорт. Ако имате бъбречно заболяване, посъветвайте се с лекар преди прием. Споменете приема на креатин преди кръвни изследвания за бъбречна функция.',
     },

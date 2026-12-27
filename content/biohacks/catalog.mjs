@@ -2,6 +2,7 @@ import {references} from '../../public/evidence.mjs';
 import {foodStudies} from './food-studies.mjs';
 import {lifestyleStudies} from './lifestyle-studies.mjs';
 import {supplementStudies} from './supplement-studies.mjs';
+import {healthBasics, healthBasicsSources} from './health-basics.mjs';
 import {newStudies, newSources} from './new-studies.mjs';
 
 export const freeBiohacks = new Set([
@@ -14,6 +15,8 @@ const existingUrl = id => references.find(reference => reference.id === id).url;
 const source = (url, en, bg) => ({url, label: {en, bg}});
 
 export const sources = {
+  ...healthBasicsSources,
+  creatineStrengthUpdate: source('https://pubmed.ncbi.nlm.nih.gov/42712402/', '2026 systematic review · Creatine with resistance training in older adults', 'Систематичен преглед от 2026 г. · Креатин при силови тренировки в по-напреднала възраст'),
   ...newSources,
   activity: source(existingUrl('activity'), 'WHO · Physical activity recommendations', 'СЗО · Препоръки за физическа активност'),
   activityStart: source('https://www.cdc.gov/physical-activity-basics/guidelines/adults.html', 'CDC · Physical activity for adults', 'CDC · Физическа активност при възрастни'),
@@ -87,82 +90,10 @@ export const longevityCategories = {
   lifestyle: {label: 'What you do', icon: 'pulse'},
 };
 export const defaultLongevityCategory = 'supplements';
-export const featuredGuideId = 'movement';
 
 // Keep each language together so an editor can review a complete article.
 export const articles = [
-  {
-    id: 'movement', section: 'guides', evidence: 'guideline', updatedOn: '2026-12-27',
-    sourceIds: ['activity', 'activityStart'],
-    en: {
-      title: 'Build movement and strength',
-      summary: 'Start with an activity you can repeat and make room for strength as well as aerobic movement.',
-      findings: 'Regular physical activity supports heart health and helps preserve the strength needed for everyday tasks. For most adults, public health guidance recommends at least 150 minutes of moderate activity a week and muscle-strengthening activity on at least two days. Smaller amounts still offer benefits.',
-      action: 'Pick something you can fit into your week, such as a short walk after lunch or movement you can do seated. Start with a manageable amount and build up gradually.',
-      safety: 'If pain, a long-term condition or recovery is limiting movement, ask a healthcare professional which activities and intensity suit you.',
-    },
-    bg: {
-      title: 'Движение и упражнения за сила',
-      summary: 'Започнете с движение, което можете да повтаряте редовно, и постепенно включете упражнения за сила.',
-      findings: 'Редовното движение подпомага здравето на сърцето и помага да запазите силата, необходима за ежедневните дейности. За повечето възрастни общите препоръки са поне 150 минути умерено натоварване седмично и упражнения за сила поне два дни. Дори по-малко движение има полза.',
-      action: 'Изберете нещо, за което имате време през седмицата, например кратка разходка след обяд или упражнения в седнало положение. Започнете с поносима за вас активност и увеличавайте натоварването постепенно.',
-      safety: 'Ако болка, хронично заболяване или възстановяване ограничават движението ви, обсъдете с медицински специалист подходящите упражнения и натоварване.',
-    },
-  },
-  {
-    id: 'food', section: 'guides', evidence: 'guideline', updatedOn: '2026-12-27',
-    sourceIds: ['diet'],
-    en: {
-      title: 'Make one lasting food change',
-      summary: 'Build meals around a variety of vegetables, fruit, legumes and whole grains.',
-      findings: 'WHO guidance emphasizes dietary variety and foods that supply fibre, including beans, lentils, fruit, vegetables and whole grains. The overall eating pattern matters for health.',
-      action: 'Choose a meal you eat often. Add beans or lentils to a soup, add a vegetable side, or try whole-grain bread in a sandwich. Pick a change that works with your budget and tastes.',
-      safety: 'If you follow a medically prescribed diet or have a food allergy, use changes that fit that guidance.',
-    },
-    bg: {
-      title: 'Една трайна промяна в храненето',
-      summary: 'Включвайте разнообразни зеленчуци, плодове, бобови и пълнозърнести храни.',
-      findings: 'СЗО препоръчва разнообразно хранене и храни, богати на фибри, като боб, леща, плодове, зеленчуци и пълнозърнести продукти. За здравето е важно как се храните като цяло.',
-      action: 'Изберете ястие, което често приготвяте. Добавете боб или леща към супата, поднесете зеленчукова гарнитура или опитайте сандвич с пълнозърнест хляб. Изберете промяна според вкуса и бюджета си.',
-      safety: 'Ако имате хранителна алергия или спазвате режим по лекарско предписание, съобразете промяната с тези ограничения.',
-    },
-  },
-  {
-    id: 'sleep', section: 'guides', evidence: 'guideline', updatedOn: '2026-12-27',
-    sourceIds: ['sleep'],
-    en: {
-      title: 'Protect time for sleep',
-      summary: 'Pay attention to how long you sleep, how well you sleep and how you feel the next day.',
-      findings: 'Sleep guidance for adults varies with age. For adults aged 18–60, the CDC recommends at least seven hours. Repeated waking or regularly feeling sleepy despite enough time in bed can be a sign of poor sleep quality.',
-      action: 'Try getting up around the same time most days for a week. Keep a brief note of when you slept and how rested you felt in the morning.',
-      safety: 'Discuss persistent sleep problems, daytime sleepiness or pauses in breathing during sleep with a healthcare professional.',
-    },
-    bg: {
-      title: 'Осигурете си време за сън',
-      summary: 'Обърнете внимание колко дълго спите, как спите и как се чувствате на следващия ден.',
-      findings: 'Препоръките за сън при възрастни зависят от възрастта. CDC препоръчва поне седем часа за хора между 18 и 60 години. Честото събуждане или редовната сънливост въпреки достатъчното време в леглото може да е признак за лошо качество на съня.',
-      action: 'За една седмица опитайте да ставате приблизително по едно и също време през повечето дни. Записвайте накратко кога сте спали и доколко отпочинали се чувствате сутрин.',
-      safety: 'Обсъдете с медицински специалист трайни проблеми със съня, сънливост през деня или паузи в дишането по време на сън.',
-    },
-  },
-  {
-    id: 'quit-smoking', section: 'guides', evidence: 'guideline', updatedOn: '2026-12-27',
-    sourceIds: ['quitting', 'quitBenefits'],
-    en: {
-      title: 'Get support to quit smoking',
-      summary: 'Quitting reduces the risk of heart disease, cancer and lung disease, including for people who have smoked for years.',
-      findings: 'Health benefits begin after quitting and grow over time. Counseling and approved quit-smoking medicines can help. Using both gives many adults who smoke the best chance of quitting.',
-      action: 'If you smoke and want to quit, choose one person or service to contact this week. Ask your GP or pharmacist about local quit support and which options fit your situation.',
-      safety: 'Discuss medicines with a healthcare professional, especially if you are pregnant, breastfeeding or taking other medicines.',
-    },
-    bg: {
-      title: 'Потърсете подкрепа за отказване от цигарите',
-      summary: 'Отказването намалява риска от сърдечни и белодробни заболявания и рак, включително при хора, които пушат от години.',
-      findings: 'Ползите започват след отказването и нарастват с времето. Консултациите и одобрените лекарства за отказване от тютюнопушене могат да помогнат. Комбинацията от тях дава най-добър шанс за отказване на много възрастни пушачи.',
-      action: 'Ако пушите и искате да спрете, изберете към кого да се обърнете тази седмица. Попитайте личния си лекар или фармацевт каква подкрепа е достъпна и кои възможности са подходящи за вас.',
-      safety: 'Обсъдете лекарствата с медицински специалист, особено ако сте бременна, кърмите или приемате други лекарства.',
-    },
-  },
+  ...healthBasics,
   {
     id: 'vitamin-c', section: 'research', category: 'supplements', evidence: 'primate', updatedOn: '2026-12-27',
     sourceIds: ['vitaminCPrimate', 'vitaminCAgeEstimates', 'vitaminC'],
@@ -322,6 +253,7 @@ export const articles = [
       safety: 'Има редки съобщения за увреждане на черния дроб, предимно при екстракти в таблетки или капсули. Продукти със зелен чай могат да взаимодействат и с някои лекарства. Обсъдете конкретния продукт и лекарствата си с фармацевт.',
     },
   },
+  ...supplementStudies,
   {
     id: 'resveratrol', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-27',
     sourceIds: ['resveratrolTrial', 'resveratrolReview', 'resveratrolSafety'],
@@ -538,7 +470,6 @@ export const articles = [
       safety: 'Дръжте се за сигурна опора. Ако скоро сте падали, имате замайване или се чувствате нестабилно, потърсете индивидуални насоки от физиотерапевт или медицински специалист.',
     },
   },
-  ...supplementStudies,
   ...foodStudies,
   ...lifestyleStudies,
   ...newStudies,

@@ -1,33 +1,39 @@
 import {escapeHTML as esc, uiIcon} from './ui-components.mjs';
-import {articles, defaultLongevityCategory, featuredGuideId, longevityCategories, sources} from './longevity/catalog.mjs';
+import {articles, defaultLongevityCategory, longevityCategories, sources} from './longevity/catalog.mjs';
 import {BIOHACKS_AMOUNT, BIOHACKS_CURRENCY} from './longevity/plan.mjs';
 
 const topics = {
-  movement: ['fitness', 'Movement & strength', 'copper'],
-  food: ['leaf', 'Food choices', 'sage'],
-  sleep: ['eclipse', 'Sleep routines', 'lilac'],
-  'quit-smoking': ['pulse', 'Quit smoking', 'blue'],
-  'vitamin-c': ['sun', '', 'copper'],
-  'nad-precursors': ['bionic', '', 'lilac'],
-  'green-tea': ['tea', '', 'sage'],
-  resveratrol: ['diamond', '', 'lilac'],
-  'vitamin-a-flu': ['shield', '', 'blue'],
-  'fermented-foods': ['leaf', '', 'sage'],
-  'balance-training': ['fitness', '', 'blue'],
-  'creatine-strength': ['fitness', '', 'blue'],
-  'earlier-dinner': ['eclipse', '', 'copper'],
-  'potassium-salt': ['pulse', '', 'blue'],
-  'plant-variety': ['leaf', '', 'sage'],
-  'ultra-processed-foods': ['leaf', '', 'copper'],
-  'cycling-immune-aging': ['fitness', '', 'blue'],
-  'gum-health': ['pulse', '', 'sage'],
-  'zoster-vaccine': ['shield', '', 'lilac'],
-  'saline-nasal-spray': ['shield', '', 'blue'],
-  'post-meal-walk': ['fitness', '', 'sage'],
-  'daily-sunscreen': ['sun', '', 'copper'],
-  'sauna-heart': ['pulse', '', 'copper'],
-  'caffeine-and-sleep': ['eclipse', '', 'lilac'],
-  'stair-exercise': ['fitness', '', 'blue'],
+  movement: ['fitness', 'copper'],
+  food: ['leaf', 'sage'],
+  sleep: ['eclipse', 'lilac'],
+  'quit-smoking': ['pulse', 'blue'],
+  alcohol: ['drop', 'copper'],
+  recovery: ['fitness', 'lilac'],
+  glucose: ['metabolic', 'copper'],
+  radiation: ['shield', 'blue'],
+  pollution: ['leaf', 'sage'],
+  microplastics: ['science', 'blue'],
+  'vitamin-c': ['sun', 'copper'],
+  'nad-precursors': ['bionic', 'lilac'],
+  'green-tea': ['tea', 'sage'],
+  resveratrol: ['diamond', 'lilac'],
+  'vitamin-a-flu': ['shield', 'blue'],
+  'fermented-foods': ['leaf', 'sage'],
+  'balance-training': ['fitness', 'blue'],
+  'creatine-strength': ['fitness', 'blue'],
+  'earlier-dinner': ['eclipse', 'copper'],
+  'potassium-salt': ['pulse', 'blue'],
+  'plant-variety': ['leaf', 'sage'],
+  'ultra-processed-foods': ['leaf', 'copper'],
+  'cycling-immune-aging': ['fitness', 'blue'],
+  'gum-health': ['pulse', 'sage'],
+  'zoster-vaccine': ['shield', 'lilac'],
+  'saline-nasal-spray': ['shield', 'blue'],
+  'post-meal-walk': ['fitness', 'sage'],
+  'daily-sunscreen': ['sun', 'copper'],
+  'sauna-heart': ['pulse', 'copper'],
+  'caffeine-and-sleep': ['eclipse', 'lilac'],
+  'stair-exercise': ['fitness', 'blue'],
 };
 
 const disclaimer = {
@@ -47,15 +53,6 @@ function disclaimerBlock() {
   </details>`;
 }
 
-function articleLink(article) {
-  const [symbol, label, tint] = topics[article.id] || ['biohacks', '', 'copper'];
-  return `<li><button class="biohacks-topic" type="button" data-action="longevity-article" data-id="${esc(article.id)}" data-tint="${tint}">
-    <span class="biohacks-symbol">${uiIcon(symbol)}</span>
-    <span class="biohacks-topic-text"><strong>${label || articleText(article, 'title')}</strong></span>
-    ${uiIcon('forward')}
-  </button></li>`;
-}
-
 function studyArtwork(article) {
   return `<span class="biohacks-study-art" data-artwork="${esc(article.id)}">
     <span class="biohacks-art-object">
@@ -65,10 +62,10 @@ function studyArtwork(article) {
   </span>`;
 }
 
-function studyCard(article, subscribed) {
+function articleCard(article, subscribed) {
   const locked = article.locked && !subscribed;
   return `<li><button class="biohacks-story" type="button" data-action="longevity-article" data-id="${esc(article.id)}"${locked ? ' data-locked="true"' : ''}>
-    <span class="biohacks-story-text"><strong>${articleText(article, 'title')}</strong>${localized(article.study.preview.summary)}</span>
+    <span class="biohacks-story-text"><strong>${articleText(article, 'title')}</strong>${article.study ? localized(article.study.preview.summary) : articleText(article, 'summary')}</span>
     ${locked ? '<span class="sr-only">Subscription required</span>' : ''}
     ${studyArtwork(article)}
     ${uiIcon(locked ? 'lock' : 'forward')}
@@ -89,23 +86,15 @@ export function reportLongevityLink(goal) {
   return '<button class="text-btn longevity-report-link" type="button" data-action="longevity-article" data-id="movement">Explore the movement and strength guide</button>';
 }
 
-function featuredGuide(article) {
-  return `<button class="biohacks-hero" type="button" data-action="longevity-article" data-id="${esc(article.id)}" data-cover="${esc(article.id)}">
-    <span class="biohacks-hero-text">
-      <span class="biohacks-feature-label">Featured guide</span>
-      <strong>${articleText(article, 'title')}</strong>
-      <span class="biohacks-hero-summary">${articleText(article, 'summary')}</span>
-      <span class="biohacks-hero-action">Open guide ${uiIcon('forward')}</span>
-    </span>
-  </button>`;
-}
-
 function catalogue(section, subscribed) {
   const category = Object.hasOwn(longevityCategories, section) ? section : defaultLongevityCategory;
   const items = articles.filter(article => article.category === category);
   return `<header class="biohacks-heading biohacks-catalogue-heading">
     <div><h1>Biohacks</h1><p>Research on aging and immunity</p></div>
-    <button class="text-btn" type="button" data-action="membership">Biohacks Plus ${uiIcon('forward')}</button>
+    <div class="biohacks-library-links">
+      <button class="text-btn" type="button" data-action="longevity-guides">Health basics ${uiIcon('forward')}</button>
+      <button class="text-btn" type="button" data-action="membership">Biohacks Plus ${uiIcon('forward')}</button>
+    </div>
   </header>
   <div class="biohacks-switch" role="group" aria-label="Browse Biohacks">
     ${Object.entries(longevityCategories).map(([id, {label, icon}]) =>
@@ -113,10 +102,9 @@ function catalogue(section, subscribed) {
   </div>
   <section id="biohacks-topics" class="biohacks-collection" aria-label="${longevityCategories[category].label}">
     ${items.length
-      ? `<ul class="biohacks-cards" data-section="research">${items.map(article => studyCard(article, subscribed)).join('')}</ul>`
+      ? `<ul class="biohacks-cards">${items.map(article => articleCard(article, subscribed)).join('')}</ul>`
       : '<p class="biohacks-empty">No studies in this category yet.</p>'}
-  </section>
-  <button class="text-btn biohacks-guides-link" type="button" data-action="longevity-guides"><span>Health basics</span>${uiIcon('forward')}</button>`;
+  </section>`;
 }
 
 const price = locale => new Intl.NumberFormat(locale, {style: 'currency', currency: BIOHACKS_CURRENCY.toUpperCase()}).format(BIOHACKS_AMOUNT / 100);
@@ -158,13 +146,12 @@ export function renderMembership({topic, subscribed, pending, canManage, canChec
 }
 
 function guideLibrary() {
-  const featured = longevityArticle(featuredGuideId);
-  const guides = articles.filter(article => article.section === 'guides' && article !== featured);
-  return `<header class="biohacks-heading"><h1>Health basics</h1></header>
-    <section class="biohacks-collection" aria-label="Health basics">
-      ${featuredGuide(featured)}
-      <ul class="biohacks-cards" data-section="guides">${guides.map(articleLink).join('')}</ul>
-    </section>`;
+  const groups = [['daily','Food, sleep & movement'], ['substances','Smoking & alcohol'], ['exposures','Everyday exposures']];
+  return `<header class="biohacks-heading"><h1>Health basics</h1><p>Evidence-based guides for daily life</p></header>
+    ${groups.map(([group, label]) => `<section class="biohacks-collection" aria-labelledby="basics-${group}">
+      <h2 class="biohacks-guide-group" id="basics-${group}">${label}</h2>
+      <ul class="biohacks-cards">${articles.filter(article => article.guide?.group === group).map(article => articleCard(article)).join('')}</ul>
+    </section>`).join('')}`;
 }
 
 function formatDate(value) {
@@ -191,34 +178,37 @@ function studyMechanism({mechanism}) {
 }
 
 function articleDetail(article) {
-  const [symbol, , tint] = topics[article.id] || ['biohacks', '', 'copper'];
+  const [symbol, tint] = topics[article.id] || ['biohacks', 'copper'];
   const study = article.study;
+  const guide = article.guide;
   const practice = article.en.action
-    ? `<section class="biohacks-action"><h2>${uiIcon('check')} What you can do</h2><p>${articleText(article, 'action')}</p></section>`
+    ? `<section class="biohacks-action"><h2>${uiIcon('check')} What you can do</h2><p>${articleText(article, 'action')}</p>
+        ${guide ? `<dl class="biohacks-guide-steps">${guide.steps.map(({title, body}) =>
+          `<div><dt>${localized(title)}</dt><dd>${localized(body)}</dd></div>`).join('')}</dl>` : ''}
+      </section>`
     : '';
   return `<article class="longevity-reading">
-    <header class="biohacks-takeaway${study ? ' biohacks-takeaway-illustrated' : ''}" data-tint="${tint}">
+    <header class="biohacks-takeaway biohacks-takeaway-illustrated" data-tint="${tint}">
       <div class="biohacks-takeaway-copy">
-        <div class="biohacks-study"><span class="biohacks-symbol">${uiIcon(symbol)}</span>${study ? localized(study.preview.label) : '<span>Public health guidance</span>'}</div>
+        <div class="biohacks-study"><span class="biohacks-symbol">${uiIcon(symbol)}</span>${study ? localized(study.preview.label) : '<span>Health basics</span>'}</div>
         <h1>${articleText(article, 'title')}</h1>
         <p>${articleText(article, 'summary')}</p>
       </div>
-      ${study ? studyArtwork(article) : ''}
+      ${studyArtwork(article)}
     </header>
     ${study ? studyFindings(article) : ''}
-    ${study ? `<section class="biohacks-action"><h2>${uiIcon('pulse')} Why it matters</h2><p>${articleText(article, 'whyItMatters')}</p></section>` : ''}
+    ${study ? `<section class="biohacks-action"><h2>${uiIcon('pulse')} Why it matters</h2><p>${articleText(article, 'whyItMatters')}</p></section>`
+      : `<section class="biohacks-findings"><h2>What the evidence shows</h2><p>${articleText(article, 'findings')}</p></section>`}
     ${practice}
-    ${study ? '' : `<section class="biohacks-safety"><h2>${uiIcon('shield')} Safety and suitability</h2><p>${articleText(article, 'safety')}</p></section>`}
-    ${study ? studyMechanism(study) : ''}
+    ${studyMechanism(study || guide)}
     <details class="biohacks-disclosure biohacks-evidence">
-      <summary>${uiIcon('report')}<span>${study ? 'Sources & safety' : 'Evidence & sources'}</span>${uiIcon('down')}</summary>
+      <summary>${uiIcon('report')}<span>Sources & safety</span>${uiIcon('down')}</summary>
       <div class="biohacks-evidence-body">
-        ${study ? '' : `<h2>What the evidence shows</h2><p>${articleText(article, 'findings')}</p>`}
         <h2>Sources</h2><ul class="source-list">${article.sourceIds.map(id => {
           const {url, label} = longevitySource(id);
           return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-longevity-source="${esc(id)}">${localized(label)} ${uiIcon('external')}</a></li>`;
         }).join('')}</ul>
-        ${study ? `<h2>${article.category === 'supplements' ? 'Supplement safety' : 'Safety and suitability'}</h2><p>${articleText(article, 'safety')}</p>` : ''}
+        <h2>${article.category === 'supplements' ? 'Supplement safety' : 'Safety and suitability'}</h2><p>${articleText(article, 'safety')}</p>
         <div class="biohacks-review">
           <p><span>Content updated</span> <time datetime="${esc(article.updatedOn)}">${formatDate(article.updatedOn)}</time></p>
           ${article.reviewedOn ? `<p><span>Clinically reviewed</span> <time datetime="${esc(article.reviewedOn)}">${formatDate(article.reviewedOn)}</time> · <span data-no-translate>${esc(article.reviewedBy)}</span></p>` : '<p>Clinical review pending</p>'}

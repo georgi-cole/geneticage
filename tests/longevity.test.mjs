@@ -1,19 +1,28 @@
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {test} from 'node:test';
-import {articles, featuredGuideId, freeBiohacks, longevityCategories, sources} from '../content/biohacks/catalog.mjs';
+import {articles, freeBiohacks, longevityCategories, sources} from '../content/biohacks/catalog.mjs';
 import {articles as publicArticles} from '../public/longevity/catalog.mjs';
 
 test('longevity articles have stable IDs, bilingual copy, valid citations and truthful review metadata', () => {
   const ids = new Set(articles.map(article => article.id));
   assert.equal(ids.size, articles.length);
-  assert.equal(articles.find(article => article.id === featuredGuideId)?.section, 'guides');
 
   for (const article of articles) {
     assert.match(article.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     assert.ok(['guides', 'research'].includes(article.section), article.id);
     assert.ok(['guideline', 'primate', 'human', 'lab', 'observational', 'natural-experiment'].includes(article.evidence), article.id);
-    if (article.section === 'guides') assert.equal(article.evidence, 'guideline', article.id);
+    if (article.section === 'guides') {
+      assert.equal(article.evidence, 'guideline', article.id);
+      assert.ok(['daily','substances','exposures'].includes(article.guide.group), article.id);
+      for (const entries of [article.guide.steps, article.guide.mechanism]) {
+        assert.ok(entries.length, article.id);
+        for (const {title, body} of entries) {
+          assert.match(title.en + body.en, /[a-z]/i, article.id);
+          assert.match(title.bg + body.bg, /[а-я]/i, article.id);
+        }
+      }
+    }
     assert.equal(Boolean(article.study), article.section === 'research', article.id);
     if (article.study) assert.ok(Object.hasOwn(longevityCategories, article.category), article.id);
     assert.match(article.updatedOn, /^\d{4}-\d{2}-\d{2}$/);
@@ -30,8 +39,8 @@ test('longevity articles have stable IDs, bilingual copy, valid citations and tr
       assert.match(article.en[field], /[a-z]/i, `${article.id}.en.${field}`);
       assert.match(article.bg[field], /[а-я]/i, `${article.id}.bg.${field}`);
     }
+    assert.ok(existsSync(new URL(`../public/assets/biohacks/${article.id}.webp`, import.meta.url)), `${article.id}: missing cover artwork`);
     if (article.study) {
-      assert.ok(existsSync(new URL(`../public/assets/biohacks/${article.id}.webp`, import.meta.url)), `${article.id}: missing cover artwork`);
       for (const field of ['label', 'summary']) {
         assert.ok(article.study.preview[field].en.trim() && article.study.preview[field].bg.trim(), article.id);
       }
