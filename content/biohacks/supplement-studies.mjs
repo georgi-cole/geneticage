@@ -1,13 +1,39 @@
 export const supplementStudies = [
   {
-    id: 'creatine-strength', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-27',
-    sourceIds: ['creatineStrengthReview', 'creatineStrengthUpdate', 'creatineSafety', 'patrickInterview'],
+    id: 'creatine-strength', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-28',
+    sourceIds: ['creatineStrengthReview', 'creatineStrengthUpdate', 'creatineFiveGramTrial', 'creatineSafety', 'patrickInterview', 'creatineCognitionTrial', 'creatineCognitionReview', 'creatineEfsa', 'creatineSleepTrial'],
+    researchProtocol: [
+      {
+        title: {en: 'Strength and lean mass', bg: 'Сила и чиста телесна маса'},
+        body: {
+          en: 'A common maintenance amount in exercise studies is 3–5 g/day of creatine monohydrate. In a small 12-week trial, older women who took 5 g/day and did strength exercise three days a week gained more strength and lean mass than those who exercised with placebo.',
+          bg: 'В изпитвания с упражнения често се използва поддържащо количество от 3–5 г креатин монохидрат дневно. В малко 12-седмично изпитване по-възрастни жени приемат по 5 г дневно и правят силови упражнения три дни седмично. Силата и чистата им телесна маса се увеличават повече, отколкото при упражнения с плацебо.',
+        },
+        sourceIds: ['creatineFiveGramTrial', 'creatineSafety'],
+      },
+      {
+        title: {en: 'Memory and everyday thinking', bg: 'Памет и мислене в ежедневието'},
+        body: {
+          en: 'A trial in 123 adults tested 5 g/day for six weeks and found at most a small, uncertain effect. A pooled review suggests a possible memory benefit. EFSA found the evidence insufficient to establish a general cognition benefit.',
+          bg: 'Изпитване при 123 възрастни използва 5 г дневно за шест седмици и намира най-много малък, несигурен ефект. Обединен преглед подсказва възможна полза за паметта. Според EFSA данните са недостатъчни за установяване на обща полза за мисловните способности.',
+        },
+        sourceIds: ['creatineCognitionTrial', 'creatineCognitionReview', 'creatineEfsa'],
+      },
+      {
+        title: {en: 'Thinking after a night without sleep', bg: 'Мислене след нощ без сън'},
+        body: {
+          en: 'In a lab study, 29 adults took one 0.2 g/kg dose during a 21-hour period awake. Compared with placebo, performance dropped less on some reasoning and attention tasks. This large, one-off amount was tested under supervision. Effects on normal sleep and recovery remain unknown.',
+          bg: 'В лабораторно изпитване 29 възрастни получават еднократна доза от 0,2 г/кг в рамките на 21 часа будуване. В сравнение с плацебо представянето им спада по-малко при някои задачи за логика и внимание. Голямата еднократна доза е изпитана под наблюдение. Ефектът върху нормалния сън и възстановяването остава неизвестен.',
+        },
+        sourceIds: ['creatineSleepTrial'],
+      },
+    ],
     study: {
       preview: {
-        label: {en: 'Review of 22 randomized trials', bg: 'Преглед на 22 рандомизирани изпитвания'},
+        label: {en: 'Human studies · strength and thinking', bg: 'Изпитвания при хора · сила и мислене'},
         summary: {
-          en: 'Older adults who took creatine alongside strength training gained more lean mass and strength.',
-          bg: 'По-възрастните участници, които съчетават креатин със силови тренировки, увеличават повече чистата си маса и силата си.',
+          en: 'Trials found a strength benefit with exercise. Lab studies found early signs for thinking after sleep loss.',
+          bg: 'Изпитванията показват полза за силата при упражнения и ранни данни за мисленето след недоспиване.',
         },
       },
       measures: [
@@ -22,10 +48,10 @@ export const supplementStudies = [
       ],
       mechanism: [
         {
-          title: {en: 'Fast energy for a hard effort', bg: 'Бърза енергия за кратко усилие'},
+          title: {en: 'How muscle and brain cells recharge', bg: 'Как мускулите и мозъкът възстановяват енергията си'},
           body: {
-            en: 'Muscles store creatine as phosphocreatine. During a hard effort, it helps quickly refill ATP, the molecule muscles use to contract. That can help during repeated efforts such as sets of lifts.',
-            bg: 'Мускулите съхраняват креатина като фосфокреатин. При натоварване той помага бързо да се възстанови АТФ, молекулата, която мускулите използват за съкращение. Това може да помогне при повтарящи се усилия, като серии от упражнения с тежести.',
+            en: 'Muscle and brain cells store some creatine as phosphocreatine. It helps replenish ATP, the fuel cells use when they work. This helps explain why researchers study both repeated muscle effort and thinking when the brain is under strain from sleep loss.',
+            bg: 'Мускулните и мозъчните клетки съхраняват част от креатина като фосфокреатин. Той помага за възстановяването на АТФ, горивото, което клетките използват при работа. Затова учените изследват креатина и при повтарящо се мускулно усилие, и при мисловни задачи, когато мозъкът е натоварен от недоспиване.',
           },
         },
         {
@@ -38,20 +64,20 @@ export const supplementStudies = [
       ],
     },
     en: {
-      title: 'Creatine gave older lifters an edge in 22 trials',
-      summary: 'In a review of 22 trials, older adults taking creatine with strength training gained about 1.37 kg more lean mass than people training with a placebo. They also made greater strength gains.',
-      findings: 'The review combined data from 721 adults who took creatine or a placebo while doing resistance training. Training typically took place two or three times a week. The trials lasted between seven and 52 weeks.',
-      whyItMatters: 'Strength helps with carrying groceries and getting up from a chair. A 2026 review found a small added strength benefit with creatine and training in older adults. The result is most useful for people who already have a repeatable strength routine.',
-      action: 'Start with regular strength sessions and track what you can lift or how many repetitions you can do. If you are considering creatine monohydrate, bring the product label and your medication list to a clinician or pharmacist.',
-      safety: 'Creatine can increase water weight and can cause stomach discomfort. If you have kidney disease, ask your clinician before taking it. Tell your clinician if you take creatine before kidney blood tests.',
+      title: 'Creatine for everyday strength. What about the brain?',
+      summary: 'Older adults who took creatine alongside strength exercise gained more strength and lean mass in a review of 22 trials. Smaller studies also suggest it may help with some thinking tasks after a night without sleep.',
+      findings: 'Strength exercise in the 22 trials generally took place two or three times a week. A separate 2026 review still found a small strength benefit, while the results for muscle mass and physical function were uncertain. Studies of thinking tested very different doses and circumstances, from normal daily use to a single dose during sleep loss.',
+      whyItMatters: 'Leg strength helps you stand up from a low seat, carry shopping and stay independent as you age. Creatine may add a small strength benefit to regular resistance exercise. The brain research is earlier. Possible reductions in performance loss after a missed night of sleep are different from feeling more alert every day or sleeping better.',
+      action: 'If you are curious about creatine, tell your healthcare provider which outcome matters to you and bring the product label and your medication list. Ask whether creatine monohydrate fits your health history and whether you need to change how you interpret kidney blood tests.',
+      safety: 'Creatine can increase water weight and cause stomach discomfort. Check first with a healthcare professional if you have kidney disease. Tell them about creatine before a kidney blood test. The sleep-loss studies used large single doses under supervision.',
     },
     bg: {
-      title: 'Креатинът даде предимство при силови тренировки в 22 изпитвания',
-      summary: 'Преглед на 22 изпитвания установява, че по-възрастните участници, които тренират с креатин, натрупват средно с 1,37 кг повече чиста маса от тези, които тренират с плацебо. Силата им също се увеличава повече.',
-      findings: 'Прегледът обединява данни за 721 възрастни, които приемат креатин или плацебо и правят силови упражнения. Тренировките обикновено са два или три пъти седмично. Изпитванията продължават между седем и 52 седмици.',
-      whyItMatters: 'Силата помага при носене на покупки и ставане от стол. Преглед от 2026 г. установява малка допълнителна полза за силата при по-възрастни хора, които съчетават тренировки с креатин. Резултатът е най-полезен за хора с устойчив режим на силови тренировки.',
-      action: 'Започнете с редовни силови упражнения и следете каква тежест вдигате или колко повторения правите. Ако обмисляте креатин монохидрат, покажете етикета на продукта и списъка с лекарствата си на лекар или фармацевт.',
-      safety: 'Креатинът може да увеличи теглото чрез задържане на вода и да причини стомашен дискомфорт. Ако имате бъбречно заболяване, посъветвайте се с лекар преди прием. Споменете приема на креатин преди кръвни изследвания за бъбречна функция.',
+      title: 'Креатин за сила в ежедневието. А за мозъка?',
+      summary: 'Преглед на 22 изпитвания показва повече сила и чиста телесна маса при по-възрастни хора, които съчетават креатин със силови упражнения. По-малки проучвания подсказват възможна полза за някои мисловни задачи след безсънна нощ.',
+      findings: 'Силовите упражнения в 22-те изпитвания обикновено са два или три пъти седмично. Отделен преглед от 2026 г. отчита малка полза за силата, но резултатите за мускулната маса и физическите способности са несигурни. Изпитванията за мислене използват много различни дози и условия, от всекидневен прием до еднократна доза при недоспиване.',
+      whyItMatters: 'Силата на краката ви помага да станете от нисък стол, да носите покупки и да запазите самостоятелността си с възрастта. Креатинът може да добави малка полза за силата към редовните упражнения със съпротивление. Данните за мозъка са по-ранни. По-доброто справяне с някои задачи след безсънна нощ не показва, че ще сте по-бодри всеки ден или ще спите по-добре.',
+      action: 'Ако обмисляте креатин, кажете на медицинския си специалист какъв резултат ви интересува и покажете етикета на продукта и списъка с лекарствата си. Попитайте дали креатин монохидрат е подходящ за вас и дали приемът може да повлияе на тълкуването на бъбречните изследвания.',
+      safety: 'Креатинът може да увеличи теглото чрез задържане на вода и да причини стомашен дискомфорт. При бъбречно заболяване първо се консултирайте с медицински специалист. Кажете за приема преди кръвни изследвания за бъбречна функция. При изпитванията с недоспиване използват големи еднократни дози под наблюдение.',
     },
   },
 ];

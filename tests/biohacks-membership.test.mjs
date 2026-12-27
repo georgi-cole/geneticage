@@ -119,6 +119,7 @@ test('verified monthly subscriptions grant private articles and one atomic repor
   const article = await call('first', articlePath);
   assert.equal(article.status, 200);
   assert.ok(article.cache.includes('no-store') && article.data.article.study.mechanism.length);
+  assert.ok(article.data.article.researchProtocol.some(entry => entry.sourceIds.includes('resveratrolTrial')));
   assert.equal((await call('second', articlePath)).status, 403);
   assert.equal((await call('first', 'biohacks/manage', 'POST',{})).status, 200);
   assert.equal((await call('second', 'biohacks/manage', 'POST',{})).status, 404);
