@@ -55,8 +55,8 @@ test('Pages runs the actual app without a backend, fake account or stored health
  await click('.longevity-feature [data-action="longevity"]');
  assert.equal($('.longevity-screen h1').textContent,'Biohacks');
  assert.equal($('.mobile-nav [data-route="longevity"]').getAttribute('aria-current'),'page');
- assert.equal($('.biohacks-switch button').textContent,'Biohacking');
- assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'research');
+ assert.deepEqual([...document.querySelectorAll('.biohacks-switch button')].map(button=>button.textContent),['What you take','What you eat','What you do']);
+ assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'supplements');
  assert.equal(document.querySelectorAll('.biohacks-story .biohacks-study-art img').length,5);
  assert.equal($('.biohacks-story').dataset.id,'vitamin-c');
  assert.match($('.biohacks-story .biohacks-story-text').textContent,/3½ to 4 years younger/);
@@ -75,12 +75,31 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.match($('.biohacks-evidence[open]').textContent,/Supplement safety/);
  await click('.longevity-screen .task-back');
  assert.equal(document.activeElement.dataset.id,'vitamin-c');
- await click('.biohacks-switch [data-section="guides"]');
+ await click('.biohacks-switch [data-section="food"]');
+ assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),['fermented-foods']);
+ await click('.biohacks-story');
+ assert.match($('.biohacks-takeaway h1').textContent,/19 inflammation markers/);
+ assert.match($('.biohacks-action:last-of-type').textContent,/live-culture yogurt/);
+ await click('.biohacks-evidence summary');
+ assert.ok($('.biohacks-evidence[open] [href="https://stevenbartlett.com/doac/episodes/tim-spector-gut-brain/"]'));
+ await click('.longevity-screen .task-back');
+ assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'food');
+ assert.equal(document.activeElement.dataset.id,'fermented-foods');
+ await click('.biohacks-switch [data-section="lifestyle"]');
+ assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),['balance-training']);
+ await click('.biohacks-story');
+ assert.match($('.biohacks-findings dd').textContent,/24% fewer/);
+ await click('.longevity-screen .task-back');
+ assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'lifestyle');
+ await click('[data-action="longevity-guides"]');
  assert.equal($('.biohacks-hero').dataset.id,'movement');
- assert.equal($('.biohacks-cards [data-id="vitamin-a-flu"]'),null);
- await click('.biohacks-switch [data-section="research"]');
+ assert.equal($('.biohacks-switch'),null);
+ await click('.longevity-screen .task-back');
+ assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'lifestyle');
+ assert.equal(document.activeElement.dataset.action,'longevity-guides');
+ await click('.biohacks-switch [data-section="supplements"]');
  assert.equal($('.biohacks-story').dataset.id,'vitamin-c');
- assert.equal(document.activeElement.dataset.section,'research');
+ assert.equal(document.activeElement.dataset.section,'supplements');
  for(const [id,result,method] of [
   ['nad-precursors','+17.6 m',/why the trial focused on the legs/i],
   ['green-tea','−4.1% LDL',/catechins such as EGCG/],
@@ -116,7 +135,8 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.match($('.longevity-disclaimer').textContent,/клиничен генетик/);
  await click('.longevity-screen .task-back');
  assert.equal($('.longevity-screen h1').textContent,'Биохакове');
- assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'research');
+ assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'supplements');
+ assert.deepEqual([...document.querySelectorAll('.biohacks-switch button')].map(button=>button.textContent),['Добавки','Хранене','Начин на живот']);
  assert.equal(document.activeElement.dataset.id,'vitamin-a-flu');
  await click('.longevity-screen .task-back');
  assert.ok($('.home-workspace'));

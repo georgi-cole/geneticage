@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {test} from 'node:test';
-import {articles, featuredGuideId, sources} from '../public/longevity/catalog.mjs';
+import {articles, featuredGuideId, longevityCategories, sources} from '../public/longevity/catalog.mjs';
 
 test('longevity articles have stable IDs, bilingual copy, valid citations and truthful review metadata', () => {
   const ids = new Set(articles.map(article => article.id));
@@ -14,6 +14,7 @@ test('longevity articles have stable IDs, bilingual copy, valid citations and tr
     assert.ok(['guideline', 'primate', 'human', 'lab'].includes(article.evidence), article.id);
     if (article.section === 'guides') assert.equal(article.evidence, 'guideline', article.id);
     assert.equal(Boolean(article.study), article.section === 'research', article.id);
+    if (article.study) assert.ok(Object.hasOwn(longevityCategories, article.category), article.id);
     assert.match(article.updatedOn, /^\d{4}-\d{2}-\d{2}$/);
     assert.equal(new Date(article.updatedOn).toISOString().slice(0, 10), article.updatedOn);
     assert.equal(Boolean(article.reviewedBy?.trim()), Boolean(article.reviewedOn), article.id);
@@ -22,7 +23,9 @@ test('longevity articles have stable IDs, bilingual copy, valid citations and tr
       assert.ok(article.reviewedOn >= article.updatedOn, article.id);
     }
 
-    for (const field of ['title', 'summary', 'findings', article.study ? 'whyItMatters' : 'action', 'safety']) {
+    const fields = ['title', 'summary', 'findings', article.study ? 'whyItMatters' : 'action', 'safety'];
+    if (article.study && (article.en.action || article.bg.action)) fields.push('action');
+    for (const field of fields) {
       assert.match(article.en[field], /[a-z]/i, `${article.id}.en.${field}`);
       assert.match(article.bg[field], /[а-я]/i, `${article.id}.bg.${field}`);
     }

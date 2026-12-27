@@ -32,6 +32,7 @@ import {sections,labs,validateLabs,assessClinical,validateQuestionnaire,profileM
 import {references,clockComparison} from './evidence.mjs';
 import {birthYearAge} from './profile-age.mjs';
 import {longevityArticle,longevityFeature,longevitySource,renderLongevity,reportLongevityLink} from './longevity-ui.mjs';
+import {defaultLongevityCategory,longevityCategories} from './longevity/catalog.mjs';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state={...freshAssessment(),view:'home'},draftBackup=null;
 const parkedAssessments=new Map();
@@ -162,7 +163,7 @@ function gotoRoot(view,options){returnTrail.length=0;goto(view,0,options);}
 function returnPoint(opener,{restore='',editStep=''}={}){
  const view=state.view;
  const position=Object.fromEntries((returnFields[view]||[]).map(key=>[key,state[key]]));
- const label=view==='account'?accountLabels[state.accountTab]:screenLabels[view]||systemAssessment(state.assessmentType)?.title;
+ const label=view==='account'?accountLabels[state.accountTab]:view==='longevity'&&state.longevitySection==='guides'?'Health basics':screenLabels[view]||systemAssessment(state.assessmentType)?.title;
  const focus=opener?.closest('#main')?{...opener.dataset}:null;
  return {view,position,label,focus,scrollTop:$('#main').scrollTop,reportScrollTop:$('.report-workspace .report-paper')?.scrollTop,
   entry:navigationHistory.position,editStep,restore,
@@ -173,7 +174,7 @@ function historyPoint(){
  const keyParts={
   account:[state.accountTab],consent:[state.goal],questionnaire:[state.step,state.questionIndex],
   labs:[state.labStep],heart:[state.heartStep,state.heartReviewEdit],
-  system:[state.assessmentType,state.systemStep,state.systemMode],longevity:[state.longevityId],
+  system:[state.assessmentType,state.systemStep,state.systemMode],longevity:[state.longevityId,state.longevitySection==='guides'],
  };
  const key=JSON.stringify([point.view,...(keyParts[point.view]||[])]);
  return {...point,key,parent:returnTrail.at(-1)?.entry,trail:[...returnTrail],draft:state,backup:draftBackup,overviewType};
@@ -1087,24 +1088,24 @@ document.addEventListener('click',async e=>{
  if(act==='back-screen'){goBack();return;}
  if(act==='longevity-home'){
   state.longevityId=undefined;
-  state.longevitySection='research';
+  state.longevitySection=defaultLongevityCategory;
   gotoRoot('longevity');
   return;
  }
  if(act==='longevity-section'){
   const section=b.dataset.section;
-  if(state.view!=='longevity'||state.longevityId||!['guides','research'].includes(section)||b.getAttribute('aria-pressed')==='true')return;
+  if(state.view!=='longevity'||state.longevityId||!Object.hasOwn(longevityCategories,section)||b.getAttribute('aria-pressed')==='true')return;
   state.longevitySection=section;
   goto('longevity',0,{replace:true});
   $('.biohacks-switch button[aria-pressed="true"]')?.focus({preventScroll:true});
   return;
  }
- if(act==='longevity'||act==='longevity-article'){
+ if(act==='longevity'||act==='longevity-article'||act==='longevity-guides'){
   const article=longevityArticle(b.dataset.id);
   if(act==='longevity-article'&&!article)return;
   rememberReturn(b);
   state.longevityId=article?.id;
-  if(!article)state.longevitySection='research';
+  if(!article)state.longevitySection=act==='longevity-guides'?'guides':defaultLongevityCategory;
   goto('longevity');
   return;
  }

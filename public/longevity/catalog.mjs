@@ -29,8 +29,20 @@ export const sources = {
   vitaminAImmune: source('https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/', 'NIH · Vitamin A and immune function', 'NIH · Витамин A и имунната функция'),
   vitaminA: source('https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/', 'NIH · Vitamin A and supplement safety', 'NIH · Витамин A и безопасност на добавките'),
   flu: source('https://www.cdc.gov/flu/treatment/antiviral-drugs.html', 'CDC · Flu antiviral treatment and timing', 'CDC · Антивирусно лечение на грипа и кога да започне'),
+  fermentedTrial: source('https://doi.org/10.1016/j.cell.2021.06.019', 'Wastyk and colleagues · Fermented-food trial, 2021', 'Wastyk и съавтори · Изпитване с ферментирали храни, 2021 г.'),
+  dairySafety: source('https://www.cdc.gov/food-safety/foods/weakened-immune-systems.html', 'CDC · Safer food choices for people with weakened immune systems', 'CDC · По-безопасен избор на храни при отслабен имунитет'),
+  spectorInterview: source('https://stevenbartlett.com/doac/episodes/tim-spector-gut-brain/', 'Tim Spector · The Diary Of A CEO, fermented foods at 48:07', 'Tim Spector · The Diary Of A CEO, ферментирали храни от 48:07'),
+  fallReview: source('https://pubmed.ncbi.nlm.nih.gov/31792067/', 'Sherrington and colleagues · Cochrane review of fall prevention', 'Sherrington и съавтори · Преглед на Cochrane за предотвратяване на падания'),
+  balanceExercises: source('https://www.nhs.uk/live-well/exercise/balance-exercises/', 'NHS · Balance exercises at home', 'NHS · Упражнения за баланс у дома'),
+  attiaInterview: source('https://stevenbartlett.com/doac/episodes/peter-attia-longevity/', 'Peter Attia · The Diary Of A CEO, falls after 65 at 42:34', 'Peter Attia · The Diary Of A CEO, падания след 65 г. от 42:34'),
 };
 
+export const longevityCategories = {
+  supplements: {label: 'What you take', icon: 'biohacks'},
+  food: {label: 'What you eat', icon: 'leaf'},
+  lifestyle: {label: 'What you do', icon: 'pulse'},
+};
+export const defaultLongevityCategory = 'supplements';
 export const featuredGuideId = 'movement';
 
 // Keep each language together so an editor can review a complete article.
@@ -108,7 +120,7 @@ export const articles = [
     },
   },
   {
-    id: 'vitamin-c', section: 'research', evidence: 'primate', updatedOn: '2026-12-27',
+    id: 'vitamin-c', section: 'research', category: 'supplements', evidence: 'primate', updatedOn: '2026-12-27',
     sourceIds: ['vitaminCPrimate', 'vitaminCAgeEstimates', 'vitaminC'],
     study: {
       preview: {
@@ -161,7 +173,7 @@ export const articles = [
     },
   },
   {
-    id: 'nad-precursors', section: 'research', evidence: 'human', updatedOn: '2026-12-27',
+    id: 'nad-precursors', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-27',
     sourceIds: ['nrWalking', 'nr', 'nadFunction'],
     study: {
       preview: {
@@ -214,7 +226,7 @@ export const articles = [
     },
   },
   {
-    id: 'green-tea', section: 'research', evidence: 'human', updatedOn: '2026-12-27',
+    id: 'green-tea', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-27',
     sourceIds: ['teaLDL', 'teaLiver', 'teaCohort', 'teaMechanism', 'teaSafety'],
     study: {
       preview: {
@@ -267,7 +279,7 @@ export const articles = [
     },
   },
   {
-    id: 'resveratrol', section: 'research', evidence: 'human', updatedOn: '2026-12-27',
+    id: 'resveratrol', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-27',
     sourceIds: ['resveratrolTrial', 'resveratrolReview', 'resveratrolSafety'],
     study: {
       preview: {
@@ -320,7 +332,7 @@ export const articles = [
     },
   },
   {
-    id: 'vitamin-a-flu', section: 'research', evidence: 'lab', updatedOn: '2026-12-27',
+    id: 'vitamin-a-flu', section: 'research', category: 'supplements', evidence: 'lab', updatedOn: '2026-12-27',
     sourceIds: ['vitaminAAirways', 'vitaminAViralSignal', 'vitaminAImmune', 'vitaminA', 'flu'],
     study: {
       preview: {
@@ -370,6 +382,116 @@ export const articles = [
       findings: 'Учените отглеждат човешки клетки от дихателните пътища без съединения, сродни на витамин A. Клетките губят способността да образуват слуз. След добавяне на ретиноева киселина, която организмът може да образува от витамин A, клетки, произвеждащи слуз, се появяват отново до 24 часа. До 72 часа те отделят измеримо количество муцин, една от основните съставки на слузта.',
       whyItMatters: 'Слузта улавя частици и микроорганизми. Малки реснички я придвижват навън от дихателните пътища. Това е част от вродения имунитет, защитата, която е в готовност още преди срещата с вирус. Изследването показва защо достатъчното количество витамин A е важно за тази бариера. Посочените срокове са измерени при клетки в лаборатория.',
       safety: 'Прекомерният прием на форми на витамин A като ретинол може да е вреден, особено при бременност. При симптоми на грип и повишен риск от усложнения потърсете навреме медицински специалист, за да обсъдите лечението.',
+    },
+  },
+  {
+    id: 'fermented-foods', section: 'research', category: 'food', evidence: 'human', updatedOn: '2026-12-27',
+    sourceIds: ['fermentedTrial', 'dairySafety', 'spectorInterview'],
+    study: {
+      preview: {
+        label: {en: 'Stanford randomized diet trial', bg: 'Рандомизирано изпитване на хранителни режими в Станфорд'},
+        summary: {
+          en: 'In a small trial, gut microbes became more diverse and 19 inflammatory proteins fell.',
+          bg: 'В малко изпитване чревните микроби стават по-разнообразни, а нивата на 19 белтъка, свързани с възпаление, спадат.',
+        },
+      },
+      measures: [
+        {
+          value: {en: '19 proteins', bg: '19 белтъка'},
+          label: {en: 'Inflammatory signals that fell in the fermented-food group', bg: 'Показатели за възпаление, които спадат в групата с ферментирали храни'},
+        },
+        {
+          value: {en: '36 adults', bg: '36 възрастни'},
+          label: {en: 'Across both diets in the analysis', bg: 'Включени в анализа на двата хранителни режима'},
+        },
+      ],
+      mechanism: [
+        {
+          title: {en: 'What changes in the gut', bg: 'Какво се променя в червата'},
+          body: {
+            en: 'During fermentation, microbes transform parts of the food and leave behind compounds that can affect the gut environment. Some of the extra microbes seen in the trial did not appear in the foods the participants ate. That suggests the change involved microbes already living in the gut.',
+            bg: 'При ферментацията микробите преработват части от храната и оставят съединения, които могат да повлияят на средата в червата. Част от микробите, появили се в изпитването, не са открити в храните на участниците. Това подсказва, че в промяната участват и микроби, които вече живеят в червата.',
+          },
+        },
+        {
+          title: {en: 'What a blood test can tell us', bg: 'Какво показва кръвното изследване'},
+          body: {
+            en: 'Some of the proteins that fell, including IL-6, help immune cells send inflammatory signals. Measuring those proteins gives researchers a way to see how diet may affect immune activity. The trial leaves open whether the changes help people get sick less often.',
+            bg: 'Някои от белтъците, чиито нива спадат, включително IL-6, помагат на имунните клетки да изпращат сигнали при възпаление. Чрез измерването им учените проверяват как храненето може да влияе на имунната активност. Остава открит въпросът дали тези промени водят до по-рядко боледуване.',
+          },
+        },
+      ],
+    },
+    en: {
+      title: '19 inflammation markers fell on a fermented-food diet',
+      summary: 'After a diet rich in fermented foods, people in a small Stanford trial had a wider variety of gut microbes and lower levels of several proteins linked to inflammation.',
+      findings: 'Researchers assigned generally healthy adults to a diet high in fermented foods or one high in fiber. After ten weeks of dietary changes, 19 inflammatory proteins were lower in the fermented-food group. The study’s main immune score showed no clear change in either group.',
+      whyItMatters: 'The gut is a place where food, microbes and immune cells interact daily. The study detected a shift in that relationship through stool and blood tests. Whether the change affects the number of infections or long-term health remains open.',
+      action: 'If you like and tolerate dairy, try plain live-culture yogurt or kefir with a meal. The trial studied a mix of fermented foods consumed regularly at higher intakes.',
+      safety: 'Choose products made from pasteurized milk. If your immune system is severely weakened, ask your care team which fermented foods are appropriate for you.',
+    },
+    bg: {
+      title: '19 показателя за възпаление спаднаха при хранене с повече ферментирали храни',
+      summary: 'След хранене с повече ферментирали храни участниците в малко изпитване на Станфорд имат по-разнообразни чревни микроби и по-ниски нива на няколко белтъка, свързани с възпаление.',
+      findings: 'Учените разпределят възрастни в добро общо здраве в две групи. Едната приема повече ферментирали храни, а другата повече фибри. След десет седмици нивата на 19 белтъка, свързани с възпаление, са по-ниски в групата с ферментирали храни. Основният имунен показател не се променя убедително в нито една от групите.',
+      whyItMatters: 'В червата храната, микробите и имунните клетки взаимодействат всеки ден. Чрез изследване на кръв и изпражнения учените установяват промяна в това взаимодействие. Остава открит въпросът дали тя влияе на честотата на инфекциите или на здравето в дългосрочен план.',
+      action: 'Ако харесвате и понасяте млечни продукти, опитайте кисело мляко с живи култури или кефир към едно хранене. В изпитването участниците редовно приемат по-големи количества от различни ферментирали храни.',
+      safety: 'Избирайте продукти от пастьоризирано мляко. Ако имунната ви система е силно отслабена, обсъдете с лекуващия екип кои ферментирали храни са подходящи за вас.',
+    },
+  },
+  {
+    id: 'balance-training', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-27',
+    sourceIds: ['fallReview', 'balanceExercises', 'attiaInterview'],
+    study: {
+      preview: {
+        label: {en: 'Cochrane review of fall prevention', bg: 'Преглед на Cochrane за предотвратяване на падания'},
+        summary: {
+          en: 'Older adults who trained balance and everyday movements fell 24% less often across 39 trials.',
+          bg: 'В 39 изпитвания хората в напреднала възраст, които тренират баланс и ежедневни движения, падат с 24% по-рядко.',
+        },
+      },
+      measures: [
+        {
+          value: {en: '24% fewer', bg: '24% по-малко'},
+          label: {en: 'Falls per person over the same amount of time, on average', bg: 'Падания средно на човек за същия период'},
+        },
+        {
+          value: {en: '39 trials', bg: '39 изпитвания'},
+          label: {en: 'Contributed to the balance and movement result', bg: 'Включени в анализа на упражненията за баланс и движение'},
+        },
+      ],
+      mechanism: [
+        {
+          title: {en: 'Balance is a practiced skill', bg: 'Балансът е умение, което се тренира'},
+          body: {
+            en: 'Your eyes, inner ear and muscles all help you sense how your weight is shifting. Controlled stepping and shifting exercises give you practice making small corrections, like the quick step you need when a foot catches a rug.',
+            bg: 'Очите, вътрешното ухо и мускулите ви помагат да усещате как се измества тежестта на тялото. Упражненията с контролирани стъпки и пренасяне на тежестта ви учат да правите малки корекции, например да пристъпите бързо, ако се спънете в килим.',
+          },
+        },
+        {
+          title: {en: 'Practice the movements you want to keep', bg: 'Упражнявайте движенията, които искате да запазите'},
+          body: {
+            en: 'Stepping around an obstacle and getting up from a chair ask different things of your body. Programs in the review trained balance alongside functional movements. They give a better basis for a fall-prevention plan than a single exercise done occasionally.',
+            bg: 'Заобикалянето на препятствие и ставането от стол поставят различни задачи пред тялото. Програмите в прегледа съчетават тренировка за баланс с движения от ежедневието. Такова съчетание дава по-добра основа за предотвратяване на падания от едно упражнение, правено от време на време.',
+          },
+        },
+      ],
+    },
+    en: {
+      title: 'Balance training cut falls by nearly a quarter',
+      summary: 'Across 39 trials, older adults who practiced balance and everyday movements fell 24% less often than the comparison groups. Researchers counted actual falls.',
+      findings: 'The Cochrane review combined randomized trials of older adults living in the community. The 24% estimate came from programs focused on balance and movements such as stepping or transferring weight. The routines varied across trials and generally involved regular practice.',
+      whyItMatters: 'A fall can interrupt daily life and make people less confident about walking or going out. Practicing movements that keep you steady gives you something concrete to work on before those tasks become harder.',
+      action: 'Start beside a fixed kitchen counter. With your hand on it, try placing one heel just ahead of the other foot’s toes, then switch sides. Build from there with a regular balance and strength program that fits your ability.',
+      safety: 'Keep a secure support within reach. If you have fallen recently, feel dizzy, or are unsteady on your feet, ask a physiotherapist or clinician for a tailored plan.',
+    },
+    bg: {
+      title: 'Тренировките за баланс намалиха паданията с близо една четвърт',
+      summary: 'В 39 изпитвания хората в напреднала възраст, които тренират баланс и ежедневни движения, падат с 24% по-рядко от участниците в контролните групи. Учените броят действителни падания.',
+      findings: 'Прегледът на Cochrane обединява рандомизирани изпитвания с възрастни хора, които живеят в обичайната си среда. Оценката от 24% идва от програми за баланс и движения като пристъпване и пренасяне на тежестта. Програмите се различават, но обикновено изискват редовни упражнения.',
+      whyItMatters: 'Едно падане може да наруши ежедневието и да разклати увереността при ходене или излизане навън. Упражненията за стабилност дават възможност да тренирате конкретни движения, преди те да станат по-трудни.',
+      action: 'Застанете до стабилен кухненски плот и се подпрете с ръка. Поставете петата на единия крак пред пръстите на другия, после сменете страните. Продължете с редовна програма за сила и баланс, съобразена с възможностите ви.',
+      safety: 'Дръжте се за сигурна опора. Ако скоро сте падали, имате замайване или се чувствате нестабилно, потърсете индивидуални насоки от физиотерапевт или медицински специалист.',
     },
   },
 ];
