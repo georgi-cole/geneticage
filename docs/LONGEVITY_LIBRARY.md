@@ -8,9 +8,9 @@ The [walking image](../public/assets/biohacks-walking.webp) was created with bui
 
 > Photorealistic editorial photograph for a compact healthy-aging guide banner. A hiker in muted amber, seen from behind and small in frame, walks along a winding trail through dark green coastal woodland at dawn. Warm copper light catches the winding trail and soft mist. Wide landscape, hiker and most detail on the right, with a quiet shaded left half for legible text overlay. Natural photographic texture, rich woodland greens and amber light, restrained premium look. No lettering, graphics, logos, or watermark.
 
-The [study artwork](../public/assets/biohacks/) was created with built-in ImageGen. Each square WebP has a transparent background. Cards and article headers composite it over garnet in Blood Moon, softer charcoal and silver in Black Metal, and pale steel blue in Bionic.
+The [study artwork](../public/assets/biohacks/) was created with built-in ImageGen. Each square WebP has a transparent background. Cards and article headers set the light, reflection and contact shadow for the artwork using garnet in Blood Moon, charcoal and silver in Black Metal, and pale steel blue in Bionic.
 
-> A centered macro still life for a science magazine, on a transparent background with clear padding. Use soft directional light, natural colors and no lettering or props. Subjects are a sliced blood orange, a pearl-gray running shoe, a frost-gray cup of green tea, a bunch of dark red grapes, and a cluster of small carrots.
+> A centered macro still life for a science magazine, on a transparent background with clear padding. Use soft directional light, natural colors and no lettering or props. Subjects are a sliced blood orange, a translucent resin model of a mitochondrion with visible inner folds, a frost-gray cup of green tea, a bunch of dark red grapes, and a cluster of small carrots.
 
 ## Editing an article
 

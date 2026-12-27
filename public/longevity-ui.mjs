@@ -40,7 +40,9 @@ function articleLink(article) {
 }
 
 function studyArtwork(article) {
-  return `<span class="biohacks-study-art"><img src="/assets/biohacks/${esc(article.id)}.webp" width="560" height="560" alt="" decoding="async" loading="lazy"></span>`;
+  return `<span class="biohacks-study-art" data-artwork="${esc(article.id)}">
+    <span class="biohacks-art-object"><img src="/assets/biohacks/${esc(article.id)}.webp" width="560" height="560" alt="" decoding="async" loading="lazy"></span>
+  </span>`;
 }
 
 function studyCard(article) {

@@ -95,17 +95,17 @@ test('Pages runs the actual app without a backend, fake account or stored health
   await click('.longevity-screen .task-back');
  }
  await click('.biohacks-cards [data-id="vitamin-a-flu"]');
- assert.match($('.longevity-reading h1').textContent,/vitamin A/i);
- assert.match($('.biohacks-findings').textContent,/22,668/);
- assert.match($('.biohacks-action').textContent,/antivirals work best when started early/);
+ assert.match($('.longevity-reading h1').textContent,/airways’ first line of defense/i);
+ assert.deepEqual([...document.querySelectorAll('.biohacks-findings dd')].map(entry=>entry.textContent),['24 hours','72 hours']);
+ assert.match($('.biohacks-action').textContent,/innate immunity/);
  await click('.biohacks-mechanism summary');
- assert.match($('.biohacks-mechanism[open]').textContent,/retinoic acid/);
+ assert.match($('.biohacks-mechanism[open]').textContent,/RIG-I/);
  assert.equal($('.biohacks-evidence').open,false);
  await click('.biohacks-evidence summary');
  assert.equal($('.biohacks-evidence').open,true);
- assert.match($('.biohacks-evidence[open]').textContent,/Avoid self-treating/);
+ assert.match($('.biohacks-evidence[open]').textContent,/especially during pregnancy/);
  assert.match($('.longevity-reading').textContent,/Clinical review pending/);
- assert.ok($('.biohacks-evidence [href="https://www.cdc.gov/flu/treatment/antiviral-drugs.html"]'));
+ assert.ok($('.biohacks-evidence [href="https://pubmed.ncbi.nlm.nih.gov/9870916/"]'));
  await click('#language-toggle');
  assert.match($('.longevity-reading h1').textContent,/витамин A/i);
  assert.match($('.biohacks-mechanism[open]').textContent,/ретиноева киселина/);

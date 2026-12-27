@@ -24,7 +24,9 @@ export const sources = {
   resveratrolTrial: source('https://pubmed.ncbi.nlm.nih.gov/32900519/', 'Thaung Zaw and colleagues · Two-year resveratrol trial, 2021', 'Thaung Zaw и съавтори · Двугодишно изпитване с ресвератрол, 2021 г.'),
   resveratrolReview: source('https://pubmed.ncbi.nlm.nih.gov/40771919/', 'Systematic review · Resveratrol after menopause, 2025', 'Систематичен преглед · Ресвератрол след менопаузата, 2025 г.'),
   resveratrolSafety: source('https://medlineplus.gov/druginfo/natural/307.html', 'MedlinePlus · Resveratrol and medicine interactions', 'MedlinePlus · Взаимодействия на ресвератрола с лекарства'),
-  vitaminARespiratory: source('https://www.cochrane.org/evidence/CD015306_oral-vitamin-supplements-prevent-acute-upper-respiratory-tract-infections-children-seven-years-age', 'Cochrane · Vitamin A and upper airway infections in children, 2024', 'Cochrane · Витамин A и инфекции на горните дихателни пътища при деца, 2024 г.'),
+  vitaminAAirways: source('https://pubmed.ncbi.nlm.nih.gov/9870916/', 'Koo and colleagues · Mucus production in human airway cells, 1999', 'Koo и съавтори · Образуване на слуз в човешки клетки от дихателните пътища, 1999 г.'),
+  vitaminAViralSignal: source('https://doi.org/10.1371/journal.pone.0022323', 'Soye and colleagues · Retinoic acid and the RIG-I virus sensor, 2011', 'Soye и съавтори · Ретиноева киселина и сензорът за вируси RIG-I, 2011 г.'),
+  vitaminAImmune: source('https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/', 'NIH · Vitamin A and immune function', 'NIH · Витамин A и имунната функция'),
   vitaminA: source('https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/', 'NIH · Vitamin A and supplement safety', 'NIH · Витамин A и безопасност на добавките'),
   flu: source('https://www.cdc.gov/flu/treatment/antiviral-drugs.html', 'CDC · Flu antiviral treatment and timing', 'CDC · Антивирусно лечение на грипа и кога да започне'),
 };
@@ -318,56 +320,56 @@ export const articles = [
     },
   },
   {
-    id: 'vitamin-a-flu', section: 'research', evidence: 'safety', updatedOn: '2026-12-27',
-    sourceIds: ['vitaminARespiratory', 'flu', 'vitaminA'],
+    id: 'vitamin-a-flu', section: 'research', evidence: 'lab', updatedOn: '2026-12-27',
+    sourceIds: ['vitaminAAirways', 'vitaminAViralSignal', 'vitaminAImmune', 'vitaminA', 'flu'],
     study: {
       preview: {
-        label: {en: 'Cochrane review and flu guidance', bg: 'Преглед на Cochrane и насоки за грип'},
+        label: {en: 'Lab study of human airway cells', bg: 'Лабораторно изследване на човешки клетки от дихателните пътища'},
         summary: {
-          en: 'Trials in children found no clear drop in upper airway infections.',
-          bg: 'Изпитвания при деца не откриват ясен спад на инфекциите на горните дихателни пътища.',
+          en: 'A form of vitamin A restored mucus production in human airway cells grown in the lab.',
+          bg: 'Форма на витамин A възстановява образуването на слуз в човешки дихателни клетки в лаборатория.',
         },
       },
       measures: [
         {
-          value: {en: '22,668', bg: '22 668'},
-          label: {en: 'Children in three pooled prevention trials', bg: 'Деца в три изпитвания за профилактика'},
+          value: {en: '24 hours', bg: '24 часа'},
+          label: {en: 'Until mucus-making cells reappeared in the lab', bg: 'До повторната поява на клетки, които образуват слуз в лабораторията'},
         },
         {
-          value: {en: 'No clear drop', bg: 'Без ясен спад'},
-          label: {en: 'In upper airway infections over two weeks', bg: 'На инфекциите на горните дихателни пътища за две седмици'},
+          value: {en: '72 hours', bg: '72 часа'},
+          label: {en: 'Until the cells released measurable amounts of mucin', bg: 'До отделянето на измеримо количество муцин'},
         },
       ],
       mechanism: [
         {
-          title: {en: 'Why the idea sounds plausible', bg: 'Откъде идва идеята'},
+          title: {en: 'How the airway lining gets its instructions', bg: 'Как лигавицата получава сигнал да образува слуз'},
           body: {
-            en: 'Your body turns vitamin A into retinoic acid. It helps maintain the protective lining in the airways and helps immune cells develop. Correcting a deficiency can matter because those defenses depend on having enough vitamin A.',
-            bg: 'Организмът превръща витамин A в ретиноева киселина. Тя помага да се поддържа защитната лигавица на дихателните пътища и участва в развитието на имунните клетки. Коригирането на недостиг е важно, защото за тези защитни функции е нужно достатъчно количество витамин A.',
+            en: 'Your body can turn vitamin A into retinoic acid. That molecule helps switch on genes that tell cells how to develop and what to make. In the airway study, those instructions brought back mucins, the proteins that give mucus its sticky, gel-like texture.',
+            bg: 'Организмът може да превърне витамин A в ретиноева киселина. Тя помага да се активират гени, които определят как се развиват клетките и какво произвеждат. В изследването това възстановява образуването на муцини, белтъците, които придават на слузта лепкава, гелообразна структура.',
           },
         },
         {
-          title: {en: 'What an early flu treatment does', bg: 'Как действа ранното лечение на грип'},
+          title: {en: 'The early alarm inside a cell', bg: 'Ранният сигнал за тревога в клетката'},
           body: {
-            en: 'Flu antivirals interfere with how the virus multiplies or spreads. Starting early gives the medicine more opportunity to work. A trial of early vitamin A use would need to show shorter illness or fewer complications in people with flu.',
-            bg: 'Антивирусните лекарства срещу грип пречат на вируса да се размножава или разпространява. Започнати рано, те имат по-голям шанс да подействат. Изпитване на ранен прием на витамин A би трябвало да покаже по-кратко боледуване или по-малко усложнения при хора с грип.',
+            en: 'RIG-I is a sensor that helps cells detect genetic material from viruses. In a separate measles lab study, cells exposed to retinoic acid made more of this sensor as part of their early antiviral response. That gives vitamin A researchers a second lead beyond the airway lining.',
+            bg: 'RIG-I е сензор, който помага на клетките да разпознават генетичен материал от вируси. В отделно лабораторно изследване с вируса на морбили клетките, изложени на ретиноева киселина, произвеждат повече от този сензор като част от ранния си антивирусен отговор. Това насочва учените към още една възможна роля на витамин A освен поддържането на лигавицата.',
           },
         },
       ],
     },
     en: {
-      title: 'Vitamin A and the first 48 hours of flu',
-      summary: 'Trials in children found no clear drop in upper airway infections with vitamin A. Starting vitamin A at the first signs of flu has no established benefit.',
-      findings: 'A Cochrane review pooled three trials with 22,668 children and found similar numbers of upper airway infections over two weeks with and without vitamin A. The evidence was uncertain. These were prevention studies in children, so whether vitamin A speeds recovery from confirmed flu in adults remains unanswered.',
-      whyItMatters: 'The first 48 hours matter because prescription flu antivirals work best when started early. If you develop flu symptoms and are at higher risk of complications, contact a healthcare professional promptly. Treatment can still help some people after that window.',
-      safety: 'Too much preformed vitamin A, such as retinol, can be harmful and carries particular risks during pregnancy. Avoid self-treating flu with high-dose vitamin A.',
+      title: 'Vitamin A and your airways’ first line of defense',
+      summary: 'One of the first things an inhaled virus meets is a layer of mucus. In a study of human airway cells grown in the lab, a form of vitamin A restored the cells’ ability to make it.',
+      findings: 'Researchers grew human airway cells without vitamin A–related compounds. The cells lost their mucus-making features. After researchers added retinoic acid, a form your body can make from vitamin A, mucus-making cells reappeared within 24 hours. By 72 hours the cells were releasing measurable amounts of mucin, a main ingredient in mucus.',
+      whyItMatters: 'Mucus catches particles and microbes. Tiny hairs called cilia sweep it out of the airways. This is part of innate immunity, the defense your body has ready before it meets a virus. The study shows why getting enough vitamin A matters for that barrier. The timing measured here comes from cells in a lab.',
+      safety: 'Too much preformed vitamin A, such as retinol, can be harmful, especially during pregnancy. If you have flu symptoms and a higher risk of complications, contact a healthcare professional promptly about treatment.',
     },
     bg: {
-      title: 'Витамин A и първите 48 часа при грип',
-      summary: 'Изпитвания при деца не откриват ясен спад на инфекциите на горните дихателни пътища при прием на витамин A. Няма установена полза от започване на приема при първи признаци на грип.',
-      findings: 'Преглед на Cochrane обединява три изпитвания с 22 668 деца. За две седмици броят на инфекциите на горните дихателни пътища е сходен при прием на витамин A и при контролите. Сигурността на тези данни е ниска. Изпитванията са за профилактика при деца, затова остава открит въпросът дали витамин A ускорява възстановяването при възрастни с потвърден грип.',
-      whyItMatters: 'Първите 48 часа са важни, защото антивирусните лекарства срещу грип действат най-добре, когато приемът започне рано. При симптоми на грип и повишен риск от усложнения потърсете медицински специалист възможно най-скоро. При някои хора лечението може да помогне и след този срок.',
-      safety: 'Прекомерният прием на предварително формиран витамин A (например ретинол) може да е вреден и крие особени рискове при бременност. Избягвайте самолечение на грип с високи дози витамин A.',
+      title: 'Витамин A и първата линия на защита на дихателните пътища',
+      summary: 'Слоят слуз е сред първите прегради, които вдишаният вирус среща. В лабораторно изследване форма на витамин A възстановява способността на човешки клетки от дихателните пътища да образуват слуз.',
+      findings: 'Учените отглеждат човешки клетки от дихателните пътища без съединения, сродни на витамин A. Клетките губят способността да образуват слуз. След добавяне на ретиноева киселина, която организмът може да образува от витамин A, клетки, произвеждащи слуз, се появяват отново до 24 часа. До 72 часа те отделят измеримо количество муцин, една от основните съставки на слузта.',
+      whyItMatters: 'Слузта улавя частици и микроорганизми. Малки реснички я придвижват навън от дихателните пътища. Това е част от вродения имунитет, защитата, която е в готовност още преди срещата с вирус. Изследването показва защо достатъчното количество витамин A е важно за тази бариера. Посочените срокове са измерени при клетки в лаборатория.',
+      safety: 'Прекомерният прием на форми на витамин A като ретинол може да е вреден, особено при бременност. При симптоми на грип и повишен риск от усложнения потърсете навреме медицински специалист, за да обсъдите лечението.',
     },
   },
 ];
