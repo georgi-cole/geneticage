@@ -4,7 +4,7 @@ Sites, Pages and Capacitor show the Biohacks catalogue next to Reports. The firs
 
 The catalogue opens with three study filters. **What you take** covers supplements, **What you eat** covers food and meal timing, and **What you do** covers lifestyle and prevention. Every card shows a headline and a finding. Articles open with the main result and why it matters, with **What you can do** where the evidence supports an action. **The science behind it** and **Sources & safety** expand for more detail. The separate **Health basics** link opens the practical guides. The design draws on [Oura Explore](https://support.ouraring.com/hc/en-us/articles/4410672624019-Explore-Content), [Headspace's topic collections](https://www.headspace.com/content?origin=app) and [Health Literacy Online's guidance on actionable content](https://odphp.health.gov/healthliteracyonline/create-actionable-content).
 
-Health basics groups its illustrated cards under Food, sleep & movement, Smoking & alcohol, and Everyday exposures. The guides share the article header, **What you can do**, **The science behind it** and **Sources & safety**. The microbiome belongs in Food basics. Research articles retain the details of specific interventions such as fermented foods, post-meal walks and sunscreen. The [original walking banner](../public/assets/biohacks-walking.webp) is retained with the source assets.
+Health basics opens from the illustrated card above the Biohacks filters or from the Overview shortcuts. It groups its illustrated cards under Food, sleep & movement, Smoking & alcohol, and Everyday exposures. The guides share the article header, **What you can do**, **The science behind it** and **Sources & safety**. The microbiome belongs in Food basics. Research articles retain the details of specific interventions such as fermented foods, post-meal walks and sunscreen. The [original walking banner](../public/assets/biohacks-walking.webp) is retained with the source assets.
 
 The [study artwork](../public/assets/biohacks/) was created with built-in ImageGen. Each square WebP has a transparent background. Cards and article headers set the light, reflection and contact shadow for the artwork using garnet in Blood Moon, charcoal and silver in Black Metal, and pale steel blue in Bionic.
 
@@ -15,6 +15,8 @@ The [study artwork](../public/assets/biohacks/) was created with built-in ImageG
 > Keep that lighting and the transparent canvas for the psyllium scoop, zinc lozenges, vitamin D softgel and sun, protein shaker, bowl of legumes, olive oil cruet, cut beetroot, blueberries, and broccoli sprouts.
 
 > Give Health basics the same macro photography and transparent canvas. Use a dinner plate and water glass, broken cigarette and glass lungs, wine and water glasses, silk sleep mask, recovery towel and massage ball, glucose meter, radon monitor, HEPA filter, plastic fragments in a petri dish, and resistance dumbbells.
+
+The refreshed covers use stronger side lighting, glossy glass or metal, and tighter framing so subjects read at mobile size. Examples include a cut blood orange with juice droplets, a ciliated airway surface for vitamin A, and a branching cerebral artery for resveratrol. The themes apply their own tint, shadows, and silhouette-masked reflections to the same artwork.
 
 ## Editing an article
 

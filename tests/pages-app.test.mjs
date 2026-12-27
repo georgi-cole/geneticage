@@ -52,16 +52,22 @@ test('Pages runs the actual app without a backend, fake account or stored health
  for(const nav of [$('.sidebar-nav'),$('.mobile-nav')]){
   assert.equal(nav.querySelector('[data-route="reports"]').nextElementSibling.textContent,'Biohacks');
  }
+ await click('.longevity-feature [data-action="longevity-guides"]');
+ assert.equal($('.longevity-screen h1').textContent,'Health basics');
+ await click('.longevity-screen .task-back');
+ assert.equal(document.activeElement.dataset.action,'longevity-guides');
  await click('.longevity-feature [data-action="longevity"]');
  assert.equal($('.longevity-screen h1').textContent,'Biohacks');
  assert.equal($('.mobile-nav [data-route="longevity"]').getAttribute('aria-current'),'page');
  assert.deepEqual([...document.querySelectorAll('.biohacks-switch button')].map(button=>button.textContent),['What you take','What you eat','What you do']);
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'supplements');
  assert.deepEqual([...document.querySelectorAll('.biohacks-story .biohacks-study-art img')].map(img=>img.closest('.biohacks-story').dataset.id),[
-  'vitamin-c','nad-precursors','green-tea','creatine-strength','resveratrol','vitamin-a-flu',
+  'vitamin-c','nad-precursors','creatine-strength','green-tea','resveratrol','vitamin-a-flu',
   'psyllium-ldl','zinc-cold','vitamin-d-autoimmunity','protein-strength',
  ]);
  assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,7);
+ assert.equal($('.biohacks-story[data-locked="true"]').dataset.id,'green-tea');
+ assert.match($('.biohacks-basics-entry').textContent,/Free guides on food, sleep and everyday risks/);
  assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"] [data-kq-icon="lock"]').length,7);
  assert.equal($('.biohacks-story[data-locked="true"] .sr-only').textContent,'Subscription required');
  assert.equal($('.biohacks-story').dataset.id,'vitamin-c');
@@ -131,7 +137,7 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.equal(document.activeElement.dataset.section,'supplements');
  for(const [id,result,method] of [
   ['nad-precursors','+17.6 m',/why the trial focused on the legs/i],
-  ['green-tea','−4.1% LDL',/catechins such as EGCG/],
+  ['creatine-strength','+1.37 kg',/phosphocreatine/],
  ]){
   await click(`.biohacks-cards [data-id="${id}"]`);
   assert.ok($('.biohacks-takeaway .biohacks-study-art img').getAttribute('src').endsWith(`/assets/biohacks/${id}.webp`));
@@ -141,6 +147,9 @@ test('Pages runs the actual app without a backend, fake account or stored health
   assert.match($('.biohacks-mechanism[open]').textContent,method);
   await click('.longevity-screen .task-back');
  }
+ await click('.biohacks-cards [data-id="green-tea"]');
+ assert.equal($('.biohacks-membership h1').textContent,'Biohacks Plus');
+ await click('.longevity-screen .task-back');
  await click('.biohacks-cards [data-id="vitamin-a-flu"]');
  assert.equal($('.biohacks-membership h1').textContent,'Biohacks Plus');
  assert.match($('.biohacks-membership').textContent,/airways’ first line of defense/i);

@@ -6,7 +6,7 @@ import {healthBasics, healthBasicsSources} from './health-basics.mjs';
 import {newStudies, newSources} from './new-studies.mjs';
 
 export const freeBiohacks = new Set([
-  'vitamin-c', 'nad-precursors', 'green-tea',
+  'vitamin-c', 'nad-precursors', 'creatine-strength',
   'fermented-foods', 'earlier-dinner', 'potassium-salt',
   'balance-training', 'cycling-immune-aging', 'gum-health',
 ]);
@@ -200,6 +200,7 @@ export const articles = [
       safety: 'Кратките изпитвания дават ограничена информация за безопасността при продължителен прием. Ако обмисляте добавка, обсъдете конкретния продукт с лекар или фармацевт.',
     },
   },
+  ...supplementStudies,
   {
     id: 'green-tea', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-27',
     sourceIds: ['teaLDL', 'teaLiver', 'teaCohort', 'teaMechanism', 'teaSafety'],
@@ -253,7 +254,6 @@ export const articles = [
       safety: 'Има редки съобщения за увреждане на черния дроб, предимно при екстракти в таблетки или капсули. Продукти със зелен чай могат да взаимодействат и с някои лекарства. Обсъдете конкретния продукт и лекарствата си с фармацевт.',
     },
   },
-  ...supplementStudies,
   {
     id: 'resveratrol', section: 'research', category: 'supplements', evidence: 'human', updatedOn: '2026-12-27',
     sourceIds: ['resveratrolTrial', 'resveratrolReview', 'resveratrolSafety'],

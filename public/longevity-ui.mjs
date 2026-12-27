@@ -76,7 +76,10 @@ export function longevityFeature() {
   return `<section class="longevity-feature" aria-labelledby="longevity-feature-title">
     <span class="biohacks-symbol" data-tint="sage">${uiIcon('biohacks')}</span>
     <div><h2 id="longevity-feature-title">Biohacks</h2><p>Research on aging</p></div>
-    <button class="text-btn" type="button" data-action="longevity">Explore Biohacks ${uiIcon('forward')}</button>
+    <div class="longevity-feature-actions">
+      <button class="text-btn" type="button" data-action="longevity">Explore Biohacks ${uiIcon('forward')}</button>
+      <button class="text-btn" type="button" data-action="longevity-guides">Health basics ${uiIcon('forward')}</button>
+    </div>
   </section>`;
 }
 
@@ -91,11 +94,13 @@ function catalogue(section, subscribed) {
   const items = articles.filter(article => article.category === category);
   return `<header class="biohacks-heading biohacks-catalogue-heading">
     <div><h1>Biohacks</h1><p>Research on aging and immunity</p></div>
-    <div class="biohacks-library-links">
-      <button class="text-btn" type="button" data-action="longevity-guides">Health basics ${uiIcon('forward')}</button>
-      <button class="text-btn" type="button" data-action="membership">Biohacks Plus ${uiIcon('forward')}</button>
-    </div>
+    <button class="text-btn biohacks-membership-link" type="button" data-action="membership">Biohacks Plus ${uiIcon('forward')}</button>
   </header>
+  <button class="biohacks-basics-entry" type="button" data-action="longevity-guides">
+    <span class="biohacks-basics-copy"><strong>Health basics</strong><span>Free guides on food, sleep and everyday risks</span></span>
+    ${studyArtwork(longevityArticle('food'))}
+    ${uiIcon('forward')}
+  </button>
   <div class="biohacks-switch" role="group" aria-label="Browse Biohacks">
     ${Object.entries(longevityCategories).map(([id, {label, icon}]) =>
       `<button type="button" data-action="longevity-section" data-section="${id}" aria-pressed="${id === category}" aria-controls="biohacks-topics">${uiIcon(icon)}<span>${label}</span></button>`).join('')}
