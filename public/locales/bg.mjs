@@ -991,7 +991,7 @@ export const BG=Object.freeze({
   "About this guidance": "За тези насоки",
   "Explore the movement and strength guide": "Насоки за движение и упражнения за сила",
   "Could not open the source": "Източникът не може да бъде отворен",
-  "Plus · Locked": "Plus · Заключено",
+  "Subscription required": "Необходим е абонамент",
   "Biohacks Plus": "Биохакове Plus",
   "Active subscription": "Активен абонамент",
   "/ month": "/ месец",

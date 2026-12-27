@@ -58,14 +58,18 @@ function articleLink(article) {
 
 function studyArtwork(article) {
   return `<span class="biohacks-study-art" data-artwork="${esc(article.id)}">
-    <span class="biohacks-art-object"><img src="/assets/biohacks/${esc(article.id)}.webp" width="560" height="560" alt="" decoding="async" loading="lazy"></span>
+    <span class="biohacks-art-object">
+      <img src="/assets/biohacks/${esc(article.id)}.webp" width="560" height="560" alt="" decoding="async" loading="lazy">
+      <span class="biohacks-art-gloss" aria-hidden="true"></span>
+    </span>
   </span>`;
 }
 
 function studyCard(article, subscribed) {
   const locked = article.locked && !subscribed;
   return `<li><button class="biohacks-story" type="button" data-action="longevity-article" data-id="${esc(article.id)}"${locked ? ' data-locked="true"' : ''}>
-    <span class="biohacks-story-text">${locked ? '<span class="biohacks-lock-label">Plus · Locked</span>' : ''}<strong>${articleText(article, 'title')}</strong>${localized(article.study.preview.summary)}</span>
+    <span class="biohacks-story-text"><strong>${articleText(article, 'title')}</strong>${localized(article.study.preview.summary)}</span>
+    ${locked ? '<span class="sr-only">Subscription required</span>' : ''}
     ${studyArtwork(article)}
     ${uiIcon(locked ? 'lock' : 'forward')}
   </button></li>`;

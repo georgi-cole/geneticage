@@ -1,4 +1,4 @@
-import {captureThemeElements,animateThemeElements,settleThemeElements} from './theme-motion.mjs';
+import {captureThemeElements,animateThemeElements,animateArtworkGloss} from './theme-motion.mjs';
 import {inlineScriptJSON} from './script-data.mjs';
 
 export const THEME_KEY = 'kq-theme-v2';
@@ -34,6 +34,7 @@ export function initializeAppearance() {
   const control = menu?.querySelector('summary');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let transition = null;
+  let stopArtworkGloss;
   let selection=Promise.resolve(),revision=0;
 
   function apply(value, {persist=false,notify=true}={}) {
@@ -66,7 +67,6 @@ export function initializeAppearance() {
     };
     if (!motion || reducedMotion.matches || typeof document.startViewTransition !== 'function') {
       update();
-      if(motion && !reducedMotion.matches)await settleThemeElements();
       return;
     }
     root.dataset.themeTransition='elements';
@@ -98,10 +98,14 @@ export function initializeAppearance() {
     if(menu)menu.open=false;
     if(announce)control?.focus({preventScroll:true});
     transition?.skipTransition();
+    stopArtworkGloss?.();
     // Finish the previous update callback before applying the latest requested theme.
     selection=selection.catch(()=>{}).then(async()=>{
       if(ticket!==revision)return;
-      if(id!==currentTheme().id)await morph(id,{persist,motion,announce});
+      if(id!==currentTheme().id){
+        await morph(id,{persist,motion,announce});
+        if(ticket===revision && motion && !reducedMotion.matches && !document.hidden)stopArtworkGloss=animateArtworkGloss();
+      }
       if(ticket===revision)window.dispatchEvent(new CustomEvent('kq:theme-settled',{detail:{theme:id}}));
     });
     return selection;
@@ -131,5 +135,9 @@ export function initializeAppearance() {
   // Orientation and keyboard changes invalidate snapshot bounds. Release the
   // paint layer immediately rather than stretching a stale captured surface.
   window.addEventListener('resize',()=>transition?.skipTransition(),{passive:true});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)transition?.skipTransition();});
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)return;
+    transition?.skipTransition();
+    stopArtworkGloss?.();
+  });
 }
