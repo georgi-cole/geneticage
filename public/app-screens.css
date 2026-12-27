@@ -27,7 +27,9 @@ footer {display:none}
 .longevity-feature p {margin:2px 0 0;font-size:11px;color:var(--muted)}
 .longevity-feature .text-btn {min-height:44px;padding:4px 0;text-align:left;white-space:normal;color:var(--accent)}
 .longevity-feature .biohacks-symbol {width:34px;height:34px;border-radius:10px}
-.longevity-screen {max-width:940px;gap:clamp(15px,2.5vw,25px);padding-bottom:34px}
+.longevity-screen {max-width:940px;gap:clamp(15px,2.5vw,25px);padding-bottom:34px;--biohacks-art-glow:#59323d;--biohacks-art-base:#271a20;--biohacks-art-filter:saturate(1.05) drop-shadow(0 10px 12px #10070999)}
+:root[data-theme=black-metal] .longevity-screen {--biohacks-art-glow:#383c45;--biohacks-art-base:#191a1e;--biohacks-art-filter:saturate(.64) drop-shadow(0 10px 12px #050509b3)}
+:root[data-theme=bionic] .longevity-screen {--biohacks-art-glow:#f5faff;--biohacks-art-base:#dbe7f2;--biohacks-art-filter:saturate(.86) drop-shadow(0 10px 12px #324b6840)}
 .longevity-screen.biohacks-article-screen {max-width:790px}
 .longevity-screen > * {flex-shrink:0}
 .longevity-screen h1,.longevity-screen h2,.longevity-screen p {margin:0}
@@ -40,10 +42,7 @@ footer {display:none}
 .biohacks-switch svg {width:17px;height:17px;flex:none}
 .biohacks-collection {display:grid;gap:14px}
 [data-cover=movement] {--biohacks-hero-art:url('/assets/biohacks-walking.webp')}
-[data-cover=vitamin-c] {--biohacks-hero-art:url('/assets/biohacks-vitamin-c.webp')}
 .biohacks-hero {display:flex;align-items:flex-end;min-height:clamp(214px,30vw,292px);padding:clamp(18px,4vw,36px);width:100%;text-align:left;color:#fff9ed;border:1px solid #67604b;border-radius:20px;cursor:pointer;background-color:#282c22;background-image:linear-gradient(90deg,#101511f7 0%,#101511e8 28%,#10151191 59%,#1015111a 100%),linear-gradient(0deg,#101511bb,#10151100 72%),var(--biohacks-hero-art,none);background-size:cover;background-position:center,center,center 56%;box-shadow:0 10px 32px #0003}
-.biohacks-hero[data-cover=vitamin-c] {border-color:#896752;background-color:#2b1d1b;background-image:linear-gradient(90deg,#201412f7 0%,#201412d9 35%,#20141266 63%,#20141212 100%),var(--biohacks-hero-art);background-position:center,right center}
-.biohacks-hero[data-cover=vitamin-c] strong {max-width:19ch}
 .biohacks-hero:hover {border-color:#e9bb78}
 .biohacks-hero-text {display:grid;justify-items:start;gap:9px;max-width:410px}
 .biohacks-feature-label {font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:750;color:#f6cb93}
@@ -53,12 +52,20 @@ footer {display:none}
 .biohacks-hero-action svg {width:17px;height:17px}
 .biohacks-cards {display:grid;gap:9px;margin:0;padding:0;list-style:none}
 .biohacks-cards[data-section=guides] {grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
-.biohacks-cards[data-section=research] {grid-template-columns:repeat(2,minmax(0,1fr))}
+.biohacks-cards[data-section=research] {grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.biohacks-story {position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(106px,35%,150px);width:100%;height:100%;min-height:140px;padding:0;overflow:hidden;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;cursor:pointer;transition:border-color .15s,background-color .15s}
+.biohacks-story:hover {border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 26%,var(--paper))}
+.biohacks-story-text {display:grid;align-content:center;gap:6px;padding:clamp(12px,2.2vw,20px)}
+.biohacks-story-text strong {font-size:clamp(15px,2.1vw,19px);font-weight:710;line-height:1.16;letter-spacing:-.02em}
+.biohacks-story-text > span {color:var(--muted);font-size:13px;line-height:1.35}
+.biohacks-story > svg {position:absolute;right:9px;bottom:9px;width:16px;height:16px;color:var(--accent)}
+.biohacks-study-art {display:grid;place-items:center;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 47% 42%,var(--biohacks-art-glow),var(--biohacks-art-base) 78%);border-inline-start:1px solid var(--line)}
+.biohacks-study-art img {display:block;width:min(100%,240px);height:auto;aspect-ratio:1;object-fit:contain;filter:var(--biohacks-art-filter)}
+.biohacks-story .biohacks-study-art img {width:calc(100% - 10px)}
 .biohacks-topic {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;height:100%;min-height:66px;padding:10px 13px;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:15px;cursor:pointer;transition:border-color .15s,background-color .15s}
 .biohacks-topic:hover {border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 26%,var(--paper))}
-.biohacks-topic-text {display:grid;gap:3px;line-height:1.3}
+.biohacks-topic-text {display:grid;line-height:1.3}
 .biohacks-topic-text strong {font-size:14px;font-weight:700}
-.biohacks-topic-text > span {font-size:12px;color:var(--muted)}
 .biohacks-topic > svg {width:16px;height:16px;flex:none;color:var(--accent)}
 .biohacks-symbol {display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--biohacks-tint,var(--accent)) 19%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--biohacks-tint,var(--accent)) 32%,var(--line))}
 .biohacks-symbol svg {width:20px;height:20px}
@@ -67,15 +74,12 @@ footer {display:none}
 [data-tint=lilac] {--biohacks-tint:#ab8bd1}
 [data-tint=blue] {--biohacks-tint:#78a8c8}
 .longevity-reading {display:grid;gap:13px}
-.biohacks-takeaway {display:grid;gap:11px;padding:clamp(16px,3.8vw,30px);border:1px solid color-mix(in srgb,var(--biohacks-tint,var(--accent)) 32%,var(--line));border-radius:19px;background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--biohacks-tint,var(--accent)) 18%,var(--paper)),var(--paper) 73%)}
+.biohacks-takeaway {display:grid;overflow:hidden;border:1px solid color-mix(in srgb,var(--biohacks-tint,var(--accent)) 32%,var(--line));border-radius:19px;background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--biohacks-tint,var(--accent)) 18%,var(--paper)),var(--paper) 73%)}
+.biohacks-takeaway-copy {display:grid;align-content:center;gap:11px;padding:clamp(16px,3.8vw,30px)}
+.biohacks-takeaway-illustrated {grid-template-columns:minmax(0,1fr) minmax(180px,36%);border-color:var(--line);background:var(--paper)}
 .biohacks-study {display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:650}
 .biohacks-takeaway h1 {font-size:clamp(25px,4.3vw,38px);font-weight:680;line-height:1.13;letter-spacing:-.035em}
 .biohacks-takeaway p {font-size:clamp(14px,2.3vw,17px);line-height:1.5;color:var(--muted);max-width:62ch}
-.longevity-reading[data-cover=vitamin-c] .biohacks-takeaway {background-color:#2b1d1b;background-image:linear-gradient(90deg,#201412fa,#201412e8 51%,#2014128f 79%,#20141229),var(--biohacks-hero-art);background-size:cover;background-position:center,right center;color:#fff6e8}
-.longevity-reading[data-cover=vitamin-c] .biohacks-takeaway h1 {max-width:21ch}
-.longevity-reading[data-cover=vitamin-c] .biohacks-takeaway p {max-width:43ch;color:#fff1df}
-.longevity-reading[data-cover=vitamin-c] .biohacks-study {color:#ffd7a1}
-.longevity-reading[data-cover=vitamin-c] .biohacks-study .biohacks-symbol {color:#ffd7a1;background:#3a261c;border-color:#97634c}
 .biohacks-findings {display:grid;gap:12px;padding:clamp(15px,3vw,23px);border:1px solid var(--line);border-radius:16px;background:var(--paper)}
 .biohacks-findings h2,.biohacks-mechanism h2 {font-size:15px;font-weight:700}
 .biohacks-findings p {font-size:14px;line-height:1.55}
@@ -106,16 +110,17 @@ footer {display:none}
 .longevity-report-link {align-self:flex-start;flex-shrink:0;min-height:44px;text-align:left;white-space:normal}
 @media (max-width:520px) {
  .biohacks-hero {min-height:200px;border-radius:16px;background-image:linear-gradient(90deg,#101511f7,#101511ae 56%,#10151122),linear-gradient(0deg,#101511d9,#10151100 85%),var(--biohacks-hero-art,none);background-position:center,center,90% center}
- .biohacks-hero[data-cover=vitamin-c] {background-position:center,86% center}
- .longevity-reading[data-cover=vitamin-c] .biohacks-takeaway {background-image:linear-gradient(90deg,#201412fa,#201412e6 63%,#20141288),var(--biohacks-hero-art);background-position:center,84% center}
  .biohacks-hero-summary {display:none}
- .biohacks-hero[data-cover=vitamin-c] .biohacks-hero-summary {display:block;max-width:28ch;font-size:12px}
- .biohacks-cards[data-section=guides],.biohacks-cards[data-section=research] {grid-template-columns:1fr}
+ .biohacks-cards[data-section=guides] {grid-template-columns:1fr}
+ .biohacks-story {min-height:118px}
+ .biohacks-takeaway-illustrated {grid-template-columns:1fr}
+ .biohacks-takeaway-illustrated .biohacks-study-art {order:-1;height:132px;border-inline-start:0;border-bottom:1px solid var(--line)}
+ .biohacks-takeaway-illustrated .biohacks-study-art img {width:128px}
  .biohacks-topic {min-height:58px}
  .longevity-feature {column-gap:7px}
  .longevity-feature .text-btn {max-width:115px;font-size:11px}
 }
-@media (prefers-reduced-motion:reduce) {.biohacks-topic {transition:none}}
+@media (prefers-reduced-motion:reduce) {.biohacks-topic,.biohacks-story {transition:none}}
 @media print {
  .longevity-report-link {display:none!important}
 }

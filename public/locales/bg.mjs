@@ -964,7 +964,6 @@ export const BG=Object.freeze({
   "Health basics": "Основи на здравето",
   "Featured guide": "На фокус",
   "Open guide": "Вижте насоките",
-  "See the results": "Вижте резултатите",
   "Movement & strength": "Движение и сила",
   "Food choices": "Хранене",
   "Sleep routines": "Навици за сън",

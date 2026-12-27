@@ -29,7 +29,7 @@ export const sources = {
   flu: source('https://www.cdc.gov/flu/treatment/antiviral-drugs.html', 'CDC · Flu antiviral treatment and timing', 'CDC · Антивирусно лечение на грипа и кога да започне'),
 };
 
-export const featuredArticleIds = {research: 'vitamin-c', guides: 'movement'};
+export const featuredGuideId = 'movement';
 
 // Keep each language together so an editor can review a complete article.
 export const articles = [
@@ -109,7 +109,6 @@ export const articles = [
     id: 'vitamin-c', section: 'research', evidence: 'primate', updatedOn: '2026-12-27',
     sourceIds: ['vitaminCPrimate', 'vitaminCAgeEstimates', 'vitaminC'],
     study: {
-      findingsTitle: {en: 'How much younger did the marrow look?', bg: 'Колко по-млад изглежда костният мозък?'},
       preview: {
         label: {en: '40-month primate study', bg: '40-месечно проучване при примати'},
         summary: {

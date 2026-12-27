@@ -57,10 +57,13 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.equal($('.mobile-nav [data-route="longevity"]').getAttribute('aria-current'),'page');
  assert.equal($('.biohacks-switch button').textContent,'Biohacking');
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'research');
- assert.equal($('.biohacks-hero').dataset.id,'vitamin-c');
- assert.match($('.biohacks-hero .biohacks-hero-summary').textContent,/3½ to 4 years younger/);
- await click('.biohacks-hero');
+ assert.equal(document.querySelectorAll('.biohacks-story .biohacks-study-art img').length,5);
+ assert.equal($('.biohacks-story').dataset.id,'vitamin-c');
+ assert.match($('.biohacks-story .biohacks-story-text').textContent,/3½ to 4 years younger/);
+ await click('.biohacks-story');
  assert.match($('.biohacks-takeaway h1').textContent,/older monkeys’ bone marrow look younger/);
+ assert.match($('.biohacks-takeaway .biohacks-study-art img').getAttribute('src'),/assets\/biohacks\/vitamin-c\.webp$/);
+ assert.equal($('.biohacks-findings h2').textContent,'What the study found');
  assert.match($('.biohacks-findings').textContent,/40 months/);
  assert.deepEqual([...document.querySelectorAll('.biohacks-findings dd')].map(entry=>entry.textContent),['≈4 years','≈3½ years']);
  assert.match($('.biohacks-action').textContent,/better vaccine responses or fewer infections/);
@@ -76,7 +79,7 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.equal($('.biohacks-hero').dataset.id,'movement');
  assert.equal($('.biohacks-cards [data-id="vitamin-a-flu"]'),null);
  await click('.biohacks-switch [data-section="research"]');
- assert.equal($('.biohacks-hero').dataset.id,'vitamin-c');
+ assert.equal($('.biohacks-story').dataset.id,'vitamin-c');
  assert.equal(document.activeElement.dataset.section,'research');
  for(const [id,result,method] of [
   ['nad-precursors','+17.6 m',/why the trial focused on the legs/i],
@@ -84,6 +87,7 @@ test('Pages runs the actual app without a backend, fake account or stored health
   ['resveratrol','≈8% faster',/ultrasound/],
  ]){
   await click(`.biohacks-cards [data-id="${id}"]`);
+  assert.ok($('.biohacks-takeaway .biohacks-study-art img').getAttribute('src').endsWith(`/assets/biohacks/${id}.webp`));
   assert.equal($('.biohacks-findings dd').textContent,result);
   assert.equal($('.biohacks-action h2').textContent.trim(),'Why it matters');
   await click('.biohacks-mechanism summary');

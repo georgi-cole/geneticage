@@ -1,5 +1,5 @@
 import {escapeHTML as esc, uiIcon} from './ui-components.mjs';
-import {articles, featuredArticleIds, sources} from './longevity/catalog.mjs';
+import {articles, featuredGuideId, sources} from './longevity/catalog.mjs';
 
 const topics = {
   movement: ['fitness', 'Movement & strength', 'copper'],
@@ -34,7 +34,19 @@ function articleLink(article) {
   const [symbol, label, tint] = topics[article.id] || ['biohacks', '', 'copper'];
   return `<li><button class="biohacks-topic" type="button" data-action="longevity-article" data-id="${esc(article.id)}" data-tint="${tint}">
     <span class="biohacks-symbol">${uiIcon(symbol)}</span>
-    <span class="biohacks-topic-text"><strong>${label || articleText(article, 'title')}</strong>${article.study ? localized(article.study.preview.summary) : ''}</span>
+    <span class="biohacks-topic-text"><strong>${label || articleText(article, 'title')}</strong></span>
+    ${uiIcon('forward')}
+  </button></li>`;
+}
+
+function studyArtwork(article) {
+  return `<span class="biohacks-study-art"><img src="/assets/biohacks/${esc(article.id)}.webp" width="560" height="560" alt="" decoding="async" loading="lazy"></span>`;
+}
+
+function studyCard(article) {
+  return `<li><button class="biohacks-story" type="button" data-action="longevity-article" data-id="${esc(article.id)}">
+    <span class="biohacks-story-text"><strong>${articleText(article, 'title')}</strong>${localized(article.study.preview.summary)}</span>
+    ${studyArtwork(article)}
     ${uiIcon('forward')}
   </button></li>`;
 }
@@ -53,22 +65,20 @@ export function reportLongevityLink(goal) {
   return '<button class="text-btn longevity-report-link" type="button" data-action="longevity-article" data-id="movement">Explore the movement and strength guide</button>';
 }
 
-function featuredStory(article) {
-  const isStudy = article.section === 'research';
-  const preview = article.study?.preview;
+function featuredGuide(article) {
   return `<button class="biohacks-hero" type="button" data-action="longevity-article" data-id="${esc(article.id)}" data-cover="${esc(article.id)}">
     <span class="biohacks-hero-text">
-      <span class="biohacks-feature-label">${preview ? localized(preview.label) : 'Featured guide'}</span>
+      <span class="biohacks-feature-label">Featured guide</span>
       <strong>${articleText(article, 'title')}</strong>
-      <span class="biohacks-hero-summary">${preview ? localized(preview.summary) : articleText(article, 'summary')}</span>
-      <span class="biohacks-hero-action">${isStudy ? 'See the results' : 'Open guide'} ${uiIcon('forward')}</span>
+      <span class="biohacks-hero-summary">${articleText(article, 'summary')}</span>
+      <span class="biohacks-hero-action">Open guide ${uiIcon('forward')}</span>
     </span>
   </button>`;
 }
 
 function catalogue(section) {
   const isGuides = section === 'guides';
-  const featured = longevityArticle(featuredArticleIds[section]);
+  const featured = isGuides ? longevityArticle(featuredGuideId) : undefined;
   const items = articles.filter(article => article.section === section && article !== featured);
   return `<header class="biohacks-heading">
     <h1>Biohacks</h1>
@@ -79,8 +89,8 @@ function catalogue(section) {
     <button type="button" data-action="longevity-section" data-section="guides" aria-pressed="${isGuides}" aria-controls="biohacks-topics">${uiIcon('leaf')}<span>Health basics</span></button>
   </div>
   <section id="biohacks-topics" class="biohacks-collection" aria-label="${isGuides ? 'Health basics' : 'Biohacking'}">
-    ${featured ? featuredStory(featured) : ''}
-    ${items.length ? `<ul class="biohacks-cards" data-section="${section}">${items.map(articleLink).join('')}</ul>` : ''}
+    ${featured ? featuredGuide(featured) : ''}
+    ${items.length ? `<ul class="biohacks-cards" data-section="${section}">${items.map(isGuides ? articleLink : studyCard).join('')}</ul>` : ''}
   </section>`;
 }
 
@@ -91,10 +101,9 @@ function formatDate(value) {
 }
 
 function studyFindings(article) {
-  const {findingsTitle, measures} = article.study;
   return `<section class="biohacks-findings">
-    <h2>${findingsTitle ? localized(findingsTitle) : 'What the study found'}</h2>
-    <dl class="biohacks-measures">${measures.map(({value, label}) =>
+    <h2>What the study found</h2>
+    <dl class="biohacks-measures">${article.study.measures.map(({value, label}) =>
       `<div><dt>${localized(label)}</dt><dd>${localized(value)}</dd></div>`).join('')}</dl>
     <p>${articleText(article, 'findings')}</p>
   </section>`;
@@ -111,11 +120,14 @@ function studyMechanism({mechanism}) {
 function articleDetail(article) {
   const [symbol, , tint] = topics[article.id] || ['biohacks', '', 'copper'];
   const study = article.study;
-  return `<article class="longevity-reading"${study ? ` data-cover="${esc(article.id)}"` : ''}>
-    <header class="biohacks-takeaway" data-tint="${tint}">
-      <div class="biohacks-study"><span class="biohacks-symbol">${uiIcon(symbol)}</span>${study ? localized(study.preview.label) : '<span>Public health guidance</span>'}</div>
-      <h1>${articleText(article, 'title')}</h1>
-      <p>${articleText(article, 'summary')}</p>
+  return `<article class="longevity-reading">
+    <header class="biohacks-takeaway${study ? ' biohacks-takeaway-illustrated' : ''}" data-tint="${tint}">
+      <div class="biohacks-takeaway-copy">
+        <div class="biohacks-study"><span class="biohacks-symbol">${uiIcon(symbol)}</span>${study ? localized(study.preview.label) : '<span>Public health guidance</span>'}</div>
+        <h1>${articleText(article, 'title')}</h1>
+        <p>${articleText(article, 'summary')}</p>
+      </div>
+      ${study ? studyArtwork(article) : ''}
     </header>
     ${study ? studyFindings(article) : ''}
     ${study

@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
 import {test} from 'node:test';
-import {articles, featuredArticleIds, sources} from '../public/longevity/catalog.mjs';
+import {articles, featuredGuideId, sources} from '../public/longevity/catalog.mjs';
 
 test('longevity articles have stable IDs, bilingual copy, valid citations and truthful review metadata', () => {
   const ids = new Set(articles.map(article => article.id));
   assert.equal(ids.size, articles.length);
-  for (const [section, id] of Object.entries(featuredArticleIds)) {
-    assert.equal(articles.find(article => article.id === id)?.section, section);
-  }
+  assert.equal(articles.find(article => article.id === featuredGuideId)?.section, 'guides');
 
   for (const article of articles) {
     assert.match(article.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -28,11 +27,9 @@ test('longevity articles have stable IDs, bilingual copy, valid citations and tr
       assert.match(article.bg[field], /[а-я]/i, `${article.id}.bg.${field}`);
     }
     if (article.study) {
+      assert.ok(existsSync(new URL(`../public/assets/biohacks/${article.id}.webp`, import.meta.url)), `${article.id}: missing cover artwork`);
       for (const field of ['label', 'summary']) {
         assert.ok(article.study.preview[field].en.trim() && article.study.preview[field].bg.trim(), article.id);
-      }
-      if (article.study.findingsTitle) {
-        assert.ok(article.study.findingsTitle.en.trim() && article.study.findingsTitle.bg.trim(), article.id);
       }
       assert.ok(article.study.measures.length && article.study.mechanism.length, article.id);
       for (const {value, label} of article.study.measures) {
