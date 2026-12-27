@@ -1,10 +1,16 @@
-# Longevity library
+# Biohacks
 
-The same guest library ships in the Sites, Pages and Capacitor builds. Overview features an article, the desktop sidebar opens the catalogue, and the health and fitness reports link to relevant guidance. The article text is bundled for offline reading. Opening an external citation requires a connection.
+The same guest library ships in the Sites, Pages and Capacitor builds. Open Biohacks next to Reports on the desktop sidebar or the mobile tab bar. Overview and the health and fitness reports link to relevant guidance. The article text is bundled for offline reading. Opening an external citation requires a connection.
+
+The catalogue opens with a featured guide and quick topic cards. Research notes show the evidence type at a glance. Article pages surface the takeaway, practical step and safety information. Study details, citations and review dates are available under **Evidence & sources**. The design draws on [Oura Explore](https://support.ouraring.com/hc/en-us/articles/4410672624019-Explore-Content), [Headspace's topic collections](https://www.headspace.com/content?origin=app) and [Health Literacy Online's guidance on actionable content](https://odphp.health.gov/healthliteracyonline/create-actionable-content).
+
+The [walking image](../public/assets/biohacks-walking.webp) was created with built-in ImageGen. If the featured guide changes topic, review the banner image for relevance.
+
+> Photorealistic editorial photograph for a compact healthy-aging guide banner. A hiker in muted amber, seen from behind and small in frame, walks along a winding trail through dark green coastal woodland at dawn. Warm copper light catches the winding trail and soft mist. Wide landscape, hiker and most detail on the right, with a quiet shaded left half for legible text overlay. Natural photographic texture, rich woodland greens and amber light, restrained premium look. No lettering, graphics, logos, or watermark.
 
 ## Editing an article
 
-1. Edit the existing entry in [the catalogue](../public/longevity/catalog.mjs). Keep its ID stable. For a new topic, choose a short, unique ID and add both English and Bulgarian copy. Update `featuredArticleId` to change the featured article on Overview.
+1. Edit the existing entry in [the catalogue](../public/longevity/catalog.mjs). Keep its ID stable. For a new topic, choose a short, unique ID and add both English and Bulgarian copy. Update `featuredArticleId` to choose which practical guide opens the Biohacks catalogue.
 2. Record the evidence type, population, actual outcome and an important limitation in the findings. Check the source against the claim, including the formulation and population. Link directly to the guideline, PMID or DOI. Use public health guidance for actionable guides. For emerging research, say whether the study measured a clinical outcome, a biomarker or a mechanism. Include the relevant practical takeaway and safety information.
 3. Update `updatedOn` to the editorial revision date in `YYYY-MM-DD` format. A qualified clinician or pharmacist should review the final copy in both languages before public release. Set `reviewedOn` and `reviewedBy` only after that review, using the reviewer's name and credential. Remove those fields when substantive edits need a new review. The in-app label then reads **Clinical review pending**.
 4. Open a PR and review the rendered article in both languages. Run `node --test tests/longevity.test.mjs tests/pages-app.test.mjs`, `npm run check` and the target builds. Shared screen labels are in [the localization file](../design/localization/bg-longevity.tsv). After changing those labels, run `npm run locale:build` and include the generated locale.

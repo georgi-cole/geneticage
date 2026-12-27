@@ -22,39 +22,79 @@ footer {display:none}
 .overview-footnote,.account-footnote {margin:0;font-size:10px;color:var(--muted);text-align:center}
 .instrument-footer-caption[data-no-translate] {min-width:0;overflow-wrap:anywhere}
 .home-workspace {max-width:780px;gap:16px}
-.longevity-feature {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;flex-shrink:0;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
-.longevity-feature h2 {margin:0;font-size:12px;color:var(--muted)}
-.longevity-feature .text-btn {min-height:44px;padding:4px 0;text-align:left;white-space:normal}
-.longevity-feature .longevity-feature-article {color:var(--ink)}
-.longevity-screen {max-width:780px;gap:clamp(18px,3vw,32px);padding-bottom:32px}
+.longevity-feature {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;flex-shrink:0;padding:7px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.longevity-feature h2 {margin:0;font-size:13px;font-weight:650}
+.longevity-feature p {margin:2px 0 0;font-size:11px;color:var(--muted)}
+.longevity-feature .text-btn {min-height:44px;padding:4px 0;text-align:left;white-space:normal;color:var(--accent)}
+.longevity-feature .biohacks-symbol {width:34px;height:34px;border-radius:10px}
+.longevity-screen {max-width:940px;gap:clamp(15px,2.5vw,25px);padding-bottom:34px}
+.longevity-screen.biohacks-article-screen {max-width:790px}
 .longevity-screen > * {flex-shrink:0}
 .longevity-screen h1,.longevity-screen h2,.longevity-screen p {margin:0}
-.longevity-section,.longevity-reading,.longevity-reading section,.longevity-disclaimer {display:grid;gap:9px}
-.longevity-heading p,.longevity-section > p,.longevity-intro,.longevity-deck,.longevity-meta {color:var(--muted)}
-.longevity-heading p {margin-top:8px}
-.longevity-screen h2 {font-size:clamp(15px,2.1vw,20px)}
-.longevity-screen p,.longevity-deck {line-height:1.55}
-.longevity-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 0;padding:0;list-style:none}
-.longevity-card {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:100%;padding:14px 16px;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;cursor:pointer}
-.longevity-card:hover {border-color:var(--accent)}
-.longevity-card > span {display:grid;gap:6px;min-width:0}
-.longevity-card strong {font-size:15px;line-height:1.3}
-.longevity-card svg,.longevity-reading .source-list svg {width:14px;height:14px;flex:none;color:var(--accent);vertical-align:middle}
-.longevity-evidence {color:var(--accent);font-size:12px;font-weight:650}
-.longevity-deck {font-size:13px}
-.longevity-reading {gap:22px}
-.longevity-reading header {display:grid;gap:8px}
-.longevity-reading .source-list {margin:0}
-.longevity-meta + .longevity-meta {margin-top:-14px}
-.longevity-meta {font-size:12px}
-.longevity-disclaimer,.longevity-safety {padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
-.longevity-disclaimer {color:var(--muted);font-size:13px}
-.longevity-disclaimer h2 {color:var(--ink);font-size:14px}
+.biohacks-heading h1 {font-size:clamp(33px,5.5vw,54px);line-height:1.05;font-weight:650;letter-spacing:-.05em}
+.biohacks-heading p {margin-top:8px;color:var(--muted);font-size:14px;line-height:1.5}
+.biohacks-switch {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,400px);gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.biohacks-switch button {display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;padding:5px 8px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);font-size:13px;font-weight:650;line-height:1.15;cursor:pointer}
+.biohacks-switch button[aria-pressed=true] {border-color:color-mix(in srgb,var(--accent) 25%,var(--line));background:var(--accent-soft);color:var(--ink)}
+.biohacks-switch button:hover {color:var(--ink)}
+.biohacks-switch svg {width:17px;height:17px;flex:none}
+.biohacks-collection {display:grid;gap:14px}
+.biohacks-hero {display:flex;align-items:flex-end;min-height:clamp(214px,30vw,292px);padding:clamp(18px,4vw,36px);width:100%;text-align:left;color:#fff9ed;border:1px solid #67604b;border-radius:20px;cursor:pointer;background-color:#282c22;background-image:linear-gradient(90deg,#101511f7 0%,#101511e8 28%,#10151191 59%,#1015111a 100%),linear-gradient(0deg,#101511bb,#10151100 72%),url('/assets/biohacks-walking.webp');background-size:cover;background-position:center,center,center 56%;box-shadow:0 10px 32px #0003}
+.biohacks-hero:hover {border-color:#e9bb78}
+.biohacks-hero-text {display:grid;justify-items:start;gap:9px;max-width:410px}
+.biohacks-feature-label {font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:750;color:#f6cb93}
+.biohacks-hero strong {font-size:clamp(24px,4.2vw,40px);font-weight:690;max-width:15ch;line-height:1.08;letter-spacing:-.03em}
+.biohacks-hero-summary {max-width:38ch;color:#f2ede1;font-size:13px;line-height:1.5}
+.biohacks-hero-action {min-height:39px;margin-top:3px;display:inline-flex;align-items:center;gap:12px;padding:6px 12px;border-radius:9px;background:#ffe0ac;color:#261f16;font-size:13px;font-weight:750}
+.biohacks-hero-action svg {width:17px;height:17px}
+.biohacks-cards {display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.biohacks-cards[data-section=guides] {grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.biohacks-topic {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;height:100%;min-height:66px;padding:10px 13px;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:15px;cursor:pointer;transition:border-color .15s,background-color .15s}
+.biohacks-topic:hover {border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 26%,var(--paper))}
+.biohacks-topic-text {display:grid;gap:3px;line-height:1.3}
+.biohacks-topic-text strong {font-size:14px;font-weight:700}
+.biohacks-topic-text > span {font-size:12px;color:var(--muted)}
+.biohacks-topic > svg {width:16px;height:16px;flex:none;color:var(--accent)}
+.biohacks-symbol {display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--biohacks-tint,var(--accent)) 19%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--biohacks-tint,var(--accent)) 32%,var(--line))}
+.biohacks-symbol svg {width:20px;height:20px}
+[data-tint=copper] {--biohacks-tint:#d58e53}
+[data-tint=sage] {--biohacks-tint:#83aa78}
+[data-tint=lilac] {--biohacks-tint:#ab8bd1}
+[data-tint=blue] {--biohacks-tint:#78a8c8}
+.biohacks-research-intro {color:var(--muted);font-size:13px;line-height:1.5}
+.longevity-reading {display:grid;gap:13px}
+.biohacks-takeaway {display:grid;gap:11px;padding:clamp(16px,3.8vw,30px);border:1px solid color-mix(in srgb,var(--biohacks-tint,var(--accent)) 32%,var(--line));border-radius:19px;background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--biohacks-tint,var(--accent)) 18%,var(--paper)),var(--paper) 73%)}
+.biohacks-study {display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:650}
+.biohacks-takeaway h1 {font-size:clamp(25px,4.3vw,38px);font-weight:680;line-height:1.13;letter-spacing:-.035em}
+.biohacks-takeaway p {font-size:clamp(14px,2.3vw,17px);line-height:1.5;color:var(--muted);max-width:62ch}
+.biohacks-action,.biohacks-safety {display:grid;gap:7px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.biohacks-action {border-color:color-mix(in srgb,var(--accent) 40%,var(--line));background:color-mix(in srgb,var(--accent-soft) 50%,var(--paper))}
+.biohacks-action h2,.biohacks-safety h2 {display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+.biohacks-action h2 svg,.biohacks-safety h2 svg {width:18px;height:18px;flex:none;color:var(--accent)}
+.biohacks-action p,.biohacks-safety p,.biohacks-disclosure p {font-size:14px;line-height:1.55}
+.biohacks-disclosure {border:1px solid var(--line);border-radius:13px;background:var(--paper)}
+.biohacks-disclosure summary {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:46px;padding:8px 14px;list-style:none;font-size:13px;font-weight:670;cursor:pointer;line-height:1.3}
+.biohacks-disclosure summary::-webkit-details-marker {display:none}
+.biohacks-disclosure summary svg {width:17px;height:17px;color:var(--accent)}
+.biohacks-disclosure[open] summary > svg:last-child {transform:rotate(180deg)}
+.biohacks-disclosure[open] summary {border-bottom:1px solid var(--line)}
+.biohacks-evidence-body {display:grid;gap:10px;padding:14px 16px}
+.biohacks-evidence-body h2 {font-size:14px;font-weight:700}
+.biohacks-evidence-body .source-list {margin:0}
+.biohacks-evidence-body .source-list svg {height:13px;width:13px;vertical-align:middle}
+.biohacks-review {padding-top:8px;border-top:1px solid var(--line);color:var(--muted)}
+.biohacks-review p {font-size:12px}
+.longevity-disclaimer p {padding:12px 14px;color:var(--muted);font-size:13px}
 .longevity-report-link {align-self:flex-start;flex-shrink:0;min-height:44px;text-align:left;white-space:normal}
-@media (max-width:590px) {
- .longevity-list {grid-template-columns:1fr}
- .longevity-feature {gap:0 12px}
+@media (max-width:520px) {
+ .biohacks-hero {min-height:200px;border-radius:16px;background-image:linear-gradient(90deg,#101511f7,#101511ae 56%,#10151122),linear-gradient(0deg,#101511d9,#10151100 85%),url('/assets/biohacks-walking.webp');background-position:center,center,90% center}
+ .biohacks-hero-summary {display:none}
+ .biohacks-cards[data-section=guides] {grid-template-columns:1fr}
+ .biohacks-topic {min-height:58px}
+ .longevity-feature {column-gap:7px}
+ .longevity-feature .text-btn {max-width:115px;font-size:11px}
 }
+@media (prefers-reduced-motion:reduce) {.biohacks-topic {transition:none}}
 @media print {
  .longevity-report-link {display:none!important}
 }
@@ -453,8 +493,8 @@ footer {display:none}
  .mobile-brand {display:block}
  .workspace-breadcrumb {display:none}
  main {order:1}
- .mobile-nav {order:2;flex-shrink:0;position:relative;top:auto;bottom:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;height:calc(64px + env(safe-area-inset-bottom));padding:5px 12px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;background:var(--header-bg);z-index:20;overflow:visible;box-shadow:0 -8px 30px #00000008}
- .mobile-nav .workspace-link {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:5px 2px;margin:0;border:0;border-radius:10px;min-height:48px;font-size:10px;line-height:1.2;background:transparent;color:var(--muted);white-space:nowrap;min-width:0}
+ .mobile-nav {order:2;flex-shrink:0;position:relative;top:auto;bottom:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;height:calc(64px + env(safe-area-inset-bottom));padding:5px 6px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;background:var(--header-bg);z-index:20;overflow:visible;box-shadow:0 -8px 30px #00000008}
+ .mobile-nav .workspace-link {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:5px 1px;margin:0;border:0;border-radius:10px;min-height:48px;font-size:clamp(9px,2.8vw,10px);line-height:1.2;background:transparent;color:var(--muted);white-space:nowrap;min-width:0}
  .mobile-nav .workspace-link svg {display:block;width:22px;height:22px;margin:0;flex-shrink:0}
  .mobile-nav .workspace-link[aria-current=page] {color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border:0;box-shadow:none}
  .wrap {padding:20px 20px}

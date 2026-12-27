@@ -120,12 +120,12 @@ function dirty(){
 function announce(t){$('#live').textContent=t;}
 const arrow=' '+uiIcon('forward'),sampleBadge=()=>state.sample?'<div class="sample-badge">Illustrative sample data · Not a personal assessment'+(draftBackup?'<button class="text-link" data-action="restore-draft">Return to your assessment</button>':'')+'</div>':'';
 const accountLabels={history:'My assessments',saved:'Assessment history','report-history':'Saved reports',reports:'Reports',settings:'Account',data:'Saved data',about:'About',purchases:'Purchases',progress:'Progress'};
-const screenLabels={home:'Overview',consent:'Before you begin',questionnaire:'Health profile',review:'Review answers',heart:'Heart & Vascular',labs:'Blood results',results:'Your result',report:'Assessment report',consult:'Consultation',enquiry:'Enquiry preview',longevity:'Longevity'};
+const screenLabels={home:'Overview',consent:'Before you begin',questionnaire:'Health profile',review:'Review answers',heart:'Heart & Vascular',labs:'Blood results',results:'Your result',report:'Assessment report',consult:'Consultation',enquiry:'Enquiry preview',longevity:'Biohacks'};
 const returnFields={
  account:['accountTab','libraryPage','showSampleTrends','trendSeries'],report:['reportTab','reportEdition'],results:['resultTab'],
  consent:['goal'],questionnaire:['goal','step','questionIndex'],review:['goal'],
  labs:['goal','labStep'],heart:['heartStep','heartReviewEdit','heartCompleteVascularAge','heartSpecialist'],
- system:['systemStep','systemMode','systemReviewField','systemReturnStep','systemBase'],longevity:['longevityId'],
+ system:['systemStep','systemMode','systemReviewField','systemReturnStep','systemBase'],longevity:['longevityId','longevitySection'],
 };
 const navigationHistory=createNavigationHistory({
  read:historyPoint,
@@ -708,7 +708,7 @@ function render(){
  const {view}=state,main=$('#main');
  if(view==='report'||view==='results')restoreSavedStatus(state);
  document.body.dataset.view=view;
- const views={home,consent,questionnaire,review,labs:labForm,heart:heartForm,system:systemForm,results:result,report,consult:consultation,account:dashboard,enquiry:()=>enquiryDone(state.enquiry),longevity:()=>renderLongevity(state.longevityId)};
+ const views={home,consent,questionnaire,review,labs:labForm,heart:heartForm,system:systemForm,results:result,report,consult:consultation,account:dashboard,enquiry:()=>enquiryDone(state.enquiry),longevity:()=>renderLongevity(state.longevityId,state.longevitySection)};
  main.innerHTML=(views[view]||home)();
  const screen=main.firstElementChild;
  if(['consent','review','results'].includes(view)||view==='report'&&screen?.matches('.report-workspace')||view==='longevity'&&returnTrail.length){
@@ -720,7 +720,7 @@ function render(){
  if(view==='consult')organizeConsultation();
  if(view==='consent')screen?.classList.add('app-screen','task-screen','consent-screen');
  decorateDirectionalSymbols(main);
- document.title=({home:'Your health workspace',account:state.accountTab==='reports'?'Reports':state.accountTab==='history'?'My assessments':'Your account',results:'Your assessment',heart:'Heart & Vascular',system:systemAssessment(state.assessmentType)?.title,report:'Your report',consult:'Consultation',longevity:'Longevity'}[view]||'Your assessment')+' — '+APP_NAME;
+ document.title=({home:'Your health workspace',account:state.accountTab==='reports'?'Reports':state.accountTab==='history'?'My assessments':'Your account',results:'Your assessment',heart:'Heart & Vascular',system:systemAssessment(state.assessmentType)?.title,report:'Your report',consult:'Consultation',longevity:'Biohacks'}[view]||'Your assessment')+' — '+APP_NAME;
  language.refresh();
  resultMotion.refresh();
 }
@@ -1087,7 +1087,16 @@ document.addEventListener('click',async e=>{
  if(act==='back-screen'){goBack();return;}
  if(act==='longevity-home'){
   state.longevityId=undefined;
+  state.longevitySection='guides';
   gotoRoot('longevity');
+  return;
+ }
+ if(act==='longevity-section'){
+  const section=b.dataset.section;
+  if(state.view!=='longevity'||state.longevityId||!['guides','research'].includes(section)||b.getAttribute('aria-pressed')==='true')return;
+  state.longevitySection=section;
+  goto('longevity',0,{replace:true});
+  $('.biohacks-switch button[aria-pressed="true"]')?.focus({preventScroll:true});
   return;
  }
  if(act==='longevity'||act==='longevity-article'){
@@ -1095,6 +1104,7 @@ document.addEventListener('click',async e=>{
   if(act==='longevity-article'&&!article)return;
   rememberReturn(b);
   state.longevityId=article?.id;
+  if(!article)state.longevitySection='guides';
   goto('longevity');
   return;
  }

@@ -6,7 +6,7 @@ Mobile-friendly full-stack Site with Apple, Google and email-code sign-in, per-u
 
 Current priority: scientific content, design and core functionality. Payment activation is deferred. The private review release enables full report reading without payment through the server setting `REPORT_REVIEW_MODE=true`; this does not create orders or purchased entitlements, and is disabled whenever `PAYMENTS_ENABLED=true`.
 
-The [Longevity library](docs/LONGEVITY_LIBRARY.md) brings together practical guides and research articles in English and Bulgarian. Its catalogue records sources, safety information, editorial revisions and clinical review status.
+[Biohacks](docs/LONGEVITY_LIBRARY.md) brings together practical guides and research articles in English and Bulgarian. Its catalogue records sources, safety information, editorial revisions and clinical review status.
 
 ## Scientific and editorial revision: 4 November 2026
 
@@ -177,7 +177,7 @@ Clinical scores, interpretation rules, attribution and terminology require indep
 
 ## Current interface
 
-The shared app canvas has four destinations: Overview, Assessments, Reports and Account. Guided entry uses one question at a time and five blood-entry steps. Reports separate the personal interpretation, recorded data and evidence. The first-open screen has no invented personal age. Samples are explicitly labelled, and saved results remain immutable snapshots.
+The shared app canvas has five destinations: Overview, Assessments, Reports, Biohacks and Account. Guided entry uses one question at a time and five blood-entry steps. Reports separate the personal interpretation, recorded data and evidence. The first-open screen has no invented personal age. Samples are explicitly labelled, and saved results remain immutable snapshots.
 
 Blood Moon is the default, with distinct cropped lunar portraits. Black Metal uses silver accents and a polished graphite action. Bionic uses porcelain, titanium and metallic blue. The three themes share geometry, controls and typography. Fine custom navigation and arrow symbols use the Paired icon family.
 

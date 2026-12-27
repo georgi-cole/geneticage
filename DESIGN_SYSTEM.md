@@ -8,14 +8,14 @@ Revised 9 November 2026. The mobile app and Sites preview share a consistent int
 | --- | --- | --- |
 | [Oura: new app design](https://ouraring.com/blog/new-app-design/) | One primary insight on the opening screen; core measures and longer-term history have their own destinations | Overview concentrates on the result; assessment entry and report reading are separate screens |
 | [Oura: app structure](https://support.ouraring.com/hc/en-us/articles/360058599753-How-to-Use-the-Oura-App) | Summary cards open dedicated detail and trend views | Result, Insights and Details are sibling views; saved history opens its own progress view |
-| [Apple: tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) | A stable set of top-level destinations; tab bars navigate rather than perform actions | Persistent labelled Overview, Assessments, Reports and Account navigation; New assessment is an in-screen action |
+| [Apple: tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) | A stable set of labelled top-level destinations | Overview, Assessments, Reports, Biohacks and Account |
 | [Ultrahuman Blood Vision](https://www.ultrahuman.com/my/blood-vision/) | Blood data, its interpretation and subsequent actions are distinct parts of the journey | Guided input, a focal estimate and a report with four clear destinations, without importing health claims or scores |
 
 The user no longer requires a visual match to kolequant.xyz. Reference applications inform the information hierarchy, not copied artwork, clinical claims or data.
 
 ## Screen contract
 
-The application shell occupies `100dvh`, including safe-area insets. The header and four destination tabs stay outside the content area. Desktop uses the same destinations in a sidebar. There is no website footer in the app canvas; methods, privacy, support, reset and prototype information are reachable from Account.
+The application shell occupies `100dvh`, including safe-area insets. The header and five destination tabs stay outside the content area. Desktop uses the same destinations in a sidebar. There is no website footer in the app canvas; methods, privacy, support, reset and prototype information are reachable from Account.
 
 Primary screens are composed to fit normal phone viewports, including a compact 320 × 667 layout. They do not form a long scrolling homepage. Dynamic viewport units respond to browser chrome and keyboard resizing. Internal overflow remains available for unusually small windows, larger accessibility text, exceptionally long content and report sections; content must never be silently clipped to satisfy a height target.
 
@@ -28,6 +28,7 @@ Primary screens are composed to fit normal phone viewports, including a compact 
 - **Result:** Result, Insights and Details tabs. The scientific estimate is separate from guidance-based questionnaire findings. Each insight is a short page.
 - **Reports:** a useful sample/current-report entry even before saving or registering. Saved reports have their own library. Reading uses three persistent destinations: Your report, Your data, and Method & evidence. The result leads a continuous narrative with clear headings, restrained priority numbering and sourced paragraphs. Raw answers and measurement comparisons belong to Your data; methods and version information have their own view. The reading surface can scroll. Report PDF contains the interpretation; Data & methods PDF contains the separate supporting record. Browser-menu printing defaults to the interpretation. Both exports retain the automated, non-clinically-reviewed disclosure. Earlier snapshots preserve their original stored findings.
 - **Account:** connection/profile status, registration, privacy, methods, purchases, data management and About. Entering the screen does not wait for a network round trip. Loading, retry and empty states are explicit. History and purchase requests cannot blank the entire account when one collection fails.
+- **Biohacks** opens the guest library next to Reports. Everyday habits has a featured guide and topic cards. Research notes lists topics with an evidence label. Each article starts with a takeaway and practical step, with safety information visible and citations available in a disclosure.
 - **Consultation:** three short input steps; the existing preview-only/no-transmission boundary remains explicit.
 
 ## Shared hierarchy and themes
