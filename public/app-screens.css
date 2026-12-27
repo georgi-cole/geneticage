@@ -131,7 +131,8 @@ footer {display:none}
 .biohacks-findings p {font-size:14px;line-height:1.55}
 .biohacks-protocol-note {color:var(--muted)}
 .biohacks-protocol-entry {display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
-.biohacks-protocol-entry h3 {font-size:14px;font-weight:700;color:var(--accent)}
+.biohacks-protocol-entry h3 {margin:0;font-size:14px;font-weight:700;color:var(--accent)}
+.biohacks-protocol-entry p {margin:0}
 .biohacks-protocol-entry .source-list {margin:0}
 .biohacks-measures {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
 .biohacks-measures div {display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:11px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent-soft) 64%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line))}

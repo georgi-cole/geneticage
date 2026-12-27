@@ -515,7 +515,7 @@ export const lifestyleStudies = [
       summary: 'A sleep study in 23 men found that a large single dose of caffeine delayed sleep and changed sleep stages even when taken 12 hours before bedtime.',
       findings: 'The men tried placebo or one dose of 100 or 400 mg of caffeine, taken four, eight or 12 hours before bed on different nights. The differences were clearer after the 400 mg dose. In this small group the researchers did not detect a clear effect from the 100 mg dose.',
       whyItMatters: 'Protecting sleep can help you feel more alert and function better the next day. This study shows why the amount of caffeine can matter as much as the clock. It measured sleep in a small group of men. Your own response can vary.',
-      action: 'Check the caffeine on the label of your afternoon drink or pre-workout. If sleep is difficult, try moving the largest dose earlier or choose a smaller or decaffeinated drink.',
+      action: 'If you have trouble falling asleep, look at when you usually have your last coffee, tea or energy drink. Try moving it earlier or choosing a smaller or decaffeinated drink and see how you sleep.',
       safety: 'The trial’s high dose was a research condition. Ask a clinician about caffeine limits if you are pregnant, breastfeeding, have a health condition or take medicines that may interact.',
     },
     bg: {
@@ -523,7 +523,7 @@ export const lifestyleStudies = [
       summary: 'В изпитване с 23 мъже висока единична доза кофеин забавя заспиването и променя фазите на съня дори когато е приета 12 часа преди лягане.',
       findings: 'В различни вечери участниците получават плацебо или 100 или 400 мг кофеин четири, осем или 12 часа преди лягане. Разликите са по-ясни при 400 мг. В тази малка група учените не откриват ясен ефект при дозата от 100 мг.',
       whyItMatters: 'Пълноценният сън помага да сте по-бодри и да се справяте по-лесно на следващия ден. Изпитването показва защо количеството кофеин може да е толкова важно, колкото и часът. Измерен е сънят при малка група мъже. Индивидуалната реакция може да е различна.',
-      action: 'Проверете количеството кофеин на етикета на следобедната си напитка или добавка. Ако спите трудно, опитайте да приемате най-голямото количество по-рано или изберете по-малка порция или безкофеинова напитка.',
+      action: 'Ако заспивате трудно, вижте кога обикновено пиете последното си кафе, чай или енергийна напитка. Опитайте да я изпиете по-рано или изберете по-малка порция или безкофеинова напитка и проследете как спите.',
       safety: 'Високата доза е използвана като условие в изпитването. Ако сте бременна, кърмите, имате здравословен проблем или приемате лекарства с възможни взаимодействия, обсъдете подходящия прием на кофеин с лекар.',
     },
   },
