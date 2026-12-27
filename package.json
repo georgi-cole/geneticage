@@ -19,7 +19,8 @@
     "typecheck": "tsc --noEmit",
     "locale:build": "node scripts/build-locale.mjs",
     "locale:check": "node scripts/build-locale.mjs --check",
-    "check": "npm run locale:check && npm run lint && npm run typecheck && npm test",
+    "biohacks:build": "node scripts/build-biohacks.mjs",
+    "check": "npm run locale:check && node scripts/build-biohacks.mjs --check && npm run lint && npm run typecheck && npm test",
     "db:generate": "drizzle-kit generate",
     "postinstall": "node scripts/report-install.mjs",
     "report:install": "node scripts/report-install.mjs",
@@ -54,7 +55,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.70.2",
+    "@cloudflare/vite-plugin": "1.72.4",
     "@cloudflare/workers-types": "5.20261127.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.11",
@@ -75,7 +76,7 @@
     "typescript": "6.0.3",
     "vinext": "1.4.7",
     "vite": "8.4.0",
-    "wrangler": "4.168.0"
+    "wrangler": "4.176.1"
   },
   "type": "module",
   "overrides": {
@@ -83,7 +84,7 @@
       "esbuild": "0.28.2"
     },
     "@typescript-eslint/typescript-estree@8.72.1": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.10"
     },
     "fflate": "0.7.5",
     "miniflare": {

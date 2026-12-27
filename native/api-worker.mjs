@@ -15,7 +15,7 @@ const appCookies = ['session', 'email_proof', 'oauth_proof'];
 const tokenHeader = name => 'X-KQ-' + name.replaceAll('_', '-');
 const exposedHeaders = appCookies.map(tokenHeader).join(', ');
 const webAuth = /^\/api\/auth\/(?:code|verify|logout|oauth\/(?:apple|google)\/(?:start|callback))$/;
-const appApi = /^\/api\/(?:session|account(?:\/export)?|assessments(?:\/[a-f0-9-]+(?:\/report)?)?|auth\/(?:code|verify|register|logout|native-complete|store-review))$/;
+const appApi = /^\/api\/(?:session|account(?:\/export)?|assessments(?:\/[a-f0-9-]+(?:\/report)?)?|biohacks\/article\/[a-z0-9-]+|auth\/(?:code|verify|register|logout|native-complete|store-review))$/;
 const assets = new Map([
   ['', ['text/html', deletionPage]],
   ['/privacy', ['text/html', privacyPage]],
