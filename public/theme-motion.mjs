@@ -29,5 +29,23 @@ export async function animateThemeElements(root,before,after,interrupted){
   const finished=Promise.allSettled(animations.map(a=>a.finished));await(interrupted?Promise.race([finished,interrupted]):finished);
  }finally{animations.forEach(a=>a.cancel());}
 }
-// Native colour interpolation is the quiet fallback when snapshot transitions are absent.
-export async function settleThemeElements(){return;}
+export function animateArtworkGloss(){
+ if(!window.CSS?.supports('mask-image','linear-gradient(black,black)'))return;
+ const stops=[];
+ for(const layer of document.querySelectorAll('.biohacks-art-gloss')){
+  const image=layer.previousElementSibling;
+  if(!image.complete||!image.naturalWidth||!visible(image)||typeof layer.animate!=='function')continue;
+  // Only mask loaded artwork so offscreen covers keep their lazy loading.
+  layer.style.maskImage=`url("${image.currentSrc}")`;
+  const reflection=layer.animate([
+   {backgroundPosition:'100% 50%',opacity:0},
+   {backgroundPosition:'76% 50%',opacity:.75,offset:.24},
+   {backgroundPosition:'30% 50%',opacity:.75,offset:.7},
+   {backgroundPosition:'0% 50%',opacity:0},
+  ],{duration:610,delay:Math.min(stops.length*22,88),easing:'cubic-bezier(.27,.58,.35,1)'});
+  const clear=()=>layer.style.removeProperty('mask-image');
+  reflection.onfinish=clear;
+  stops.push(()=>{reflection.cancel();clear();});
+ }
+ return ()=>stops.forEach(stop=>stop());
+}

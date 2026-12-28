@@ -66,6 +66,9 @@ export function statusMessage({loading,error}){return `${loading?'<span class="s
 export function pageSlice(items,page=0,size=8){const pages=Math.max(1,Math.ceil(items.length/size)),index=Math.max(0,Math.min(Number(page)||0,pages-1));return {items:items.slice(index*size,(index+1)*size),page:index,pages};}
 export function libraryPager(page,pages){return pages<2?'':`<nav class="compact-pager" aria-label="Saved records pages"><button class="text-btn" data-action="library-page" data-page="${page-1}" ${page===0?'disabled':''}>← Previous</button><span>${page+1} / ${pages}</span><button class="text-btn" data-action="library-page" data-page="${page+1}" ${page===pages-1?'disabled':''}>Next →</button></nav>`;}
 export const assessmentTitle=s=>systemAssessment(s.assessmentType)?.title||(s.assessmentType===HEART_ASSESSMENT?'Heart & Vascular':s.labSubmitted||Number.isFinite(s.value)?'Clinical PhenoAge':'Health & lifestyle');
+const reportTypeIcon=type=>systemAssessment(type)?.icon||(type===HEART_ASSESSMENT?'pulse':type==='labs'?'drop':'person');
+const reportIcon=entry=>reportTypeIcon(systemAssessment(entry.assessmentType)||entry.assessmentType===HEART_ASSESSMENT
+ ?entry.assessmentType:entry.labSubmitted||Number.isFinite(entry.value)?'labs':'profile');
 const removeLocalButton=(id='',iconOnly=false)=>`<button class="${iconOnly?'record-remove':'text-btn'}" type="button" data-action="remove-local" ${id?`data-id="${escapeHTML(id)}"`:''} ${iconOnly?'aria-label="Remove from this device" title="Remove from this device"':''}>${iconOnly?uiIcon('remove'):'Remove from this device'}</button>`;
 function recordStatus(s){
  if(systemAssessment(s.assessmentType))return escapeHTML(s.method||'Needs review');
@@ -81,7 +84,7 @@ function historyRows(history,reports=false,page=0){
   const reportOnly=system||entry.assessmentType===HEART_ASSESSMENT;
   const recordId=escapeHTML(entry.id);
   return `<article class="record-row${reports?' saved-report-row':''}">
-    <span class="record-icon">${uiIcon(reports?'report':system?.icon||(entry.labSubmitted||entry.value!==null?'drop':'pulse'))}</span>
+    <span class="record-icon">${uiIcon(reports?reportIcon(entry):system?.icon||(entry.labSubmitted||entry.value!==null?'drop':'pulse'))}</span>
     <div class="record-copy"><h3>${assessmentTitle(entry)}</h3><p>${escapeHTML(entry.labDate||new Date(entry.saved).toLocaleDateString('en-GB'))}${entry.sample?' · Sample':''}</p>
       ${reports?`<span class="saved-report-method">${recordStatus(entry)}</span>`:''}</div>
     ${reports?`<button type="button" class="text-link saved-report-action" data-action="offer-report" data-id="${recordId}"><span>Full report</span>${uiIcon('external')}</button>`
@@ -91,7 +94,12 @@ function historyRows(history,reports=false,page=0){
  });
  return `<div class="record-list">${rows.join('')}</div>${libraryPager(slice.page,slice.pages)}`;
 }
-export function renderRecordLibrary({history=[],reports=false,page=0}){return `<div class="wrap app-screen account-subscreen">${backButton('account-tab',reports?'Reports':'My assessments',reports?'reports':'history')}${screenHeading('YOUR PRIVATE LIBRARY',reports?'Saved reports':'Assessment history',`${history.length} dated ${history.length===1?'record':'records'}`)}${historyRows(history,reports,page)}${!reports?'<button class="text-link" data-action="account-tab" data-tab="progress">View progress over time ↗</button>':''}</div>`;}
+export function renderRecordLibrary({history=[],reports=false,page=0,credit=false}){
+ const back=credit?backButton('back-screen','Biohacks Plus'):backButton('account-tab',reports?'Reports':'My assessments',reports?'reports':'history');
+ const heading=credit?screenHeading('BIOHACKS PLUS','Choose a saved report','Use this month’s credit to unlock a full report.'):screenHeading('YOUR PRIVATE LIBRARY',reports?'Saved reports':'Assessment history',`${history.length} dated ${history.length===1?'record':'records'}`);
+ const rows=credit&&!history.length?'<p>No locked reports in your account yet. Save an assessment to use your report credit.</p>':historyRows(history,reports,page);
+ return `<div class="wrap app-screen account-subscreen">${back}${heading}${rows}${!reports?'<button class="text-link" data-action="account-tab" data-tab="progress">View progress over time ↗</button>':''}</div>`;
+}
 function recordSummary(history,reports=false){
  const noun=reports?'report':'assessment';
  return `<button class="record-summary" data-action="account-tab" data-tab="${reports?'report-history':'saved'}"><span class="record-icon">${uiIcon(reports?'report':'pulse')}</span><span><strong>${history.length} saved ${noun}${history.length===1?'':'s'}</strong></span>${uiIcon('arrow')}</button>`;
@@ -122,9 +130,9 @@ export function renderReportLibrary({profile,history=[],loading=false,error='',d
  const action=draft?'report':latest?'offer-report':'sample-report';
  const actionLabel=draft?'Open report':latest?'Full report':'Explore a sample';
  return `<div class="wrap app-screen reports-screen">${screenHeading('YOUR WORKSPACE','Reports')}
-  <button class="report-feature" data-action="${action}" ${latest?`data-id="${escapeHTML(latest.id)}"`:''} data-theme-part>${reportArtwork()}<span class="eyebrow">${label}</span><strong>${featured?assessmentTitle(featured):'Clinical PhenoAge'}</strong>${latest?.sample?'<span class="report-feature-caption">Sample</span>':''}<span class="report-feature-action">${actionLabel} ${uiIcon('arrow')}</span></button>
+  <button class="report-feature" data-action="${action}" ${latest?`data-id="${escapeHTML(latest.id)}"`:''} data-theme-part>${reportArtwork()}<span class="eyebrow">${label}</span><strong><span class="report-entry-icon">${uiIcon(featured?reportIcon(featured):'drop')}</span><span>${featured?assessmentTitle(featured):'Clinical PhenoAge'}</span></strong>${latest?.sample?'<span class="report-feature-caption">Sample</span>':''}<span class="report-feature-action">${actionLabel} ${uiIcon('arrow')}</span></button>
   ${featured?`<div class="assessment-controls">${removeLocalButton(latest?.id)}</div>`:''}
-  <section class="sample-reports" aria-label="Sample reports"><div class="section-caption"><h2>Explore sample reports</h2></div><div class="sample-report-grid">${[['labs','Clinical PhenoAge'],['heart-vascular','Heart & Vascular'],['metabolic','Metabolic'],['kidney','Kidney'],['fitness','Fitness'],['profile','Health & lifestyle']].map(([type,title])=>`<button class="sample-report-link" type="button" data-action="sample-report" data-type="${type}"><span>${title}</span>${uiIcon('forward')}</button>`).join('')}</div><p class="small muted">Free samples with fictional data.</p></section>
+  <section class="sample-reports" aria-label="Sample reports"><div class="section-caption"><h2>Explore sample reports</h2></div><div class="sample-report-grid">${[['labs','Clinical PhenoAge'],['heart-vascular','Heart & Vascular'],['metabolic','Metabolic'],['kidney','Kidney'],['fitness','Fitness'],['profile','Health & lifestyle']].map(([type,title])=>`<button class="sample-report-link" type="button" data-action="sample-report" data-type="${type}"><span class="report-entry-icon">${uiIcon(reportTypeIcon(type))}</span><span>${title}</span>${uiIcon('forward')}</button>`).join('')}</div><p class="small muted">Free samples with fictional data.</p></section>
   <section class="saved-records" aria-label="Saved reports">${statusMessage({loading,error})}${history.length?recordSummary(history,true):'<div class="section-caption"><h2>Saved reports</h2></div><div class="quiet-empty"><p>'+(pagesPreview?'Cloud history is available in the hosted app.':'Save an assessment to keep its dated report here.')+'</p></div>'}</section>
   ${pagesPreview?'<button class="account-nudge text-btn" data-action="pages-info">Cloud features ↗</button>':!profile?'<button class="account-nudge text-btn" data-action="signup">Sign in to access saved reports <span aria-hidden="true">↗</span></button>':''}
  </div>`;

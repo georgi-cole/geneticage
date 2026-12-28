@@ -47,8 +47,15 @@
     {
       "idx": 6,
       "version": "6",
-      "when": 1797259711781,
-      "tag": "0006_native-report-orders",
+      "when": 1798400476351,
+      "tag": "0006_biohacks-membership",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798471577843,
+      "tag": "0007_native-store-billing",
       "breakpoints": true
     }
   ]

@@ -55,7 +55,7 @@ export function renderOverviewPicker(choices,selected){
 }
 
 // One shared screen, with theme identity expressed in materials.
-export function renderThemeHome({age=45,sample=true,...presentation},{choices=[],selected,loadStatus='',loadingTitle,loadingSample=false}={}){
+export function renderThemeHome({age=45,sample=true,...presentation},{choices=[],selected,loadStatus='',loadingTitle,loadingSample=false,feature=''}={}){
  const {empty=false,profileOnly=false,withheld=false,hasProfile=false}=presentation;
  const welcome=empty&&!loadStatus;
  const switchable=choices.length>1;
@@ -72,6 +72,7 @@ export function renderThemeHome({age=45,sample=true,...presentation},{choices=[]
   ${screenHeading('YOUR HEALTH',profileOnly?'Your health, in context.':'Your age, in context.',subtitle)}
   ${instrument}
   <div class="overview-actions" data-theme-part><button class="btn" data-action="assessments">${welcome?'Start assessment':'New assessment'} ${uiIcon('arrow')}</button><button class="overview-method text-btn" data-action="method" aria-label="Understand the method"><span>The method</span>${uiIcon('external')}</button></div>
+  ${feature}
   <p class="overview-footnote">For adults 18+ · Saving is optional</p>
  </div>`;
 }

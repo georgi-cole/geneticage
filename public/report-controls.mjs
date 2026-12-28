@@ -32,16 +32,19 @@ function readinessMarkup(readiness,record,sample,recordId){
  </section>`;
 }
 
-export function reportOffer({assessment,price,sample,review,purchased,canPurchase,needsSave,test,native,needsSignIn,recordId='',readiness}) {
+export function reportOffer({assessment,price,sample,review,purchased,canPurchase,canRedeem,needsSave,test,native,needsSignIn,recordId='',readiness}) {
  const record=recordId?` data-id="${esc(recordId)}"`:'';
  const open=sample||review||purchased;
  const button=open?`<button class="btn" type="button" data-action="open-full-report"${record}>${sample?'Explore full sample':readiness?.limited?'Continue with available data':purchased?'Open full report':'Preview full report'} ${uiIcon('forward')}</button>`
+  :canRedeem?`<button class="btn" type="button" data-action="${needsSave?'save-for-credit':'redeem-report-credit'}"${record}>${needsSave?'Save to use report credit':'Use 1 report credit'} ${uiIcon('forward')}</button>`
   :canPurchase?`<button class="btn" type="button" data-action="${needsSave?'save-before-checkout':'purchase-checkout'}"${record}>${needsSave?'Save and review purchase':'Continue to secure payment'} ${uiIcon('forward')}</button>`
   :needsSignIn?`<button class="btn" type="button" data-action="signup">Sign in / create profile ${uiIcon('forward')}</button>`:'';
  const status=sample?'Free sample with fictional data.':purchased?'Unlocked for this saved report.':review?'Full report preview.'
+  :canRedeem?'Your Biohacks Plus credit unlocks this report at no extra charge.'
   :canPurchase?(test?'Stripe test checkout · no real charge':'Review the final total at checkout.'):'Purchases are coming soon.';
+ const separatePurchase=canRedeem&&canPurchase&&!open?`<button class="text-btn" type="button" data-action="${needsSave?'save-before-checkout':'purchase-checkout'}"${record}><span>Buy this report separately</span> <span data-no-translate>${esc(price)}</span></button>`:'';
  return `<div class="report-offer">
-  ${!native||price?`<div class="report-offer-price"><div><strong data-no-translate>${esc(price||'US$7.99')}</strong><span>One-time price per saved assessment</span></div><span class="record-icon">${uiIcon('report')}</span></div>`:''}
+  ${!native||price||canRedeem?`<div class="report-offer-price"><div>${canRedeem&&!open?'<strong>Biohacks Plus</strong><span>1 report credit available</span>':`<strong data-no-translate>${esc(price||'US$7.99')}</strong><span>One-time price per saved assessment</span>`}</div><span class="record-icon">${uiIcon('report')}</span></div>`:''}
   <p><strong>${esc(assessment)}</strong></p>
   ${readinessMarkup(readiness,record,sample,recordId)}
   <details class="report-answer-group report-offer-contents">
@@ -53,7 +56,7 @@ export function reportOffer({assessment,price,sample,review,purchased,canPurchas
    </ul>
   </details>
   <p>${status}</p>
-  <div class="report-offer-actions">${button}${recordId?`<button class="text-btn" type="button" data-action="open-report"${record}>View basic report ${uiIcon('forward')}</button>`
+  <div class="report-offer-actions">${button}${separatePurchase}${recordId?`<button class="text-btn" type="button" data-action="open-report"${record}>View basic report ${uiIcon('forward')}</button>`
     :'<button class="text-btn" type="button" data-action="close">Back to assessment</button>'}</div>
  </div>`;
 }
