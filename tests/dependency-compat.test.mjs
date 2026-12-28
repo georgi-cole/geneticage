@@ -10,14 +10,13 @@ const require=createRequire(import.meta.url);
 const loaderRequire=createRequire(require.resolve('@esbuild-kit/core-utils'));
 const parserRequire=createRequire(require.resolve('@typescript-eslint/typescript-estree'));
 
-test('scoped minimatch rejects over-limit expansion and preserves parser glob behavior',async()=>{
+test('scoped minimatch upgrade bounds pattern expansion and preserves parser glob behavior',async()=>{
  const {Minimatch,minimatch}=parserRequire('minimatch');
- assert.equal(parserRequire('minimatch/package.json').version,'11.0.10');
+ assert.equal(parserRequire('minimatch/package.json').version,'11.0.13');
  for(const fragment of ['**/../a/b','x/**/../a/b']){
-  assert.throws(
-   ()=>new Minimatch(Array(7).fill(fragment).join('/'),{optimizationLevel:2,braceExpandMax:64}),
-   {name:'RangeError',message:/too many patterns/},
-  );
+  assert.throws(()=>new Minimatch(Array(7).fill(fragment).join('/'),{optimizationLevel:2,braceExpandMax:64}),{
+   name:'RangeError',message:/too many patterns/,
+  });
  }
  for(const [file,pattern,options] of [
   ['.config.js','*.js',{dot:true}],['src/file.ts','src/*.{ts,tsx}',{}],

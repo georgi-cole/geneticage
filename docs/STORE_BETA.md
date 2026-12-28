@@ -1,6 +1,18 @@
 # GeneticAge store beta
 
-The iOS and Android builds bundle the assessment screens and report calculations. A connection is needed for sign-in, account storage, account export and deletion. Report PDFs are generated on the device and open in the system share sheet. The beta includes an automated Full report preview. Native purchases and live consultations are outside this build.
+The iOS and Android builds bundle the assessment screens and report calculations. A connection is needed for sign-in, account storage, account export and deletion. Report PDFs are generated on the device and open in the system share sheet. Signed-in accounts can open the beta report preview when `REPORT_REVIEW_MODE=true`. Native purchases can be enabled for the store release after product setup and sandbox testing.
+
+## Instant Full Report
+
+- Register `instant_full_report` as an Apple consumable and a Google Play one-time product with a buy option. Keep the download free. The app reads the localized product price from the device store. A verified purchase unlocks one saved Health & lifestyle or Clinical PhenoAge report. Sample and included reports remain available without purchase.
+- Apply `0007_native-store-billing.sql` to the store database. Set `NATIVE_REPORT_ORDER_STORAGE=true`. Configure the Worker secrets `APPLE_BILLING_ISSUER`, `APPLE_BILLING_KEY_ID`, `APPLE_BILLING_PRIVATE_KEY` and `GOOGLE_PLAY_BILLING_KEY` for the stores being tested. Use an App Store Connect in-app purchase key and the app-scoped Google Play billing service account JSON. Enable `NATIVE_REPORT_PURCHASES=true` for checkout. Keep storage enabled when pausing checkout to retain access to purchased reports.
+- Use Store review access for sandbox or Play license-tester transactions and use fictional data. Verify entitlement after purchase, cancellation and pending payment, interrupted delivery, repeat purchase for another assessment, sign-out and sign-in, PDF export, and refund. Verify that Play consumes the purchase and Apple finishes it after server delivery. Capture Apple's purchase review screenshot from the release candidate’s offer. Attach the first Apple purchase to the app version submission.
+
+## Biohacks Plus
+
+- Create the auto-renewing subscription `biohacks_plus_monthly` in both stores. In Google Play, use a monthly auto-renewing base plan with ID `monthly` and standard pricing. The app reads the localized price from the store. A paid period unlocks the full Biohacks library and includes one credit for an eligible saved report. A redeemed report stays unlocked after the subscription ends.
+- After applying the native store billing migration, set `NATIVE_BIOHACKS_STORAGE=true` and enable `NATIVE_BIOHACKS_PURCHASES=true` for checkout. Keep both purchase flags off until the corresponding catalog and credentials are ready. For internal testing set `NATIVE_BILLING_SANDBOX_ONLY=true` and `REPORT_REVIEW_MODE=false`. Use a Store review account and a Play license tester or Apple sandbox tester. The app verifies the receipt on the server before showing paid access.
+- Test monthly renewal, pending and canceled purchases, expiration, restoration, and switching GeneticAge accounts. Confirm a renewed period issues one new credit, the same credit cannot be used twice, and managing a subscription opens the store that billed it. Leave live checkout off until these tests pass.
 
 ## Build and sign
 

@@ -93,6 +93,24 @@ export const reportOrders = sqliteTable("report_orders", {
   uniqueIndex("report_orders_active").on(table.userId, table.assessmentId, table.liveMode).where(sql`${table.status} IN ('creating','open','processing','paid')`),
 ]);
 
+export const nativeReportOrders = sqliteTable("native_report_orders", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => profiles.userId, { onDelete: "cascade" }),
+  assessmentId: text("assessment_id").notNull().references(() => assessments.id, { onDelete: "cascade" }),
+  platform: text("platform", { enum: ["ios", "android"] }).notNull(),
+  status: text("status", { enum: ["pending", "paid", "refunded"] }).notNull(),
+  createdAt: text("created_at").notNull(),
+  paidAt: text("paid_at"),
+  checkedAt: text("checked_at"),
+  storeReference: text("store_reference"),
+  receipt: text("receipt"),
+  testMode: integer("test_mode").notNull().default(0),
+}, table => [
+  uniqueIndex("native_reports_reference").on(table.platform, table.storeReference),
+  uniqueIndex("native_reports_active").on(table.userId, table.assessmentId).where(sql`${table.status} IN ('pending','paid')`),
+  index("native_reports_reconcile").on(table.status, table.checkedAt),
+]);
+
 export const biohacksSubscriptions = sqliteTable("biohacks_subscriptions", {
   id: text("id").primaryKey(),
   userId: text("user_id").notNull().references(() => profiles.userId, { onDelete: "cascade" }),
@@ -120,4 +138,32 @@ export const biohacksReportCredits = sqliteTable("biohacks_report_credits", {
 }, table => [
   uniqueIndex("biohacks_credits_period").on(table.userId, table.liveMode, table.periodStart),
   uniqueIndex("biohacks_credits_assessment").on(table.userId, table.liveMode, table.assessmentId),
+]);
+
+export const nativeBiohacksSubscriptions = sqliteTable("native_biohacks_subscriptions", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().unique().references(() => profiles.userId, { onDelete: "cascade" }),
+  platform: text("platform", { enum: ["ios", "android"] }),
+  storeReference: text("store_reference"),
+  receipt: text("receipt"),
+  status: text("status", { enum: ["new", "active", "inactive"] }).notNull().default("new"),
+  periodId: text("period_id"),
+  periodEnd: integer("period_end"),
+  renewing: integer("renewing").notNull().default(0),
+  testMode: integer("test_mode").notNull().default(0),
+  checkedAt: integer("checked_at").notNull().default(0),
+  verifyVersion: integer("verify_version").notNull().default(0),
+}, table => [
+  uniqueIndex("native_biohacks_reference").on(table.platform, table.storeReference),
+  index("native_biohacks_reconcile").on(table.status, table.checkedAt),
+]);
+
+export const nativeBiohacksReportCredits = sqliteTable("native_biohacks_report_credits", {
+  userId: text("user_id").notNull().references(() => profiles.userId, { onDelete: "cascade" }),
+  assessmentId: text("assessment_id").references(() => assessments.id, { onDelete: "set null" }),
+  platform: text("platform", { enum: ["ios", "android"] }).notNull(),
+  periodId: text("period_id").notNull(),
+}, table => [
+  uniqueIndex("native_biohacks_credits_period").on(table.userId, table.platform, table.periodId),
+  uniqueIndex("native_biohacks_credits_assessment").on(table.userId, table.assessmentId),
 ]);

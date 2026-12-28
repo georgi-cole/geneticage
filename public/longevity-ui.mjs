@@ -119,7 +119,7 @@ function catalogue(section, subscribed) {
 
 const price = locale => new Intl.NumberFormat(locale, {style: 'currency', currency: BIOHACKS_CURRENCY.toUpperCase()}).format(BIOHACKS_AMOUNT / 100);
 
-export function renderMembership({topic, subscribed, pending, canManage, canCheckout, signedIn, native, preview, test, creditAvailable, message}) {
+export function renderMembership({topic, subscribed, pending, canManage, canCheckout, signedIn, native, nativePrice, canRestore, preview, test, creditAvailable, message}) {
   const article = longevityArticle(topic);
   return `<div class="wrap app-screen longevity-screen biohacks-membership">
     <header class="biohacks-takeaway${article ? ' biohacks-takeaway-illustrated' : ''}">
@@ -127,7 +127,7 @@ export function renderMembership({topic, subscribed, pending, canManage, canChec
         <div class="biohacks-study">${uiIcon(subscribed ? 'check' : 'lock')}${subscribed ? '<span>Active subscription</span>' : ''}</div>
         <h1>Biohacks Plus</h1>
         ${article ? `<p>${articleText(article, 'title')}</p>` : ''}
-        <div class="biohacks-price"><strong>${localized({en: price('en-IE'), bg: price('bg-BG')})}</strong><span> / month</span></div>
+        ${!native||nativePrice ? `<div class="biohacks-price"><strong>${native?esc(nativePrice):localized({en: price('en-IE'), bg: price('bg-BG')})}</strong><span> / month</span></div>` : ''}
       </div>
       ${article ? studyArtwork(article) : ''}
     </header>
@@ -149,7 +149,7 @@ export function renderMembership({topic, subscribed, pending, canManage, canChec
         ${!subscribed && canCheckout && !canManage ? `<button class="btn" type="button" data-action="${signedIn ? 'membership-checkout' : 'membership-signin'}">${signedIn ? pending ? 'Continue subscription checkout' : 'Subscribe monthly' : 'Sign in to subscribe'}</button>` : ''}
         ${native && !signedIn ? '<button class="btn secondary" type="button" data-action="membership-signin">Sign in to access your subscription</button>' : ''}
         ${canManage ? '<button class="btn secondary" type="button" data-action="membership-manage">Manage subscription</button>' : ''}
-        ${signedIn && !native && (subscribed || canCheckout || pending || canManage) ? '<button class="text-btn" type="button" data-action="membership-refresh">Check subscription status</button>' : ''}
+        ${signedIn && (native ? canRestore || canManage : subscribed || canCheckout || pending || canManage) ? '<button class="text-btn" type="button" data-action="membership-refresh">Check subscription status</button>' : ''}
       </div>
     </section>
   </div>`;

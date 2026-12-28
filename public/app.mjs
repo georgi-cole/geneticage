@@ -3,6 +3,8 @@ import {clinicalForDisplay} from './lab-safety.mjs';
 import {initializeAppearance} from './theme.mjs';
 import {PAGES_PREVIEW,NATIVE_APP,HOSTED_APP_URL} from './hosting-mode.mjs';
 import {accountFetch,accountOrigin,forgetNativeAccount,listenForProviderReturn,openProvider,shareNativeExport} from './native-account.mjs';
+import {listenForNativeReports,nativeReportProduct,purchaseNativeReport,recoverNativeReports,reportStorePlatform} from './native-report-purchases.mjs';
+import {listenForNativeMembership,nativeMembershipProduct,openNativeSubscriptionManagement,purchaseNativeMembership,restoreNativeMembership} from './native-biohacks-purchases.mjs';
 import {decorateDirectionalSymbols} from './icons.mjs';
 import {clearContactFeedback,validateContactPage,showContactPage,advanceContactPage} from './consultation-feedback.mjs';
 import {renderThemeHome,renderOverviewPicker,overviewChoices,overviewPresentation} from './theme-home.mjs';
@@ -83,7 +85,7 @@ initializeLabFeedback({getState:()=>state});
 const today=()=>new Date().toLocaleDateString('en-CA');
 const memberArticles=new Map();
 const activeMember=()=>Boolean(account()&&auth.membership?.active&&auth.membership.periodEnd>Date.now()/1000);
-async function api(path,method='GET',data){if(PAGES_PREVIEW)throw new Error('Cloud services are unavailable in the GitHub Pages preview.');const csrf=auth.csrf;const response=await accountFetch(path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(10000),headers:method==='GET'?{}:{'Content-Type':'application/json','X-KQ-CSRF':csrf||''},...(data===undefined?{}:{body:JSON.stringify(data)})});let result;try{result=await response.json();}catch{throw new Error('Account storage could not be reached. Please try again.');}if(!response.ok){if(response.status===401&&auth.csrf===csrf){auth.authenticated=false;auth.profile=null;auth.history=[];auth.purchases=[];auth.reportReview=false;auth.membership=null;memberArticles.clear();overviewSnapshots.clear();}throw Object.assign(new Error(result.error||'Your request could not be completed.'),{status:response.status});}return result;}
+async function api(path,method='GET',data){if(PAGES_PREVIEW)throw new Error('Cloud services are unavailable in the GitHub Pages preview.');const csrf=auth.csrf;const timeout=/^store-(?:report|membership)\/(?:complete|refresh)$/.test(path)?35000:10000;const response=await accountFetch(path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(timeout),headers:method==='GET'?{}:{'Content-Type':'application/json','X-KQ-CSRF':csrf||''},...(data===undefined?{}:{body:JSON.stringify(data)})});let result;try{result=await response.json();}catch{throw new Error('Account storage could not be reached. Please try again.');}if(!response.ok){if(response.status===401&&auth.csrf===csrf){auth.authenticated=false;auth.profile=null;auth.history=[];auth.purchases=[];auth.reportReview=false;auth.membership=null;auth.storePurchases=null;auth.storeMembership=null;auth.storeMembershipOffer=null;memberArticles.clear();overviewSnapshots.clear();}throw Object.assign(new Error(result.error||'Your request could not be completed.'),{status:response.status});}return result;}
 let accountRefresh=null;
 async function refreshAccount(){
  if(PAGES_PREVIEW){auth.loading=false;auth.authenticated=false;auth.profile=null;auth.history=[];auth.purchases=[];auth.error='';auth.reportReview=true;nav();return;}
@@ -98,13 +100,16 @@ async function refreshAccount(){
    auth.reviewAccess=!!session?.reviewAccess;
    auth.emailSignIn=!!session?.emailSignIn;
    auth.membership=null;auth.membershipCheckout=!!session?.membershipCheckout;memberArticles.clear();
+   auth.storePurchases=null;auth.storeMembership=null;auth.storeMembershipOffer=null;
    auth.authenticated=false;auth.profile=null;auth.history=[];auth.purchases=[];auth.csrf=null;auth.reportReview=false;auth.payments=session?.payments;overviewSnapshots.clear();return;
   }
   const session=await response.json();if(!response.ok)throw new Error(session.error||'Account storage is unavailable.');
   if(auth.csrf!==session.csrf||!session.membership?.active)memberArticles.clear();
-  if(auth.csrf!==session.csrf){auth.history=[];auth.purchases=[];overviewSnapshots.clear();}
+  if(auth.csrf!==session.csrf){auth.history=[];auth.purchases=[];auth.storeMembershipOffer=null;overviewSnapshots.clear();}
   auth.membership=session.membership;auth.membershipCheckout=!!session.membershipCheckout;
-  auth.authenticated=true;auth.csrf=session.csrf;auth.reportReview=!!session.reportReview;auth.payments=session.payments;auth.profile=session.profile;auth.providers=session.providers||[];
+  auth.storeMembership=session.storeMembership;
+  if(!auth.storeMembership?.[reportStorePlatform()])auth.storeMembershipOffer=null;
+  auth.authenticated=true;auth.csrf=session.csrf;auth.reportReview=!!session.reportReview;auth.payments=session.payments;auth.storePurchases=session.storePurchases;auth.profile=session.profile;auth.providers=session.providers||[];
   if(session.profile){const [history,purchases]=await Promise.allSettled([api('assessments'),NATIVE_APP?Promise.resolve({purchases:[]}):api('purchases')]);
    if(history.status==='fulfilled'){
     auth.history=history.value.assessments.filter(record=>!hiddenRecords.has(record.id));
@@ -113,6 +118,8 @@ async function refreshAccount(){
    }else auth.collectionsError='Saved assessments could not refresh. Please retry.';
    if(purchases.status==='fulfilled')auth.purchases=purchases.value.purchases;else auth.purchaseError='Purchase status could not refresh. Please retry.';
   }else{auth.history=[];auth.purchases=[];}
+  if(session.profile&&session.storePurchases?.[reportStorePlatform()])void recoverNativeReports(api).then(delivered=>{if(delivered)void refreshAccount();}).catch(()=>{});
+  if(state.view==='membership')void loadMembershipOffer();
  }catch(error){auth.error=error.name==='TimeoutError'?'The account connection took too long. Your current assessment is safe on this screen.':error.message;}
  finally{auth.loading=false;nav();if(state.view==='home'){renderOverview();void hydrateOverview();}else if(['longevity','membership'].includes(state.view))render();}})().finally(()=>{accountRefresh=null;});
  return accountRefresh;
@@ -163,6 +170,7 @@ function goto(view,scrollTop=0,{track=true,...options}={}){
  $('#main').focus({preventScroll:true});
  if(track)navigationHistory.visit(options);
  if(view==='home')void hydrateOverview();
+ if(view==='membership')void loadMembershipOffer();
 }
 function gotoRoot(view,options){returnTrail.length=0;goto(view,0,options);}
 function showMembership(opener, topic) {
@@ -171,11 +179,20 @@ function showMembership(opener, topic) {
  state.membershipMessage='';
  goto('membership');
 }
+async function loadMembershipOffer(){
+ const owner=auth.csrf;
+ if(!NATIVE_APP||!account()||!auth.storeMembership?.[reportStorePlatform()])return;
+ const product=await nativeMembershipProduct(auth.storeMembership);
+ if(owner!==auth.csrf||!account())return;
+ auth.storeMembershipOffer=product;
+ if(state.view==='membership')render();
+}
 function membershipScreen(){
  return renderMembership({
   topic:state.membershipTopic, subscribed:activeMember(), pending:auth.membership?.pending,
-  creditAvailable:!NATIVE_APP&&auth.membership?.creditAvailable, signedIn:!!account(), canManage:!NATIVE_APP&&auth.membership?.canManage,
-  canCheckout:!NATIVE_APP&&!PAGES_PREVIEW&&auth.membershipCheckout, test:auth.payments?.mode==='test',
+  creditAvailable:auth.membership?.creditAvailable, signedIn:!!account(), canManage:auth.membership?.canManage,
+  canCheckout:NATIVE_APP?!!auth.storeMembershipOffer:!PAGES_PREVIEW&&auth.membershipCheckout, test:!NATIVE_APP&&auth.payments?.mode==='test',
+  canRestore:!!auth.storeMembership?.[reportStorePlatform()], nativePrice:auth.storeMembershipOffer?.priceString,
   preview:PAGES_PREVIEW,native:NATIVE_APP,message:state.membershipMessage,
  });
 }
@@ -442,7 +459,7 @@ function result(){
 function hasContext(){return state.answers.illness==='Yes'||['conditions','medicines','context'].some(k=>state.answers[k]?.some(x=>!['None','Not sure','Prefer not to say'].includes(x)));}
 
 function pagesInfo(){modal('This preview is offline for accounts',`<p>Account creation needs the hosted app. You can use assessments in this preview, and your entries stay on this page.</p><a class="btn" href="${HOSTED_APP_URL}" target="_blank" rel="noopener noreferrer">Open hosted app ↗</a>`);}
-function betaReportAccess(){return NATIVE_APP||PAGES_PREVIEW||auth.authenticated&&auth.reportReview;}
+function betaReportAccess(){return PAGES_PREVIEW||auth.authenticated&&auth.reportReview;}
 function fullReportAvailable(draft=state){
  return draft.sample===true||betaReportAccess()||independentAssessment(draft)||!!(account()&&draft.savedReport?.full);
 }
@@ -456,7 +473,9 @@ function report(){
  return renderAssessmentReport({state:reportState,clinical:clinical(),...options,reviewing:betaReportAccess(),ageComparison,consultations:!NATIVE_APP});
 }
 function webReportCheckout(){return !NATIVE_APP&&!PAGES_PREVIEW&&!!auth.payments?.enabled;}
+function nativeReportCheckout(){return NATIVE_APP&&!!auth.storePurchases?.[reportStorePlatform()];}
 const offeredProfiles=new WeakMap();
+const offeredStoreProducts=new WeakMap();
 let offerRequest=0;
 function savedProfileRecord(){
  const records=auth.history.filter(record=>!record.sample&&record.hasProfile);
@@ -486,15 +505,17 @@ async function checkout(id,opener){
  if(!record||(!id&&!state.assessment))return;
  const assessment=id?(await api('assessments/'+id+'?snapshot=1')).assessment:draft;
  const profile=await profileForReport(assessment);
+ const product=nativeReportCheckout()&&!record.sample&&!record.unlocked&&!independentAssessment(record)?await nativeReportProduct(auth.storePurchases):null;
  if(request!==offerRequest||state!==draft||navigationHistory.position!==entry||session!==auth.csrf
   ||opener&&!opener.isConnected||id&&hiddenRecords.has(id))return;
  modal('Full report',reportOffer({
-  assessment:assessmentTitle(record),price:auth.payments?.label,sample:record.sample,review:betaReportAccess(),
-  purchased:!!(record.unlocked||record.access?.purchased||record.savedReport?.full),canPurchase:webReportCheckout(),
-  canRedeem:!NATIVE_APP&&!record.sample&&activeMember()&&auth.membership.creditAvailable,
+  assessment:assessmentTitle(record),price:NATIVE_APP?product?.priceString:auth.payments?.label,sample:record.sample,review:betaReportAccess(),
+  purchased:!!(record.unlocked||record.access?.purchased||record.savedReport?.full),canPurchase:webReportCheckout()||!!product,native:NATIVE_APP,needsSignIn:NATIVE_APP&&!account(),
+  canRedeem:!record.sample&&activeMember()&&auth.membership.creditAvailable,
   needsSave:!record.saved,test:auth.payments?.mode==='test',recordId:id||'',readiness:reportReadiness(assessment,profile),
  }));
  offeredProfiles.set($('.report-offer'),profile);
+ if(product)offeredStoreProducts.set($('.report-offer'),product);
 }
 function savedDraft(s,report,goal=s.labSubmitted?'labs':assessmentType(s)){
  const draft={...freshAssessment(goal),...s,labReferenceMode:s.labReferenceMode||'lab-only',labReferenceVersion:s.labReferenceVersion||null,labReferenceGroup:s.labReferenceGroup||'unspecified',profileCompleted:!Object.keys(profileMeasurementErrors(s.answers)).length,saveId:s.id,savedReport:report,assessment:true,labValid:true,consent:true};
@@ -588,7 +609,7 @@ function clearAccountState(){
  forgetNativeAccount();
  memberArticles.clear();
  signIn={};
- auth={...auth,authenticated:false,csrf:null,profile:null,history:[],purchases:[],reportReview:false,membership:null,payments:{enabled:false,label:'US$7.99'}};
+ auth={...auth,authenticated:false,csrf:null,profile:null,history:[],purchases:[],reportReview:false,membership:null,storePurchases:null,storeMembership:null,storeMembershipOffer:null,payments:{enabled:false,label:'US$7.99'}};
  overviewType='';overviewSnapshots.clear();
  draftBackup=null;parkedAssessments.clear();returnTrail.length=0;navigationHistory.clear();state=freshAssessment();
 }
@@ -1135,19 +1156,40 @@ document.addEventListener('click',async e=>{
  if(act==='membership-reports'){
   rememberReturn(b);state.accountTab='membership-reports';state.libraryPage=0;goto('account');return;
  }
- if(act==='membership-refresh'&&!NATIVE_APP&&account()){
+ if(act==='membership-refresh'&&account()){
   await action(b,async()=>{
-   auth.membership=(await api('biohacks/refresh','POST',{})).membership;
+   const owner=auth.csrf;
+   const membership=NATIVE_APP?await restoreNativeMembership(api):(await api('biohacks/refresh','POST',{})).membership;
+   if(owner!==auth.csrf)return;
+   auth.membership=membership;
    if(!activeMember())memberArticles.clear();
    if(state.view==='membership'){state.membershipMessage=activeMember()?'Your subscription is active.':'No active subscription yet.';render();}
+  });
+  return;
+ }
+ if(act==='membership-checkout'&&NATIVE_APP&&account()&&auth.storeMembershipOffer){
+  await action(b,async()=>{
+   const owner=auth.csrf;
+   const product=await nativeMembershipProduct(auth.storeMembership);
+   if(!product)throw new Error('The store price is unavailable. Reopen this offer to try again.');
+   if(owner!==auth.csrf)return;
+   if(product.priceString!==auth.storeMembershipOffer?.priceString){auth.storeMembershipOffer=product;if(state.view==='membership')render();return;}
+   const result=await purchaseNativeMembership(api,product);
+   if(owner!==auth.csrf||result.cancelled)return;
+   if(result.membership)auth.membership=result.membership;
+   state.membershipMessage=activeMember()?'Your subscription is active.':'Confirmation is pending. Check subscription status in a moment.';
+   if(state.view==='membership')render();
   });
   return;
  }
  if(act==='membership-checkout'&&!NATIVE_APP&&account()&&auth.membershipCheckout){
   await action(b,async()=>goToStripe((await api('biohacks/checkout','POST',{confirm:true})).url,'checkout.stripe.com'));return;
  }
- if(act==='membership-manage'&&!NATIVE_APP&&account()){
-  await action(b,async()=>goToStripe((await api('biohacks/manage','POST',{})).url,'billing.stripe.com'));return;
+ if(act==='membership-manage'&&account()){
+  await action(b,async()=>{
+   if(NATIVE_APP)await openNativeSubscriptionManagement(auth.membership?.platform);
+   else goToStripe((await api('biohacks/manage','POST',{})).url,'billing.stripe.com');
+  });return;
  }
  if(act==='longevity-home'){
   state.longevityId=undefined;
@@ -1435,7 +1477,7 @@ document.addEventListener('click',async e=>{
   });
   return;
  }
- if(act==='save-before-checkout'&&webReportCheckout()||act==='save-for-credit'&&activeMember()&&auth.membership.creditAvailable){
+ if(act==='save-before-checkout'&&(webReportCheckout()||nativeReportCheckout())||act==='save-for-credit'&&activeMember()&&auth.membership.creditAvailable){
   if(!account()){state.pendingSave=true;signup();return;}
   await action(b,async()=>{
    const draft=state;
@@ -1444,7 +1486,7 @@ document.addEventListener('click',async e=>{
   });
   return;
  }
- if(act==='redeem-report-credit'&&!NATIVE_APP&&activeMember()){
+ if(act==='redeem-report-credit'&&activeMember()){
   const id=b.dataset.id||state.saveId;
   if(!id)return;
   const profile=offeredProfiles.get(b.closest('.report-offer'));
@@ -1460,11 +1502,20 @@ document.addEventListener('click',async e=>{
   });
   return;
  }
- if(act==='purchase-checkout'&&webReportCheckout()){
+ if(act==='purchase-checkout'&&(webReportCheckout()||nativeReportCheckout())){
   const id=b.dataset.id||state.saveId;
   if(!id||!account())return;
   const profile=offeredProfiles.get(b.closest('.report-offer'));
   await action(b,async()=>{
+   if(NATIVE_APP){
+    const product=offeredStoreProducts.get(b.closest('.report-offer'));
+    if(!product)throw new Error('The store price is unavailable. Reopen this offer to try again.');
+    const result=await purchaseNativeReport(api,id,product);
+    if(result.cancelled)return;
+    if(result.pending){modal('Payment pending','<p>Open Reports after the store completes your payment.</p><button class="btn" data-action="close">Close</button>');return;}
+    if(result.purchased){await refreshAccount();close();await openSaved(id,'report',returnPoint(b,{restore:'saved'}),{full:true,profile});}
+    return;
+   }
    const result=await api('payments/checkout','POST',{assessmentId:id,confirm:true});
    if(result.purchased){close();await openSaved(id,'report',returnPoint(b,{restore:'saved'}),{full:true,profile});return;}
    const url=new URL(result.url);
@@ -1727,6 +1778,11 @@ async function finishProviderSignIn({ticket,verifier}){
  }catch{signIn={message:'Sign-in could not be completed. Please try again.'};signup();}
 }
 listenForProviderReturn(finishProviderSignIn);
+if(NATIVE_APP){
+ listenForNativeReports((...args)=>{if(!nativeReportCheckout()||!account())throw new Error('Sign in to verify your purchase.');return api(...args);},()=>{void refreshAccount();});
+ listenForNativeMembership((...args)=>{if(!auth.storeMembership?.[reportStorePlatform()]||!account())throw new Error('Sign in to verify your purchase.');return api(...args);},()=>{void refreshAccount();});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&account()&&(nativeReportCheckout()||auth.storeMembership||auth.membership?.canManage))void refreshAccount();});
+}
 initializeAppearance();
 render();
 navigationHistory.visit({replace:true});

@@ -20,9 +20,12 @@
     <p>When you create an account, KoleQuant stores your nickname, account identifier, sign-in information, adult confirmation and storage consent. If you sign in by email, KoleQuant stores the address and Resend delivers your one-time code. Apple and Google handle their own sign-in. KoleQuant stores a protected identifier for each provider account. It stores an encrypted Apple refresh token so that it can revoke Apple access when you delete your account. The sign-in providers receive no health entries.</p>
     <p>Cloudflare hosts the account service and database. The service uses short-lived session, sign-in and rate-limit records to secure access and prevent abuse. The app keeps its session credential in memory and saves language and theme preferences on the device.</p>
 
+    <h2>Optional report purchases</h2>
+    <p>Apple or Google processes purchases made through the app store. KoleQuant uses an opaque purchase reference to verify that the store completed the payment and unlock the corresponding saved report. The verification request contains no answers, measurements or health results. KoleQuant stores the purchase status and references for account access, payment recovery and refund verification. Apple and Google hold their own billing and receipt records.</p>
+
     <h2>Export, retention and deletion</h2>
     <p>KoleQuant keeps account details and saved assessments while you keep your account. Sign-in codes and verification records expire within minutes. Session records expire within 30 days of sign-in. You can export your information or delete your account from Account → Manage saved data in the app.</p>
-    <p>Deleting your account removes the live profile, sign-in records, active sessions, saved assessments and reports. Deleted records can remain in Cloudflare’s recovery backups for up to 30 days. Copies you exported remain wherever you saved or shared them. You can also request deletion from this website after uninstalling the app. <a href="/delete-account/">Delete your GeneticAge account</a>.</p>
+    <p>Deleting your account removes the live profile, sign-in records, active sessions, saved assessments, reports and related purchase records held by KoleQuant. Deleted records can remain in Cloudflare's recovery backups for up to 30 days. Copies you exported remain wherever you saved or shared them. You can also request deletion from this website after uninstalling the app. <a href="/delete-account/">Delete your GeneticAge account</a>.</p>
 
     <h2>Contact KoleQuant</h2>
     <p>For a privacy or data request, email KoleQuant. Include your sign-in method and avoid sending health entries, passwords or codes. <a href="mailto:support@kolequant.xyz">support@kolequant.xyz</a>.</p>

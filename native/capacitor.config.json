@@ -4,6 +4,11 @@
   "webDir": "../dist-native",
   "backgroundColor": "#09090b",
   "loggingBehavior": "none",
+  "plugins": {
+    "NativePurchases": {
+      "autoFinishTransactions": false
+    }
+  },
   "ios": {
     "zoomEnabled": false
   }

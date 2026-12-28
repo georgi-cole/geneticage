@@ -84,7 +84,7 @@
       "esbuild": "0.28.2"
     },
     "@typescript-eslint/typescript-estree@8.72.1": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.13"
     },
     "fflate": "0.7.5",
     "miniflare": {
