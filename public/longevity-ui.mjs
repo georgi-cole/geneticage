@@ -3,20 +3,38 @@ import {articles, defaultLongevityCategory, longevityCategories, sources} from '
 import {BIOHACKS_AMOUNT, BIOHACKS_CURRENCY} from './longevity/plan.mjs';
 import {newsStory, renderNewsFeed, renderNewsStory} from './news-ui.mjs';
 
-const lifestyleOrder = new Map([
-  'zoster-vaccine',
-  'exercise-lactate-brain',
-  'bedroom-light-heart',
-  'gum-health',
-  'hearing-in-noise',
-  'saline-nasal-spray',
-  'sauna-heart',
-  'cycling-immune-aging',
-  'caffeine-and-sleep',
-  'daily-sunscreen',
-  'actual-sleep-duration',
-  'combined-aerobic-strength',
-].map((id, index) => [id, index]));
+const catalogueOrder = {
+  food: [
+    'mustard-cooked-broccoli',
+    'late-meal-melatonin-gene',
+    'broccoli-air-pollution',
+    'vegetables-protein-first',
+    'potassium-salt',
+    'ultra-processed-foods',
+    'fermented-foods',
+    'blueberries-arteries',
+    'beetroot-pressure',
+    'plant-variety',
+    'earlier-dinner',
+    'meals-around-training',
+    'beans-ldl',
+    'olive-oil-heart',
+  ],
+  lifestyle: [
+    'zoster-vaccine',
+    'exercise-lactate-brain',
+    'bedroom-light-heart',
+    'gum-health',
+    'hearing-in-noise',
+    'saline-nasal-spray',
+    'sauna-heart',
+    'cycling-immune-aging',
+    'caffeine-and-sleep',
+    'daily-sunscreen',
+    'actual-sleep-duration',
+    'combined-aerobic-strength',
+  ],
+};
 
 const topics = {
   movement: ['fitness', 'copper'],
@@ -99,8 +117,10 @@ export function reportLongevityLink(goal) {
 function catalogue(section, subscribed) {
   const category = Object.hasOwn(longevityCategories, section) ? section : defaultLongevityCategory;
   const items = articles.filter(article => article.category === category);
-  if (category === 'lifestyle') {
-    const rank = article => lifestyleOrder.get(article.id) ?? lifestyleOrder.size;
+  const order = catalogueOrder[category];
+  if (order) {
+    const ranks = new Map(order.map((id, index) => [id, index]));
+    const rank = article => ranks.get(article.id) ?? order.length;
     items.sort((first, second) => rank(first) - rank(second));
   }
   return `<div id="biohacks-pane" class="biohacks-library-pane">

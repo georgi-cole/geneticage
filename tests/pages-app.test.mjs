@@ -109,13 +109,13 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.equal(document.activeElement.dataset.id,'vitamin-c');
  await click('.biohacks-switch [data-section="food"]');
  assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),[
-  'fermented-foods','earlier-dinner','potassium-salt','plant-variety','ultra-processed-foods',
-  'beans-ldl','olive-oil-heart','beetroot-pressure','blueberries-arteries','broccoli-air-pollution',
-  'vegetables-protein-first','meals-around-training',
-  'mustard-cooked-broccoli','late-meal-melatonin-gene',
+  'mustard-cooked-broccoli','late-meal-melatonin-gene','broccoli-air-pollution','vegetables-protein-first',
+  'potassium-salt','ultra-processed-foods','fermented-foods','blueberries-arteries',
+  'beetroot-pressure','plant-variety','earlier-dinner','meals-around-training',
+  'beans-ldl','olive-oil-heart',
  ]);
  assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,11);
- await click('.biohacks-story');
+ await click('.biohacks-story[data-id="fermented-foods"]');
  assert.match($('.biohacks-takeaway h1').textContent,/19 inflammation markers/);
  assert.match($('.biohacks-action:last-of-type').textContent,/live-culture yogurt/);
  await click('.biohacks-evidence summary');
