@@ -56,7 +56,10 @@ test('Pages runs the actual app without a backend, fake account or stored health
  }
  const overviewStory=$('.overview-news-card').dataset.id;
  assert.equal($('.home-workspace .longevity-feature'),null);
- assert.ok($('.overview-welcome [data-action="assessments"]'));
+ const assessmentButton=$('.overview-orbit-action[data-action="assessments"]');
+ assert.ok(assessmentButton);
+ assert.equal($('.overview-welcome').nextElementSibling,assessmentButton);
+ assert.equal(assessmentButton.nextElementSibling,$('.overview-news'));
  await click('.overview-news-card');
  assert.ok($('.news-reader h1'));
  await click('.news-reader-screen .task-back');

@@ -24,6 +24,8 @@ footer {display:none}
 .home-workspace {max-width:780px;gap:16px}
 .longevity-screen {
  max-width:940px;gap:clamp(15px,2.5vw,25px);padding-bottom:34px;
+}
+:is(.longevity-screen,.overview-news) {
  --biohacks-art-glow:#77434e;--biohacks-art-base:#302027;--biohacks-art-rim:#ffc49c38;
  --biohacks-art-light:#ffad8354;--biohacks-art-reflect:#e2908152;--biohacks-art-contact:#17070cd9;--biohacks-art-cast:#13080e80;
  --biohacks-art-filter:saturate(1.08) contrast(1.04) drop-shadow(2px 3px 4px #15050950);
@@ -32,13 +34,13 @@ footer {display:none}
  --biohacks-cover-border:color-mix(in srgb,var(--accent) 30%,var(--line));
  --biohacks-cover-shadow:inset 0 1px 0 var(--biohacks-art-rim),0 8px 20px -12px color-mix(in srgb,var(--accent) 55%,transparent);
 }
-:root[data-theme=black-metal] .longevity-screen {
+:root[data-theme=black-metal] :is(.longevity-screen,.overview-news) {
  --biohacks-art-glow:#515b6a;--biohacks-art-base:#262a31;--biohacks-art-rim:#e1e9fa46;
  --biohacks-art-light:#d6e8ff48;--biohacks-art-reflect:#9eafc94c;--biohacks-art-contact:#05070ad9;--biohacks-art-cast:#090e166c;
  --biohacks-art-filter:saturate(.88) contrast(1.04) drop-shadow(2px 3px 4px #03050955);
  --biohacks-gloss-edge:#a6bad660;--biohacks-gloss-crest:#f6faffc2;
 }
-:root[data-theme=bionic] .longevity-screen {
+:root[data-theme=bionic] :is(.longevity-screen,.overview-news) {
  --biohacks-art-glow:#f8fdff;--biohacks-art-base:#c5d9ed;--biohacks-art-rim:#fffc;
  --biohacks-art-light:#fff9;--biohacks-art-reflect:#91b5d46b;--biohacks-art-contact:#2847688c;--biohacks-art-cast:#5779954d;
  --biohacks-art-filter:saturate(.92) drop-shadow(2px 3px 4px #26476630);
@@ -736,19 +738,41 @@ footer {display:none}
 .unmeasured-mark circle {fill:var(--result-ink);opacity:.8}
 .welcome-instrument .dial-highlight {opacity:.2}
 .welcome-instrument .dial-pointer {display:none}
-.home-workspace .overview-welcome {flex:0 0 auto;min-height:0;max-height:none}
-.overview-welcome .instrument-stage {flex:0 0 auto;min-height:0;margin:3px 0}
-.overview-welcome .instrument-dial {width:clamp(146px,26dvh,196px)}
-.overview-welcome .instrument-number .age-value {font-size:clamp(44px,9dvh,62px)}
+.home-workspace .overview-welcome {flex:1 0 auto;min-height:0;max-height:540px}
+.overview-welcome .instrument-stage {flex:1 0 0;min-height:clamp(128px,22dvh,190px);margin:3px 0;container-type:size}
+.overview-welcome .instrument-dial {width:clamp(128px,26dvh,282px);width:min(100cqw,100cqh,282px)}
+.overview-welcome .instrument-number .age-value {font-size:clamp(40px,8dvh,68px);font-size:clamp(36px,32cqh,68px)}
 .overview-welcome .welcome-instrument-note {margin:0 auto 8px}
-.overview-welcome .overview-start {display:block;position:relative;z-index:2}
-.overview-welcome .overview-start .btn {max-width:none}
-.overview-welcome .instrument-footer {padding-top:2px;border-top:0}
+.overview-welcome .instrument-footer {padding-top:2px}
 .overview-welcome .instrument-footer :is(.text-btn,.overview-method) {min-height:44px;color:var(--result-accent);padding:4px 0}
+:root[data-theme=blood-moon] .overview-welcome .theme-orb {width:clamp(175px,30dvh,302px);right:clamp(-120px,-26%,-72px);top:-64px;opacity:.72}
+:root[data-theme=bionic] .overview-welcome .bionic-rib {width:clamp(134px,21dvh,204px);height:clamp(210px,36dvh,352px)}
+.overview-orbit-action {
+ display:inline-flex;align-self:flex-start;align-items:center;gap:10px;flex:none;min-height:46px;max-width:100%;
+ padding:5px 12px 5px 7px;border:1px solid transparent;border-radius:26px 12px 12px 26px;
+ background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 12%,var(--paper)),var(--paper) 75%) padding-box,
+   linear-gradient(115deg,color-mix(in srgb,var(--accent) 62%,var(--line)),var(--line) 78%) border-box;
+ box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 14%,transparent);
+ color:var(--accent-hover);font:700 13px/1.2 var(--font-sans);text-align:start;
+}
+.overview-orbit-action:hover {background:var(--accent-soft);border-color:var(--accent)}
+.overview-orbit-action:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+.overview-orbit-action>.kq-icon {flex:none;width:17px;height:17px;margin-inline-start:3px}
+.overview-orbit-mark {
+ position:relative;display:grid;place-items:center;flex:none;width:33px;height:33px;border-radius:50%;
+ background:conic-gradient(from 220deg,var(--accent),var(--line-strong) 115deg,transparent 125deg 201deg,var(--line-strong) 212deg,var(--accent) 342deg);
+ transform:rotate(-20deg);
+}
+.overview-orbit-mark::before,.overview-orbit-mark::after {content:'';position:absolute;border-radius:50%}
+.overview-orbit-mark::before {inset:1.5px;background:radial-gradient(circle at 30% 42%,var(--accent-soft),var(--paper) 76%)}
+.overview-orbit-mark::after {top:3px;right:5px;width:6px;height:6px;background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 68%,transparent)}
+.overview-orbit-mark i {width:24px;height:9px;position:relative;border:1px solid var(--accent);border-inline-start:0;border-bottom:0;border-radius:50%;transform:rotate(-25deg);opacity:.7}
 @media(max-height:730px) and (max-width:600px) {
- .home-workspace {gap:8px}
- .overview-welcome .instrument-dial {width:clamp(115px,20dvh,139px)}
- :root[data-theme] .overview-welcome.result-instrument {padding-block:11px 6px}
+ .home-workspace {gap:7px}
+ .overview-welcome .instrument-stage {min-height:clamp(110px,17.5dvh,132px);margin-block:0}
+ .overview-welcome .instrument-dial {width:clamp(108px,22dvh,157px);width:min(100cqw,100cqh,164px)}
+ .overview-welcome .welcome-instrument-note {margin-bottom:4px}
+ :root[data-theme] .overview-welcome.result-instrument {padding-block:9px 5px}
 }
 .field-feedback {margin:5px 0 3px;color:var(--error);font-size:10px;line-height:1.5}
 #consult-form [aria-invalid=true] {border-color:var(--error)}
