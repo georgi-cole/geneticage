@@ -25,7 +25,15 @@ jobs:
           java-version: 21
       - run: |
           sudo chmod a+rw /dev/kvm
-          sdkmanager 'system-images;android-36;google_apis;x86_64'
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          tools="$(find "$sdk/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          test -x "$tools"
+          tools="$(dirname "$tools")"
+          export ANDROID_HOME="$sdk"
+          export PATH="$tools:$sdk/emulator:$sdk/platform-tools:$PATH"
+          printf '%s\n' "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          printf '%s\n' "$tools" "$sdk/emulator" "$sdk/platform-tools" >> "$GITHUB_PATH"
+          sdkmanager 'emulator' 'platform-tools' 'platforms;android-36' 'system-images;android-36;google_apis;x86_64'
           echo no | avdmanager create avd --name geneticage-qa --package 'system-images;android-36;google_apis;x86_64' --device pixel_6
           emulator -avd geneticage-qa -no-window -no-snapshot -no-audio -no-boot-anim -no-metrics -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
       - run: npm ci && npm ci --prefix native
@@ -35,7 +43,7 @@ jobs:
           (cd native/android && chmod +x gradlew && ./gradlew :app:assembleDebug --no-daemon --max-workers=2)
       - run: |
           timeout 90 adb wait-for-device
-          timeout 120 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 2; done'
+          timeout 180 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 2; done'
           adb shell input keyevent 82
           adb install native/android/app/build/outputs/apk/debug/app-debug.apk
           node scripts/android-chrome-qa-temp.mjs
