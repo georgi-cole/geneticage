@@ -100,7 +100,7 @@ function catalogue(section, subscribed) {
 }
 
 function biohacksHeader(pane) {
-  const panes = [['news', 'News'], ['library', 'Hack'], ['guides', 'Must dos']];
+  const panes = [['news', 'News'], ['library', 'Hacks'], ['guides', 'Must dos']];
   return `<header class="biohacks-heading biohacks-catalogue-heading">
     <div><h1>${pane === 'guides' ? 'Must dos' : 'Biohacks'}</h1><p>${pane === 'news' ? 'Science for healthier aging' : pane === 'guides' ? 'Evidence-based guides for daily life' : 'Research on aging and immunity'}</p></div>
     <button class="text-btn biohacks-membership-link" type="button" data-action="membership">Biohacks Plus ${uiIcon('forward')}</button>

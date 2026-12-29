@@ -84,7 +84,7 @@ test('Pages runs the actual app without a backend, fake account or stored health
  ]);
  assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,12);
  assert.equal($('.biohacks-story[data-locked="true"]').dataset.id,'green-tea');
- assert.deepEqual([...document.querySelectorAll('.biohacks-pane-switch button')].map(button=>button.textContent),['News','Hack','Must dos']);
+ assert.deepEqual([...document.querySelectorAll('.biohacks-pane-switch button')].map(button=>button.textContent),['News','Hacks','Must dos']);
  assert.equal($('#biohacks-pane [data-action="longevity-guides"]'),null);
  assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"] [data-kq-icon="lock"]').length,12);
  assert.match($('.biohacks-story[data-id="nmn-aging-evidence"] img').getAttribute('src'), /\/nad-precursors\.webp$/);

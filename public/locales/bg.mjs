@@ -1032,7 +1032,7 @@ export const BG=Object.freeze({
   "No locked reports in your account yet. Save an assessment to use your report credit.": "Все още нямате заключени отчети. Запазете оценка, за да използвате кредита си за отчет.",
   "Buy this report separately": "Купете този отчет отделно",
   "News": "Новини",
-  "Hack": "Хакове",
+  "Hacks": "Хакове",
   "Browse Biohacks sections": "Раздели в Biohacks",
   "Science for healthier aging": "Наука за здравословното остаряване",
   "Science News": "Научни новини",
