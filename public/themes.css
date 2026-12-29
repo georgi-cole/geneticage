@@ -1,4 +1,19 @@
 /* Three active themes. Archived directions live outside the public bundle. */
+/* Android's transparent system bars sit above these inset areas on modern WebViews. */
+html[data-android-system-bars]::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:12001;
+  pointer-events:none;
+  --bar-fill:linear-gradient(var(--header-bg),var(--header-bg));
+  background:
+    var(--bar-fill) top / 100% var(--safe-area-inset-top,env(safe-area-inset-top)) no-repeat,
+    var(--bar-fill) bottom / 100% var(--safe-area-inset-bottom,env(safe-area-inset-bottom)) no-repeat,
+    var(--bar-fill) left / var(--safe-area-inset-left,env(safe-area-inset-left)) 100% no-repeat,
+    var(--bar-fill) right / var(--safe-area-inset-right,env(safe-area-inset-right)) 100% no-repeat;
+}
+
 .appearance-menu {width:166px;right:0;padding:5px;max-height:calc(100dvh - 82px);overflow:auto;overscroll-behavior:contain}
 .appearance-menu button {min-height:34px;padding:8px 10px;gap:9px;font-size:11px}
 .appearance-menu button[aria-pressed=true] {background:var(--accent-soft);color:var(--ink)}
