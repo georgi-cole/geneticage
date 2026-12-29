@@ -2409,7 +2409,6 @@ export const articles = [
     "id": "urolithin-a",
     "category": "supplements",
     "section": "research",
-    "artwork": "nad-precursors",
     "locked": true,
     "study": {
       "preview": {
@@ -2434,7 +2433,6 @@ export const articles = [
     "id": "sulforaphane-myrosinase",
     "category": "supplements",
     "section": "research",
-    "artwork": "broccoli-air-pollution",
     "locked": true,
     "study": {
       "preview": {
@@ -2459,7 +2457,6 @@ export const articles = [
     "id": "coq10-ubiquinone",
     "category": "supplements",
     "section": "research",
-    "artwork": "nad-precursors",
     "locked": true,
     "study": {
       "preview": {
@@ -2484,7 +2481,6 @@ export const articles = [
     "id": "ubiquinol",
     "category": "supplements",
     "section": "research",
-    "artwork": "vitamin-d-autoimmunity",
     "locked": true,
     "study": {
       "preview": {
@@ -2509,7 +2505,6 @@ export const articles = [
     "id": "pqq",
     "category": "supplements",
     "section": "research",
-    "artwork": "nad-precursors",
     "locked": true,
     "study": {
       "preview": {
@@ -2534,7 +2529,6 @@ export const articles = [
     "id": "cocoa-flavanols",
     "category": "supplements",
     "section": "research",
-    "artwork": "green-tea",
     "locked": true,
     "study": {
       "preview": {
@@ -2559,7 +2553,6 @@ export const articles = [
     "id": "ergothioneine",
     "category": "supplements",
     "section": "research",
-    "artwork": "plant-variety",
     "locked": true,
     "study": {
       "preview": {
@@ -2584,7 +2577,6 @@ export const articles = [
     "id": "benfotiamine",
     "category": "supplements",
     "section": "research",
-    "artwork": "vitamin-d-autoimmunity",
     "locked": true,
     "study": {
       "preview": {
@@ -2609,7 +2601,6 @@ export const articles = [
     "id": "n-acetylcysteine",
     "category": "supplements",
     "section": "research",
-    "artwork": "nad-precursors",
     "locked": true,
     "study": {
       "preview": {
@@ -2653,56 +2644,6 @@ export const articles = [
     },
     "bg": {
       "title": "Какво променя щипка синап в сготвените броколи"
-    }
-  },
-  {
-    "id": "berry-smoothie-flavanols",
-    "category": "food",
-    "section": "research",
-    "artwork": "blueberries-arteries",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Small human crossover trial · Absorption",
-          "bg": "Малко кръстосано изпитване при хора · Усвояване"
-        },
-        "summary": {
-          "en": "The banana smoothie reduced the peak blood level of the measured flavanol metabolites.",
-          "bg": "Смутито с банан понижава пиковото ниво в кръвта на измерените продукти от обмяната на флаванолите."
-        }
-      }
-    },
-    "en": {
-      "title": "Why Rhonda Patrick changes what goes into a berry smoothie"
-    },
-    "bg": {
-      "title": "Защо Ронда Патрик променя съставките на смутито си с горски плодове"
-    }
-  },
-  {
-    "id": "pomegranate-urolithin-conversion",
-    "category": "food",
-    "section": "research",
-    "artwork": "plant-variety",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Human crossover study · Gut conversion",
-          "bg": "Кръстосано проучване при хора · Превръщане от чревните бактерии"
-        },
-        "summary": {
-          "en": "People made very different amounts of urolithin A after the same pomegranate juice.",
-          "bg": "След един и същ сок от нар хората образуват много различни количества уролитин A."
-        }
-      }
-    },
-    "en": {
-      "title": "Same pomegranate, different results in your gut"
-    },
-    "bg": {
-      "title": "Един и същ нар, различен резултат в червата"
     }
   },
   {
@@ -3729,20 +3670,6 @@ export const sources = {
       "bg": "Okunade и съавтори · Сготвени броколи със смлени синапени семена"
     }
   },
-  "patrickSmoothie": {
-    "url": "https://www.foundmyfitness.com/episodes/why-banana-can-reduce-flavanol-absorption-in-smoothies",
-    "label": {
-      "en": "FoundMyFitness · Smoothies and flavanol absorption",
-      "bg": "FoundMyFitness · Смутита и усвояване на флаваноли"
-    }
-  },
-  "bananaFlavanolTrial": {
-    "url": "https://doi.org/10.1039/D3FO01599H",
-    "label": {
-      "en": "Ottaviani et al. · Banana and berry smoothies in a crossover trial",
-      "bg": "Ottaviani и съавтори · Смутита с банан и горски плодове в кръстосано изпитване"
-    }
-  },
   "patrickColdLifting": {
     "url": "https://www.foundmyfitness.com/episodes/qa-36-dr-rhonda-patrick",
     "label": {
@@ -3776,20 +3703,6 @@ export const sources = {
     "label": {
       "en": "European Heart Journal · Nighttime light and cardiac structure",
       "bg": "European Heart Journal · Светлина през нощта и структура на сърцето"
-    }
-  },
-  "patrickPomegranate": {
-    "url": "https://www.foundmyfitness.com/episodes/choosing-urolithin-a-supplements-and-weighing-less-frequent-dosing",
-    "label": {
-      "en": "FoundMyFitness · Pomegranate and gut conversion",
-      "bg": "FoundMyFitness · Нар и превръщане на веществата от чревните бактерии"
-    }
-  },
-  "pomegranateConversion": {
-    "url": "https://pubmed.ncbi.nlm.nih.gov/34117375/",
-    "label": {
-      "en": "Singh et al. · Urolithin A production after pomegranate juice",
-      "bg": "Singh и съавтори · Образуване на уролитин A след сок от нар"
     }
   },
   "patrickLateMeal": {

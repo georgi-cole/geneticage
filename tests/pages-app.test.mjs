@@ -112,9 +112,9 @@ test('Pages runs the actual app without a backend, fake account or stored health
   'fermented-foods','earlier-dinner','potassium-salt','plant-variety','ultra-processed-foods',
   'beans-ldl','olive-oil-heart','beetroot-pressure','blueberries-arteries','broccoli-air-pollution',
   'vegetables-protein-first','meals-around-training',
-  'mustard-cooked-broccoli','berry-smoothie-flavanols','pomegranate-urolithin-conversion','late-meal-melatonin-gene',
+  'mustard-cooked-broccoli','late-meal-melatonin-gene',
  ]);
- assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,13);
+ assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,11);
  await click('.biohacks-story');
  assert.match($('.biohacks-takeaway h1').textContent,/19 inflammation markers/);
  assert.match($('.biohacks-action:last-of-type').textContent,/live-culture yogurt/);
