@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
-import sharp from 'sharp';
 const app = 'xyz.kolequant.geneticage';
 const adb = (...args) => execFileSync('adb', args, { timeout: 20000 }).toString().trim();
 async function until(fn, timeout = 20000) {
@@ -50,8 +49,11 @@ async function bars(theme,color){
   await until(async()=>{ const s=await state();return s.theme===theme&&!s.moving; });
   let observed;
   await until(async()=>{
-    const png=execFileSync('adb',['exec-out','screencap','-p'],{timeout:20000,maxBuffer:16000000});
-    const {info,data}=await sharp(png).removeAlpha().raw().toBuffer({resolveWithObject:true});
+    const raw=execFileSync('adb',['exec-out','screencap'],{timeout:55000,maxBuffer:18000000});
+    const info={width:raw.readUInt32LE(0),height:raw.readUInt32LE(4),channels:4};
+    const data=raw.subarray(raw.length - info.width*info.height*info.channels);
+    assert.ok(info.width>=300&&info.height>=500&&data.length>=info.width*info.height*info.channels,'Valid Android screenshot');
+    console.log('Read Android screen', info.width, info.height);
     const count=(y)=>{
       let matching=0;
       for(let x=14;x<info.width-14;x+=3){
@@ -62,7 +64,7 @@ async function bars(theme,color){
     };
     observed=[count(12),count(info.height-13)];
     return observed.every(count=>count>info.width/5);
-  },14000).catch(error=>{throw Error(theme+' bars: '+JSON.stringify(observed),{cause:error});});
+  },63000).catch(error=>{throw Error(theme+' bars: '+JSON.stringify(observed),{cause:error});});
   console.log(theme+' status and navigation bars both match #'+color);
 }
 async function change(theme){
@@ -70,7 +72,7 @@ async function change(theme){
   await click('[data-theme-preference='+theme+']');
 }
 try{
-  await bars('blood-moon','131012');
+  await until(async()=>{ const s=await state();return s.page==='Overview'&&!s.moving; });
   for(const [action,title] of [['method','About the assessments'],['signup','Sign in or create an account']]){
     await click('.mobile-nav [data-route=settings]');
     await click('#main [data-action='+action+']');
@@ -81,6 +83,7 @@ try{
     await until(async()=> (await state()).page==='Overview');
     console.log(title+': hardware Back dismissed first and navigated second');
   }
+  await bars('blood-moon','131012');
   await change('black-metal');
   await bars('black-metal','101012');
   await change('bionic');
