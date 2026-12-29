@@ -8,7 +8,7 @@
 .overview-news header h2 {margin:0;font-size:14px;font-weight:650}
 .overview-news header .text-btn {min-height:36px;color:var(--accent);font-size:12px;padding:0}
 .overview-news header svg {width:15px;height:15px}
-.news-card.overview-news-card {position:relative;isolation:isolate;flex:1 0 auto;grid-template:1fr auto/minmax(0,1fr);align-items:stretch;gap:0;min-height:clamp(166px,45vw,207px);padding:0 clamp(12px,3vw,20px);overflow:hidden;border:1px solid var(--biohacks-cover-border);border-radius:15px;color:var(--result-ink);background:var(--result-base);box-shadow:var(--biohacks-cover-shadow)}
+.news-card.overview-news-card {position:relative;isolation:isolate;grid-template:1fr auto/minmax(0,1fr);align-items:stretch;gap:0;min-height:clamp(155px,40vw,184px);padding:0 clamp(12px,3vw,20px);overflow:hidden;border:1px solid var(--biohacks-cover-border);border-radius:15px;color:var(--result-ink);background:var(--result-base);box-shadow:var(--biohacks-cover-shadow)}
 .news-card.overview-news-card:hover {border-color:var(--accent)}
 .overview-news-card .news-card-copy {align-self:start;max-width:clamp(220px,74%,490px);padding:clamp(12px,3vw,20px) 0 12px;gap:5px}
 .news-card.overview-news-card .news-art {position:absolute;inset:0;z-index:-1;aspect-ratio:auto;border-radius:0;background:radial-gradient(ellipse at 82% 35%,var(--biohacks-art-glow),var(--result-base) 78%)}

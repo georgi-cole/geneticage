@@ -739,7 +739,6 @@ footer {display:none}
 .welcome-instrument .dial-highlight {opacity:.2}
 .welcome-instrument .dial-pointer {display:none}
 .home-workspace .overview-welcome {flex:1 0 auto;min-height:0;max-height:540px}
-.home-workspace:has(>.overview-welcome)>.overview-news {flex:1 0 auto}
 .home-workspace:has(>.overview-news)>.overview-welcome {flex:5 0 auto;max-height:none}
 .overview-welcome .instrument-stage {flex:1 0 0;min-height:clamp(112px,16.5dvh,190px);margin:3px 0;container-type:size}
 .overview-welcome .instrument-dial {width:clamp(128px,26dvh,380px);width:min(92cqw,100cqh,380px)}
