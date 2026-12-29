@@ -1177,106 +1177,6 @@ export const articles = [
     }
   },
   {
-    "id": "balance-training",
-    "section": "research",
-    "category": "lifestyle",
-    "evidence": "human",
-    "updatedOn": "2026-12-28",
-    "sourceIds": [
-      "fallReview",
-      "balanceExercises",
-      "attiaInterview",
-      "fallsGuideline"
-    ],
-    "researchProtocol": [
-      {
-        "title": {
-          "en": "Fall-prevention program",
-          "bg": "Програма за предотвратяване на падания"
-        },
-        "body": {
-          "en": "International guidance for older adults recommends balance and functional exercises at least three times a week for at least 12 weeks, tailored to ability and made gradually more challenging. Continued practice helps maintain the effect.",
-          "bg": "Международните насоки за хора в напреднала възраст препоръчват упражнения за баланс и ежедневни движения поне три пъти седмично в продължение на поне 12 седмици. Натоварването се съобразява с възможностите и постепенно се увеличава. Продължаването на упражненията помага да се запази ефектът."
-        },
-        "sourceIds": [
-          "fallsGuideline"
-        ]
-      }
-    ],
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Cochrane review of fall prevention",
-          "bg": "Преглед на Cochrane за предотвратяване на падания"
-        },
-        "summary": {
-          "en": "Older adults who trained balance and everyday movements fell 24% less often across 39 trials.",
-          "bg": "В 39 изпитвания хората в напреднала възраст, които тренират баланс и ежедневни движения, падат с 24% по-рядко."
-        }
-      },
-      "measures": [
-        {
-          "value": {
-            "en": "24% fewer",
-            "bg": "24% по-малко"
-          },
-          "label": {
-            "en": "Falls per person over the same amount of time, on average",
-            "bg": "Падания средно на човек за същия период"
-          }
-        },
-        {
-          "value": {
-            "en": "39 trials",
-            "bg": "39 изпитвания"
-          },
-          "label": {
-            "en": "Contributed to the balance and movement result",
-            "bg": "Включени в анализа на упражненията за баланс и движение"
-          }
-        }
-      ],
-      "mechanism": [
-        {
-          "title": {
-            "en": "Balance is a practiced skill",
-            "bg": "Балансът е умение, което се тренира"
-          },
-          "body": {
-            "en": "Your eyes, inner ear and muscles all help you sense how your weight is shifting. Controlled stepping and shifting exercises give you practice making small corrections, like the quick step you need when a foot catches a rug.",
-            "bg": "Очите, вътрешното ухо и мускулите ви помагат да усещате как се измества тежестта на тялото. Упражненията с контролирани стъпки и пренасяне на тежестта ви учат да правите малки корекции, например да пристъпите бързо, ако се спънете в килим."
-          }
-        },
-        {
-          "title": {
-            "en": "Practice the movements you want to keep",
-            "bg": "Упражнявайте движенията, които искате да запазите"
-          },
-          "body": {
-            "en": "Stepping around an obstacle and getting up from a chair ask different things of your body. Programs in the review trained balance alongside functional movements. They give a better basis for a fall-prevention plan than a single exercise done occasionally.",
-            "bg": "Заобикалянето на препятствие и ставането от стол поставят различни задачи пред тялото. Програмите в прегледа съчетават тренировка за баланс с движения от ежедневието. Такова съчетание дава по-добра основа за предотвратяване на падания от едно упражнение, правено от време на време."
-          }
-        }
-      ]
-    },
-    "en": {
-      "title": "Balance training cut falls by nearly a quarter",
-      "summary": "Across 39 trials, older adults who practiced balance and everyday movements fell 24% less often than the comparison groups. Researchers counted actual falls.",
-      "findings": "The Cochrane review combined randomized trials of older adults living in the community. The 24% estimate came from programs focused on balance and movements such as stepping or transferring weight. The routines varied across trials and generally involved regular practice.",
-      "whyItMatters": "Fewer falls can mean fewer injuries and more confidence walking, shopping or getting out on your own. The trials counted actual falls. Programs that train both balance and everyday movement help protect independence as you age.",
-      "action": "Start beside a fixed kitchen counter. With your hand on it, try placing one heel just ahead of the other foot’s toes, then switch sides. Build from there with a regular balance and strength program that fits your ability.",
-      "safety": "Keep a secure support within reach. If you have fallen recently, feel dizzy, or are unsteady on your feet, ask a physiotherapist or clinician for a tailored plan."
-    },
-    "bg": {
-      "title": "Тренировките за баланс намалиха паданията с близо една четвърт",
-      "summary": "В 39 изпитвания хората в напреднала възраст, които тренират баланс и ежедневни движения, падат с 24% по-рядко от участниците в контролните групи. Учените броят действителни падания.",
-      "findings": "Прегледът на Cochrane обединява рандомизирани изпитвания с възрастни хора, които живеят в обичайната си среда. Оценката от 24% идва от програми за баланс и движения като пристъпване и пренасяне на тежестта. Програмите се различават, но обикновено изискват редовни упражнения.",
-      "whyItMatters": "По-малко падания могат да означават по-малко травми и повече увереност при ходене, пазаруване или самостоятелно излизане. Изпитванията броят действителни падания. Програмите за баланс и ежедневни движения помагат да запазите самостоятелността си с възрастта.",
-      "action": "Застанете до стабилен кухненски плот и се подпрете с ръка. Поставете петата на единия крак пред пръстите на другия, после сменете страните. Продължете с редовна програма за сила и баланс, съобразена с възможностите ви.",
-      "safety": "Дръжте се за сигурна опора. Ако скоро сте падали, имате замайване или се чувствате нестабилно, потърсете индивидуални насоки от физиотерапевт или медицински специалист."
-    }
-  },
-  {
     "id": "earlier-dinner",
     "section": "research",
     "category": "food",
@@ -1724,9 +1624,30 @@ export const articles = [
   },
   {
     "id": "zoster-vaccine",
-    "category": "lifestyle",
     "section": "research",
-    "locked": true,
+    "category": "lifestyle",
+    "evidence": "natural-experiment",
+    "updatedOn": "2026-12-28",
+    "sourceIds": [
+      "zosterDementiaStudy",
+      "zosterDementiaReview",
+      "zosterEma"
+    ],
+    "researchProtocol": [
+      {
+        "title": {
+          "en": "Approved Shingrix schedule in the EU",
+          "bg": "Одобрена схема за Shingrix в ЕС"
+        },
+        "body": {
+          "en": "EMA lists two doses, usually two months apart. When needed, the second may be given within six months. Some people with weakened immunity can use a shorter interval under clinical guidance. This is the schedule for shingles prevention.",
+          "bg": "EMA посочва две дози, обикновено през два месеца. При нужда втората може да се постави в рамките на шест месеца. За някои хора с отслабен имунитет лекар може да определи по-кратък интервал. Това е схемата за предпазване от херпес зостер."
+        },
+        "sourceIds": [
+          "zosterEma"
+        ]
+      }
+    ],
     "study": {
       "preview": {
         "label": {
@@ -1737,13 +1658,67 @@ export const articles = [
           "en": "A study of an older shingles vaccine estimated fewer new dementia diagnoses over seven years.",
           "bg": "Изследване на по-стара ваксина срещу херпес зостер отчита по-малко нови диагнози деменция за седем години."
         }
-      }
+      },
+      "measures": [
+        {
+          "value": {
+            "en": "20% lower",
+            "bg": "20% по-нисък"
+          },
+          "label": {
+            "en": "Estimated relative risk of a new dementia diagnosis",
+            "bg": "Оценен относителен риск от нова диагноза деменция"
+          }
+        },
+        {
+          "value": {
+            "en": "3.5 points",
+            "bg": "3,5 пункта"
+          },
+          "label": {
+            "en": "Estimated absolute difference in percentage points over seven years",
+            "bg": "Оценена абсолютна разлика в процентни пункта за седем години"
+          }
+        }
+      ],
+      "mechanism": [
+        {
+          "title": {
+            "en": "Why shingles can return years later",
+            "bg": "Защо херпес зостер може да се появи години по-късно"
+          },
+          "body": {
+            "en": "After chickenpox, the virus stays dormant in nerves. It can reactivate later as shingles. Vaccination helps the immune system recognize the virus and lowers the risk of shingles and its complications.",
+            "bg": "След варицела вирусът остава в неактивно състояние в нервите. По-късно може да се активира като херпес зостер. Ваксинацията помага на имунитета да разпознае вируса и намалява риска от херпес зостер и усложненията му."
+          }
+        },
+        {
+          "title": {
+            "en": "The open question about dementia",
+            "bg": "Откритият въпрос за деменцията"
+          },
+          "body": {
+            "en": "One hypothesis is that preventing viral reactivation may matter for brain health. A wider change in the immune response is another possibility. The Welsh study looked at diagnoses and could not distinguish between those explanations.",
+            "bg": "Една хипотеза е, че предотвратяването на повторното активиране на вируса може да има значение за мозъка. Друга възможност е по-широка промяна в имунния отговор. Проучването в Уелс разглежда диагнози и не може да разграничи тези обяснения."
+          }
+        }
+      ]
     },
     "en": {
-      "title": "A shingles vaccine study found 20% fewer dementia diagnoses"
+      "title": "A shingles vaccine study found 20% fewer dementia diagnoses",
+      "summary": "In Wales, a birth-date cutoff gave researchers a way to estimate what happened after an older shingles vaccine was offered. The study found fewer new dementia diagnoses over seven years.",
+      "findings": "People born just before or after an eligibility cutoff had very different chances of receiving the older live vaccine. Researchers used that comparison to estimate a 3.5 percentage-point reduction in new diagnoses. Reviews still consider the evidence for dementia prevention uncertain.",
+      "whyItMatters": "Preventing shingles helps avoid a painful illness that can disrupt sleep and daily life, sometimes for months. A Welsh study also raises a question about brain health. It looked at an older live vaccine, and dementia prevention remains unproven for today’s vaccine.",
+      "action": "Check shingles vaccination with your GP or pharmacist at your next preventive visit. Ask what is recommended for your age and health history where you live.",
+      "safety": "Local eligibility and vaccine choice can vary. A clinician can check suitability if your immune system is weakened or you had a severe reaction to a vaccine."
     },
     "bg": {
-      "title": "Изследване на ваксина срещу херпес зостер отчита с 20% по-малко диагнози деменция"
+      "title": "Изследване на ваксина срещу херпес зостер отчита с 20% по-малко диагнози деменция",
+      "summary": "В Уелс допустимостта за по-стара ваксина срещу херпес зостер зависи от рождената дата. Това дава на учените начин да оценят ефекта и те установяват по-малко нови диагнози деменция за седем години.",
+      "findings": "Хората, родени малко преди или след определена дата, имат много различна вероятност да получат по-старата жива ваксина. От това сравнение учените оценяват спад от 3,5 процентни пункта при новите диагнози. Според прегледите ползата за предпазване от деменция остава несигурна.",
+      "whyItMatters": "Предпазването от херпес зостер намалява риска от болезнено заболяване, което понякога нарушава съня и ежедневието с месеци. Проучването в Уелс поставя и въпрос за здравето на мозъка. То разглежда по-стара жива ваксина, а предпазването от деменция със съвременната ваксина остава недоказано.",
+      "action": "При следващия профилактичен преглед попитайте личния си лекар или фармацевт за ваксина срещу херпес зостер. Проверете какво се препоръчва за вашата възраст и здравословно състояние.",
+      "safety": "Условията за поставяне и изборът на ваксина зависят от местните препоръки. При отслабен имунитет или предишна тежка реакция към ваксина се посъветвайте с лекар."
     }
   },
   {
@@ -1840,30 +1815,6 @@ export const articles = [
     },
     "bg": {
       "title": "Висока доза кофеин промени съня 12 часа по-късно"
-    }
-  },
-  {
-    "id": "stair-exercise",
-    "category": "lifestyle",
-    "section": "research",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Six-week randomized fitness trial",
-          "bg": "Шестседмично рандомизирано изпитване за физическа форма"
-        },
-        "summary": {
-          "en": "Short bouts of brisk stair climbing modestly improved aerobic fitness in inactive young adults.",
-          "bg": "Кратки енергични изкачвания по стълби подобряват умерено аеробната форма при неактивни млади възрастни."
-        }
-      }
-    },
-    "en": {
-      "title": "Three flights at a time improved aerobic fitness in six weeks"
-    },
-    "bg": {
-      "title": "Кратки изкачвания подобриха аеробната форма за шест седмици"
     }
   },
   {
@@ -2299,54 +2250,6 @@ export const articles = [
     }
   },
   {
-    "id": "weekend-workouts",
-    "category": "lifestyle",
-    "section": "research",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Wearable study of 95,468 adults",
-          "bg": "Проучване с носими устройства при 95 468 възрастни"
-        },
-        "summary": {
-          "en": "In one cohort, people who fit most of their exercise into one or two days had a lower death rate than people below the activity target.",
-          "bg": "В едно проучване хората, които събират повечето си движение в един или два дни, имат по-нисък риск от смърт от хората под целта за активност."
-        }
-      }
-    },
-    "en": {
-      "title": "Only have the weekend to work out?"
-    },
-    "bg": {
-      "title": "Имате време за тренировка само през уикенда?"
-    }
-  },
-  {
-    "id": "late-workout-sleep",
-    "category": "lifestyle",
-    "section": "research",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Wearable study of 4.1 million nights",
-          "bg": "Проучване с носими устройства за 4,1 млн. нощи"
-        },
-        "summary": {
-          "en": "Two hours before usual sleep onset, maximal effort was linked to falling asleep about 36 minutes later than after light exercise.",
-          "bg": "Два часа преди обичайното заспиване максималното натоварване е свързано с около 36 минути по-късно заспиване спрямо лекото движение."
-        }
-      }
-    },
-    "en": {
-      "title": "Does a hard late workout push your sleep back?"
-    },
-    "bg": {
-      "title": "Отлага ли заспиването интензивната късна тренировка?"
-    }
-  },
-  {
     "id": "meals-around-training",
     "category": "food",
     "section": "research",
@@ -2659,30 +2562,6 @@ export const articles = [
     }
   },
   {
-    "id": "midlife-training-heart-stiffness",
-    "category": "lifestyle",
-    "section": "research",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Randomized trial · Fitness and cardiac stiffness",
-          "bg": "Рандомизирано изпитване · Физическа форма и скованост на сърцето"
-        },
-        "summary": {
-          "en": "Two years of progressive exercise helped the left ventricle fill more easily in previously inactive adults.",
-          "bg": "След две години постепенно натоварване лявата камера се пълни по-лесно при хора с преди това заседнал начин на живот."
-        }
-      }
-    },
-    "en": {
-      "title": "How training in midlife made the heart easier to fill"
-    },
-    "bg": {
-      "title": "Как тренировките на средна възраст улесняват пълненето на сърцето"
-    }
-  },
-  {
     "id": "bedroom-light-heart",
     "category": "lifestyle",
     "section": "research",
@@ -2704,30 +2583,6 @@ export const articles = [
     },
     "bg": {
       "title": "Може ли светлината в спалнята да личи на ЯМР на сърцето?"
-    }
-  },
-  {
-    "id": "cold-plunge-after-lifting",
-    "category": "lifestyle",
-    "section": "research",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Review of human trials · Muscle growth",
-          "bg": "Преглед на изпитвания при хора · Мускулен растеж"
-        },
-        "summary": {
-          "en": "Repeated cold immersion immediately after lifting may blunt some muscle growth.",
-          "bg": "Редовното потапяне в студена вода веднага след силова тренировка може да ограничи част от мускулния растеж."
-        }
-      }
-    },
-    "en": {
-      "title": "The trade-off of an ice bath right after lifting"
-    },
-    "bg": {
-      "title": "Какъв е компромисът с ледената вана веднага след силова тренировка"
     }
   }
 ];
@@ -3027,13 +2882,6 @@ export const sources = {
       "bg": "Journal of the American Heart Association · Преглед от 2026 г. на 38 изпитвания с бобови храни"
     }
   },
-  "fallsGuideline": {
-    "url": "https://doi.org/10.1093/ageing/afac205",
-    "label": {
-      "en": "World guidelines · Falls prevention for older adults",
-      "bg": "Световни насоки · Предотвратяване на падания при възрастни хора"
-    }
-  },
   "sunscreenCancerTrial": {
     "url": "https://pubmed.ncbi.nlm.nih.gov/10475183/",
     "label": {
@@ -3291,34 +3139,6 @@ export const sources = {
     "label": {
       "en": "Wen et al. · Low weekly activity and mortality",
       "bg": "Wen и съавтори · Малко движение и смъртност"
-    }
-  },
-  "exerciseSnackReview": {
-    "url": "https://doi.org/10.1136/bjsports-2025-110027",
-    "label": {
-      "en": "Rodríguez et al. · Review of 11 exercise-snack trials",
-      "bg": "Rodríguez и съавтори · Преглед на 11 изпитвания с кратки упражнения"
-    }
-  },
-  "weekendActivityCohort": {
-    "url": "https://doi.org/10.1016/j.mayocp.2024.10.022",
-    "label": {
-      "en": "Mayo Clinic Proceedings · Weekly exercise patterns and mortality",
-      "bg": "Mayo Clinic Proceedings · Седмично разпределение на движението и смъртност"
-    }
-  },
-  "lateExerciseSleep": {
-    "url": "https://doi.org/10.1038/s41467-025-58271-x",
-    "label": {
-      "en": "Leota et al. · Evening exercise strain and sleep",
-      "bg": "Leota и съавтори · Натоварване вечер и сън"
-    }
-  },
-  "eveningExerciseReview": {
-    "url": "https://pubmed.ncbi.nlm.nih.gov/34416428/",
-    "label": {
-      "en": "Frimpong et al. · Evening high-intensity exercise and sleep",
-      "bg": "Frimpong и съавтори · Интензивни вечерни тренировки и сън"
     }
   },
   "fedExerciseReview": {
@@ -3629,27 +3449,6 @@ export const sources = {
       "bg": "Okunade и съавтори · Сготвени броколи със смлени синапени семена"
     }
   },
-  "patrickColdLifting": {
-    "url": "https://www.foundmyfitness.com/episodes/qa-36-dr-rhonda-patrick",
-    "label": {
-      "en": "FoundMyFitness Q&A #36 · Cold exposure and strength training",
-      "bg": "Въпроси и отговори №36 на FoundMyFitness · Студ и силови упражнения"
-    }
-  },
-  "coldLiftingReview": {
-    "url": "https://doi.org/10.1002/ejsc.12074",
-    "label": {
-      "en": "Piñero et al. · Cold immersion and muscle growth",
-      "bg": "Piñero и съавтори · Потапяне в студена вода и мускулен растеж"
-    }
-  },
-  "coldLiftingTrial": {
-    "url": "https://pubmed.ncbi.nlm.nih.gov/26174323/",
-    "label": {
-      "en": "Roberts et al. · Cold water and training adaptation",
-      "bg": "Roberts и съавтори · Студена вода и адаптация към тренировки"
-    }
-  },
   "patrickNightLight": {
     "url": "https://www.foundmyfitness.com/newsletter/archive/1605",
     "label": {
@@ -3692,32 +3491,11 @@ export const sources = {
       "bg": "Schiffer и съавтори · Лактат и BDNF в кръвта при хора"
     }
   },
-  "patrickHeartStiffness": {
-    "url": "https://www.foundmyfitness.com/episodes/the-two-year-exercise-program-that-reduced-heart-stiffness",
-    "label": {
-      "en": "FoundMyFitness · Two years of training and heart stiffness",
-      "bg": "FoundMyFitness · Две години тренировки и скованост на сърцето"
-    }
-  },
-  "heartStiffnessTrial": {
-    "url": "https://doi.org/10.1161/CIRCULATIONAHA.117.030617",
-    "label": {
-      "en": "Howden et al. · Progressive training and cardiac stiffness",
-      "bg": "Howden и съавтори · Постепенно натоварване и скованост на сърцето"
-    }
-  },
   "sprintBrainStudy": {
     "url": "https://pubmed.ncbi.nlm.nih.gov/32038149/",
     "label": {
       "en": "Kujach et al. · Sprint cycling and short-term thinking tests",
       "bg": "Kujach и съавтори · Спринтове на колело и краткосрочни когнитивни тестове"
-    }
-  },
-  "coldImmersionSafety": {
-    "url": "https://www.heart.org/en/news/2022/12/09/youre-not-a-polar-bear-the-plunge-into-cold-water-comes-with-risks",
-    "label": {
-      "en": "American Heart Association · The cold shock response",
-      "bg": "Американска кардиологична асоциация · Реакция при внезапно потапяне в студена вода"
     }
   },
   "activity": {
@@ -3914,27 +3692,6 @@ export const sources = {
     "label": {
       "en": "Tim Spector · The Diary Of A CEO, fermented foods at 48:07",
       "bg": "Tim Spector · The Diary Of A CEO, ферментирали храни от 48:07"
-    }
-  },
-  "fallReview": {
-    "url": "https://pubmed.ncbi.nlm.nih.gov/31792067/",
-    "label": {
-      "en": "Sherrington and colleagues · Cochrane review of fall prevention",
-      "bg": "Sherrington и съавтори · Преглед на Cochrane за предотвратяване на падания"
-    }
-  },
-  "balanceExercises": {
-    "url": "https://www.nhs.uk/live-well/exercise/balance-exercises/",
-    "label": {
-      "en": "NHS · Balance exercises at home",
-      "bg": "NHS · Упражнения за баланс у дома"
-    }
-  },
-  "attiaInterview": {
-    "url": "https://stevenbartlett.com/doac/episodes/peter-attia-longevity/",
-    "label": {
-      "en": "Peter Attia · The Diary Of A CEO, falls after 65 at 42:34",
-      "bg": "Peter Attia · The Diary Of A CEO, падания след 65 г. от 42:34"
     }
   },
   "creatineStrengthReview": {
@@ -4152,13 +3909,6 @@ export const sources = {
     "label": {
       "en": "Matthew Walker · The Diary Of A CEO, sleep and stimulant timing",
       "bg": "Matthew Walker · The Diary Of A CEO, сън и време на прием на стимуланти"
-    }
-  },
-  "stairExerciseTrial": {
-    "url": "https://pubmed.ncbi.nlm.nih.gov/30649897/",
-    "label": {
-      "en": "Jenkins and colleagues · Stair climbing as short exercise bouts",
-      "bg": "Jenkins и съавтори · Кратки натоварвания с изкачване на стълби"
     }
   }
 };

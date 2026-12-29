@@ -20,7 +20,6 @@ const topics = {
   resveratrol: ['diamond', 'lilac'],
   'vitamin-a-flu': ['shield', 'blue'],
   'fermented-foods': ['leaf', 'sage'],
-  'balance-training': ['fitness', 'blue'],
   'creatine-strength': ['fitness', 'blue'],
   'earlier-dinner': ['eclipse', 'copper'],
   'potassium-salt': ['pulse', 'blue'],
@@ -33,7 +32,6 @@ const topics = {
   'daily-sunscreen': ['sun', 'copper'],
   'sauna-heart': ['pulse', 'copper'],
   'caffeine-and-sleep': ['eclipse', 'lilac'],
-  'stair-exercise': ['fitness', 'blue'],
 };
 
 const disclaimer = {
