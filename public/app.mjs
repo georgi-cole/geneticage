@@ -219,7 +219,7 @@ async function membershipReturn(){
 function returnPoint(opener,{restore='',editStep=''}={}){
  const view=state.view;
  const position=Object.fromEntries((returnFields[view]||[]).map(key=>[key,state[key]]));
- const longevityLabel=state.longevitySection==='guides'?'Health basics':state.longevitySection==='news'?'Science News':'Biohacks';
+ const longevityLabel=state.longevitySection==='guides'?'Must dos':state.longevitySection==='news'?'Science News':'Biohacks';
  const label=view==='account'?accountLabels[state.accountTab]:view==='longevity'?longevityLabel:screenLabels[view]||systemAssessment(state.assessmentType)?.title;
  const focus=opener?.closest('#main')?{...opener.dataset}:null;
  return {view,position,label,focus,scrollTop:$('#main').scrollTop,reportScrollTop:$('.report-workspace .report-paper')?.scrollTop,

@@ -53,7 +53,7 @@ test('Pages runs the actual app without a backend, fake account or stored health
   assert.equal(nav.querySelector('[data-route="reports"]').nextElementSibling.textContent,'Biohacks');
  }
  await click('.longevity-feature [data-action="longevity-guides"]');
- assert.equal($('.longevity-screen h1').textContent,'Health basics');
+ assert.equal($('.longevity-screen h1').textContent, 'Must dos');
  await click('.longevity-screen .task-back');
  assert.equal(document.activeElement.dataset.action,'longevity-guides');
  await click('.longevity-feature [data-action="longevity"]');
@@ -68,7 +68,8 @@ test('Pages runs the actual app without a backend, fake account or stored health
  ]);
  assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,12);
  assert.equal($('.biohacks-story[data-locked="true"]').dataset.id,'green-tea');
- assert.match($('.biohacks-basics-entry').textContent,/Free guides on food, sleep and everyday risks/);
+ assert.deepEqual([...document.querySelectorAll('.biohacks-pane-switch button')].map(button=>button.textContent),['News','Hack','Must dos']);
+ assert.equal($('#biohacks-pane [data-action="longevity-guides"]'),null);
  assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"] [data-kq-icon="lock"]').length,12);
  assert.match($('.biohacks-story[data-id="nmn-aging-evidence"] img').getAttribute('src'), /\/nad-precursors\.webp$/);
  assert.equal($('.biohacks-story[data-locked="true"] .sr-only').textContent,'Subscription required');
@@ -115,8 +116,8 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.match($('.biohacks-findings dd').textContent,/24% fewer/);
  await click('.longevity-screen .task-back');
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'lifestyle');
- await click('[data-action="longevity-guides"]');
- assert.equal($('.longevity-screen h1').textContent,'Health basics');
+ await click('.biohacks-pane-switch [data-pane="guides"]');
+ assert.equal($('.longevity-screen h1').textContent, 'Must dos');
  assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),[
   'food','sleep','recovery','glucose','movement','quit-smoking','alcohol','radiation','pollution','microplastics',
  ]);
@@ -133,12 +134,9 @@ test('Pages runs the actual app without a backend, fake account or stored health
  await click('.longevity-screen .task-back');
  assert.equal(document.activeElement.dataset.id,'food');
  assert.equal($('.biohacks-switch'),null);
- await click('.longevity-screen .task-back');
- assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'lifestyle');
- assert.equal(document.activeElement.dataset.action,'longevity-guides');
- await click('.biohacks-switch [data-section="supplements"]');
+ await click('.biohacks-pane-switch [data-pane="library"]');
  assert.equal($('.biohacks-story').dataset.id,'vitamin-c');
- assert.equal(document.activeElement.dataset.section,'supplements');
+ assert.equal(document.activeElement.dataset.pane,'library');
  for(const [id,result,method] of [
   ['nad-precursors','+17.6 m',/why the trial focused on the legs/i],
   ['creatine-strength','+1.37 kg',/phosphocreatine/],

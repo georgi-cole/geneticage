@@ -84,7 +84,7 @@ export function longevityFeature() {
     <div><h2 id="longevity-feature-title">Biohacks</h2><p>Research on aging</p></div>
     <div class="longevity-feature-actions">
       <button class="text-btn" type="button" data-action="longevity">Explore Biohacks ${uiIcon('forward')}</button>
-      <button class="text-btn" type="button" data-action="longevity-guides">Health basics ${uiIcon('forward')}</button>
+      <button class="text-btn" type="button" data-action="longevity-guides">Must dos ${uiIcon('forward')}</button>
     </div>
   </section>`;
 }
@@ -98,11 +98,7 @@ export function reportLongevityLink(goal) {
 function catalogue(section, subscribed) {
   const category = Object.hasOwn(longevityCategories, section) ? section : defaultLongevityCategory;
   const items = articles.filter(article => article.category === category);
-  return `<div id="biohacks-pane" class="biohacks-library-pane"><button class="biohacks-basics-entry" type="button" data-action="longevity-guides">
-    <span class="biohacks-basics-copy"><strong>Health basics</strong><span>Free guides on food, sleep and everyday risks</span></span>
-    ${studyArtwork(longevityArticle('food'))}
-    ${uiIcon('forward')}
-  </button>
+  return `<div id="biohacks-pane" class="biohacks-library-pane">
   <div class="biohacks-switch" role="group" aria-label="Browse Biohacks">
     ${Object.entries(longevityCategories).map(([id, {label, icon}]) =>
       `<button type="button" data-action="longevity-section" data-section="${id}" aria-pressed="${id === category}" aria-controls="biohacks-topics">${uiIcon(icon)}<span>${label}</span></button>`).join('')}
@@ -115,9 +111,9 @@ function catalogue(section, subscribed) {
 }
 
 function biohacksHeader(pane) {
-  const panes = [['news', 'News'], ['library', 'Library'], ['guides', 'Health basics']];
+  const panes = [['news', 'News'], ['library', 'Hack'], ['guides', 'Must dos']];
   return `<header class="biohacks-heading biohacks-catalogue-heading">
-    <div><h1>${pane === 'guides' ? 'Health basics' : 'Biohacks'}</h1><p>${pane === 'news' ? 'Science for healthier aging' : pane === 'guides' ? 'Evidence-based guides for daily life' : 'Research on aging and immunity'}</p></div>
+    <div><h1>${pane === 'guides' ? 'Must dos' : 'Biohacks'}</h1><p>${pane === 'news' ? 'Science for healthier aging' : pane === 'guides' ? 'Evidence-based guides for daily life' : 'Research on aging and immunity'}</p></div>
     <button class="text-btn biohacks-membership-link" type="button" data-action="membership">Biohacks Plus ${uiIcon('forward')}</button>
   </header>
   <div class="biohacks-pane-switch" role="group" aria-label="Browse Biohacks sections">
@@ -223,7 +219,7 @@ function articleDetail(article) {
   return `<article class="longevity-reading">
     <header class="biohacks-takeaway biohacks-takeaway-illustrated" data-tint="${tint}">
       <div class="biohacks-takeaway-copy">
-        <div class="biohacks-study"><span class="biohacks-symbol">${uiIcon(symbol)}</span>${study ? localized(study.preview.label) : '<span>Health basics</span>'}</div>
+        <div class="biohacks-study"><span class="biohacks-symbol">${uiIcon(symbol)}</span>${study ? localized(study.preview.label) : '<span>Must dos</span>'}</div>
         <h1>${articleText(article, 'title')}</h1>
         <p>${articleText(article, 'summary')}</p>
       </div>
