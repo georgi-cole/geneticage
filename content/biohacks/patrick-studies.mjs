@@ -58,8 +58,8 @@ export const patrickSources = {
   coldImmersionSafety: source('https://www.heart.org/en/news/2022/12/09/youre-not-a-polar-bear-the-plunge-into-cold-water-comes-with-risks', 'American Heart Association · The cold shock response', 'Американска кардиологична асоциация · Реакция при внезапно потапяне в студена вода'),
 };
 
-const study = ({id, category, artwork, sourceIds, protocols, label, lead, measures, mechanism, en, bg, evidence = 'human'}) => ({
-  id, category, artwork, sourceIds, en, bg, evidence, section: 'research', updatedOn: '2026-12-29',
+const study = ({id, category, sourceIds, protocols, label, lead, measures, mechanism, en, bg, evidence = 'human'}) => ({
+  id, category, sourceIds, en, bg, evidence, section: 'research', updatedOn: '2026-12-29',
   researchProtocol: protocols.map(([title, body, sourceIds]) => ({title: pair(title), body: pair(body), sourceIds})),
   study: {
     preview: {label: pair(label), summary: pair(lead)},
@@ -369,7 +369,7 @@ export const patrickStudies = [
     },
   }),
   study({
-    id: 'mustard-cooked-broccoli', category: 'food', artwork: 'broccoli-air-pollution',
+    id: 'mustard-cooked-broccoli', category: 'food',
     sourceIds: ['patrickMustard', 'mustardBroccoliTrial', 'sulforaphaneAbsorption'],
     label: ['Human crossover trial · Food preparation', 'Кръстосано изпитване при хора · Приготвяне на храна'],
     lead: ['A little ground mustard seed increased the amount of a sulforaphane metabolite after cooked broccoli.', 'Малко смлени синапени семена увеличават количеството на продукт от обмяната на сулфорафана след сготвени броколи.'],
@@ -397,7 +397,7 @@ export const patrickStudies = [
     },
   }),
   study({
-    id: 'late-meal-melatonin-gene', category: 'food', artwork: 'earlier-dinner',
+    id: 'late-meal-melatonin-gene', category: 'food',
     sourceIds: ['patrickLateMeal', 'lateMealGenotype'],
     label: ['Randomized crossover trial · Glucose and genetics', 'Рандомизирано кръстосано изпитване · Глюкоза и генетика'],
     lead: ['Glucose rose more after a late-evening test, especially in carriers of one melatonin receptor variant.', 'При късния вечерен тест глюкозата се повишава повече, особено при носителите на един вариант на рецептора за мелатонин.'],
@@ -425,7 +425,7 @@ export const patrickStudies = [
     },
   }),
   study({
-    id: 'exercise-lactate-brain', category: 'lifestyle', artwork: 'cycling-immune-aging',
+    id: 'exercise-lactate-brain', category: 'lifestyle',
     sourceIds: ['patrickLactate', 'sprintBrainStudy', 'humanLactateBdnf', 'activityStart'],
     label: ['Human experiments · Exercise and brain signals', 'Експерименти при хора · Натоварване и сигнали към мозъка'],
     lead: ['After intense cycling, blood lactate and BDNF rose and some thinking tasks improved.', 'След интензивно колоездене лактатът и BDNF в кръвта се повишават, а резултатите на някои когнитивни задачи се подобряват.'],
@@ -453,7 +453,7 @@ export const patrickStudies = [
     },
   }),
   study({
-    id: 'midlife-training-heart-stiffness', category: 'lifestyle', artwork: 'cycling-immune-aging',
+    id: 'midlife-training-heart-stiffness', category: 'lifestyle',
     sourceIds: ['patrickHeartStiffness', 'heartStiffnessTrial', 'activityStart'],
     label: ['Randomized trial · Fitness and cardiac stiffness', 'Рандомизирано изпитване · Физическа форма и скованост на сърцето'],
     lead: ['Two years of progressive exercise helped the left ventricle fill more easily in previously inactive adults.', 'След две години постепенно натоварване лявата камера се пълни по-лесно при хора с преди това заседнал начин на живот.'],
@@ -481,7 +481,7 @@ export const patrickStudies = [
     },
   }),
   study({
-    id: 'bedroom-light-heart', category: 'lifestyle', artwork: 'sleep', evidence: 'observational',
+    id: 'bedroom-light-heart', category: 'lifestyle', evidence: 'observational',
     sourceIds: ['patrickNightLight', 'nightLightHeart'],
     label: ['Wearable cohort · Night light and the heart', 'Наблюдателно проучване · Нощна светлина и сърце'],
     lead: ['People exposed to more light at night had small differences on later heart scans.', 'При хората, изложени на повече светлина през нощта, по-късните образни изследвания показват малки разлики в сърцето.'],
@@ -509,7 +509,7 @@ export const patrickStudies = [
     },
   }),
   study({
-    id: 'cold-plunge-after-lifting', category: 'lifestyle', artwork: 'recovery',
+    id: 'cold-plunge-after-lifting', category: 'lifestyle',
     sourceIds: ['patrickColdLifting', 'coldLiftingReview', 'coldLiftingTrial', 'coldImmersionSafety'],
     label: ['Review of human trials · Muscle growth', 'Преглед на изпитвания при хора · Мускулен растеж'],
     lead: ['Repeated cold immersion immediately after lifting may blunt some muscle growth.', 'Редовното потапяне в студена вода веднага след силова тренировка може да ограничи част от мускулния растеж.'],

@@ -33,7 +33,6 @@ export const episodeStudies = [
   {
     id: "vegetables-protein-first",
     category: "food",
-    artwork: "food",
     sourceIds: ["mealOrderTrial", "mealOrderReview"],
     researchProtocol: [{
       title: pair("Three orders, one meal", "Три подредби, едно и също хранене"),
@@ -74,7 +73,6 @@ export const episodeStudies = [
   {
     id: "combined-aerobic-strength",
     category: "lifestyle",
-    artwork: "movement",
     sourceIds: ["combinedTrainingTrial", "activityStart"],
     researchProtocol: [{
       title: pair("How the trial combined training", "Как са комбинирани тренировките"),
@@ -155,7 +153,6 @@ export const episodeStudies = [
   {
     id: "actual-sleep-duration",
     category: "lifestyle",
-    artwork: "sleep",
     sourceIds: ["sleepExtensionTrial", "sleepTrackingValidation", "sleep"],
     researchProtocol: [{
       title: pair("A longer sleep window at home", "По-дълго време за сън у дома"),
@@ -196,7 +193,6 @@ export const episodeStudies = [
   {
     id: "nmn-aging-evidence",
     category: "supplements",
-    artwork: "nad-precursors",
     sourceIds: ["nmnCardiometabolic", "nmnEuAuthorisation"],
     researchProtocol: [{
       title: pair("Oral NMN in adult trials", "Перорален NMN в изпитвания при възрастни"),
@@ -235,7 +231,6 @@ export const episodeStudies = [
   {
     id: "omega-3-vital",
     category: "supplements",
-    artwork: "vitamin-d-autoimmunity",
     sourceIds: ["omega3Vital", "omega3Safety"],
     researchProtocol: [{
       title: pair("The VITAL fish-oil capsule", "Капсулата с рибено масло във VITAL"),
@@ -276,7 +271,6 @@ export const episodeStudies = [
   {
     id: "glycine-sleep",
     category: "supplements",
-    artwork: "protein-strength",
     sourceIds: ["glycineSleepTrial", "glycineEvidenceReview"],
     researchProtocol: [{
       title: pair("The lab sleep experiment", "Лабораторният експеримент за съня"),
@@ -315,7 +309,6 @@ export const episodeStudies = [
   {
     id: "magnesium-glycinate-sleep",
     category: "supplements",
-    artwork: "vitamin-d-autoimmunity",
     sourceIds: ["magnesiumSleepTrial", "magnesiumSafety"],
     researchProtocol: [{
       title: pair("Elemental magnesium in the trial", "Елементарен магнезий в изпитването"),
@@ -356,7 +349,6 @@ export const episodeStudies = [
   {
     id: "nitric-oxide-products",
     category: "supplements",
-    artwork: "beetroot-pressure",
     sourceIds: ["beetrootReview", "nitricOxideIngredients"],
     researchProtocol: [{
       title: pair("Nitrate measured in beetroot juice", "Измерено количество нитрати в сок от цвекло"),
@@ -397,7 +389,6 @@ export const episodeStudies = [
   {
     id: "weekend-workouts",
     category: "lifestyle",
-    artwork: "cycling-immune-aging",
     sourceIds: ["weekendActivityCohort", "activityStart"],
     researchProtocol: [{
       title: pair("How the study defined the two schedules", "Как са определени двата режима в проучването"),
@@ -438,7 +429,6 @@ export const episodeStudies = [
   {
     id: "late-workout-sleep",
     category: "lifestyle",
-    artwork: "sleep",
     sourceIds: ["lateExerciseSleep", "eveningExerciseReview"],
     researchProtocol: [{
       title: pair("Timing and exercise strain", "Час на тренировка и натоварване"),
@@ -479,7 +469,6 @@ export const episodeStudies = [
   {
     id: "meals-around-training",
     category: "food",
-    artwork: "food",
     sourceIds: ["fedExerciseReview", "trainingProteinTiming"],
     researchProtocol: [{
       title: pair("Eating and fasting in the exercise studies", "Хранене и гладуване в проучванията"),

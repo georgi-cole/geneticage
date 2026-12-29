@@ -88,7 +88,7 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.deepEqual([...document.querySelectorAll('.biohacks-pane-switch button')].map(button=>button.textContent),['News','Hacks','Must dos']);
  assert.equal($('#biohacks-pane [data-action="longevity-guides"]'),null);
  assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"] [data-kq-icon="lock"]').length,21);
- assert.match($('.biohacks-story[data-id="nmn-aging-evidence"] img').getAttribute('src'), /\/nad-precursors\.webp$/);
+ assert.match($('.biohacks-story[data-id="nmn-aging-evidence"] img').getAttribute('src'), /\/nmn-aging-evidence\.webp$/);
  assert.equal($('.biohacks-story[data-locked="true"] .sr-only').textContent,'Subscription required');
  assert.equal($('.biohacks-story').dataset.id,'vitamin-c');
  assert.match($('.biohacks-story .biohacks-story-text').textContent,/3½ to 4 years younger/);

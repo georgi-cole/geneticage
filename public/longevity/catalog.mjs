@@ -2110,7 +2110,6 @@ export const articles = [
     "id": "vegetables-protein-first",
     "category": "food",
     "section": "research",
-    "artwork": "food",
     "locked": true,
     "study": {
       "preview": {
@@ -2135,7 +2134,6 @@ export const articles = [
     "id": "combined-aerobic-strength",
     "category": "lifestyle",
     "section": "research",
-    "artwork": "movement",
     "locked": true,
     "study": {
       "preview": {
@@ -2184,7 +2182,6 @@ export const articles = [
     "id": "actual-sleep-duration",
     "category": "lifestyle",
     "section": "research",
-    "artwork": "sleep",
     "locked": true,
     "study": {
       "preview": {
@@ -2209,7 +2206,6 @@ export const articles = [
     "id": "nmn-aging-evidence",
     "category": "supplements",
     "section": "research",
-    "artwork": "nad-precursors",
     "locked": true,
     "study": {
       "preview": {
@@ -2234,7 +2230,6 @@ export const articles = [
     "id": "omega-3-vital",
     "category": "supplements",
     "section": "research",
-    "artwork": "vitamin-d-autoimmunity",
     "locked": true,
     "study": {
       "preview": {
@@ -2259,7 +2254,6 @@ export const articles = [
     "id": "glycine-sleep",
     "category": "supplements",
     "section": "research",
-    "artwork": "protein-strength",
     "locked": true,
     "study": {
       "preview": {
@@ -2284,7 +2278,6 @@ export const articles = [
     "id": "magnesium-glycinate-sleep",
     "category": "supplements",
     "section": "research",
-    "artwork": "vitamin-d-autoimmunity",
     "locked": true,
     "study": {
       "preview": {
@@ -2309,7 +2302,6 @@ export const articles = [
     "id": "nitric-oxide-products",
     "category": "supplements",
     "section": "research",
-    "artwork": "beetroot-pressure",
     "locked": true,
     "study": {
       "preview": {
@@ -2334,7 +2326,6 @@ export const articles = [
     "id": "weekend-workouts",
     "category": "lifestyle",
     "section": "research",
-    "artwork": "cycling-immune-aging",
     "locked": true,
     "study": {
       "preview": {
@@ -2359,7 +2350,6 @@ export const articles = [
     "id": "late-workout-sleep",
     "category": "lifestyle",
     "section": "research",
-    "artwork": "sleep",
     "locked": true,
     "study": {
       "preview": {
@@ -2384,7 +2374,6 @@ export const articles = [
     "id": "meals-around-training",
     "category": "food",
     "section": "research",
-    "artwork": "food",
     "locked": true,
     "study": {
       "preview": {
@@ -2625,7 +2614,6 @@ export const articles = [
     "id": "mustard-cooked-broccoli",
     "category": "food",
     "section": "research",
-    "artwork": "broccoli-air-pollution",
     "locked": true,
     "study": {
       "preview": {
@@ -2650,7 +2638,6 @@ export const articles = [
     "id": "late-meal-melatonin-gene",
     "category": "food",
     "section": "research",
-    "artwork": "earlier-dinner",
     "locked": true,
     "study": {
       "preview": {
@@ -2675,7 +2662,6 @@ export const articles = [
     "id": "exercise-lactate-brain",
     "category": "lifestyle",
     "section": "research",
-    "artwork": "cycling-immune-aging",
     "locked": true,
     "study": {
       "preview": {
@@ -2700,7 +2686,6 @@ export const articles = [
     "id": "midlife-training-heart-stiffness",
     "category": "lifestyle",
     "section": "research",
-    "artwork": "cycling-immune-aging",
     "locked": true,
     "study": {
       "preview": {
@@ -2725,7 +2710,6 @@ export const articles = [
     "id": "bedroom-light-heart",
     "category": "lifestyle",
     "section": "research",
-    "artwork": "sleep",
     "locked": true,
     "study": {
       "preview": {
@@ -2750,7 +2734,6 @@ export const articles = [
     "id": "cold-plunge-after-lifting",
     "category": "lifestyle",
     "section": "research",
-    "artwork": "recovery",
     "locked": true,
     "study": {
       "preview": {
