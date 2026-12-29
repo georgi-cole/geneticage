@@ -1,0 +1,132 @@
+{
+  "publishedOn": "2026-12-29",
+  "category": {
+    "en": "Meal timing & blood pressure",
+    "bg": "Час на хранене и кръвно налягане"
+  },
+  "readMinutes": 2,
+  "title": {
+    "en": "What changed when researchers timed dinner around bedtime?",
+    "bg": "Какво се промени, когато вечерята беше съобразена с часа за сън?"
+  },
+  "summary": {
+    "en": "A randomized trial tracked what happened to blood pressure overnight when people finished eating earlier and fasted longer.",
+    "bg": "Рандомизирано проучване проследява нощното кръвно налягане при по-ранно приключване на храненето и по-дълга пауза до сутринта."
+  },
+  "standfirst": {
+    "en": "After about 7½ weeks, one measure of nighttime blood pressure improved. The trial’s main measure of insulin sensitivity did not clearly improve.",
+    "bg": "След около 7½ седмици се подобрява един показател за нощното кръвно налягане. Основната мярка за инсулинова чувствителност не показва ясно подобрение."
+  },
+  "cardStat": {
+    "value": {
+      "en": "7½ weeks",
+      "bg": "7½ седмици"
+    },
+    "label": {
+      "en": "average trial duration",
+      "bg": "средна продължителност"
+    }
+  },
+  "art": {
+    "path": "biohacks/earlier-dinner.webp",
+    "mode": "object"
+  },
+  "sections": [
+    {
+      "tone": "number",
+      "eyebrow": {
+        "en": "Blood pressure during sleep",
+        "bg": "Кръвно налягане по време на сън"
+      },
+      "blocks": [
+        {
+          "type": "metrics",
+          "items": [
+            {
+              "value": {
+                "en": "+3.5 points",
+                "bg": "+3,5 пункта"
+              },
+              "label": {
+                "en": "Average increase in diastolic dipping in the longer-fasting group",
+                "bg": "Средно увеличение на нощния спад на диастолното налягане в групата с по-дълга пауза"
+              }
+            },
+            {
+              "value": {
+                "en": "39",
+                "bg": "39"
+              },
+              "label": {
+                "en": "adults with overweight or obesity completed the trial",
+                "bg": "възрастни с наднормено тегло или затлъстяване завършват проучването"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Dipping is the percentage by which blood pressure falls from daytime to nighttime. Here the increase was 3.5 percentage points, not a 3.5 mmHg change.",
+            "bg": "Нощният спад е процентът, с който кръвното налягане намалява от деня към нощта. Тук увеличението е с 3,5 процентни пункта."
+          }
+        }
+      ],
+      "source": "grimaldi",
+      "sourceLabel": {
+        "en": "Read the randomized trial",
+        "bg": "Вижте рандомизираното проучване"
+      }
+    },
+    {
+      "tone": "trial",
+      "title": {
+        "en": "Two changes were tested together.",
+        "bg": "Две промени са изпитани заедно"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The intervention group finished eating at least three hours before sleep and fasted 13–16 hours overnight. The control group kept its usual 11–13-hour fast. Both groups dimmed lights before bed.",
+            "bg": "Интервенционната група приключва храненето поне три часа преди сън и не приема храна през следващите 13–16 часа. Контролната група запазва обичайната нощна пауза от 11–13 часа. И двете групи намаляват осветлението преди сън."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Diastolic dipping improved compared with the control group. The Matsuda Index, the other main outcome, showed no clear improvement. This small trial cannot tell us how much of the result came from eating earlier versus fasting longer.",
+            "bg": "Нощният спад на диастолното налягане се подобрява спрямо контролната група. Другият основен показател, индексът на Мацуда, не показва ясно подобрение. Малкото проучване не може да отдели ефекта на по-ранното хранене от този на по-дългата пауза."
+          }
+        }
+      ]
+    },
+    {
+      "tone": "practice",
+      "title": {
+        "en": "Count back from your own bedtime.",
+        "bg": "Бройте назад от своя час за сън"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Notice the gap between your last meal and when you usually go to sleep. The trial used each person’s bedtime as the reference. The three-hour gap was part of the study protocol alongside a longer fast.",
+            "bg": "Обърнете внимание колко време минава между последното ви хранене и обичайния час за сън. В проучването ориентир е часът за сън на всеки участник. Тричасовата пауза е част от протокола заедно с удълженото нощно гладуване."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "grimaldi",
+      "url": "https://doi.org/10.1161/ATVBAHA.125.323355",
+      "title": {
+        "en": "Sleep-aligned fasting and cardiometabolic function",
+        "bg": "Нощна пауза в храненето според часа за сън и кардиометаболитни показатели"
+      },
+      "citation": "Grimaldi et al. · Arteriosclerosis, Thrombosis, and Vascular Biology · 2026"
+    }
+  ]
+}

@@ -55,10 +55,10 @@ footer {display:none}
 .longevity-screen h1,.longevity-screen h2,.longevity-screen p {margin:0}
 .biohacks-heading h1 {font-size:clamp(33px,5.5vw,54px);line-height:1.05;font-weight:650;letter-spacing:-.05em}
 .biohacks-heading p {margin-top:8px;color:var(--muted);font-size:14px;line-height:1.5}
-.biohacks-switch {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,470px);gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
-.biohacks-switch button {display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;padding:5px 8px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);font-size:13px;font-weight:650;line-height:1.15;cursor:pointer}
-.biohacks-switch button[aria-pressed=true] {border-color:color-mix(in srgb,var(--accent) 25%,var(--line));background:var(--accent-soft);color:var(--ink)}
-.biohacks-switch button:hover {color:var(--ink)}
+:is(.biohacks-switch,.biohacks-pane-switch) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,470px);gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+:is(.biohacks-switch,.biohacks-pane-switch) button {display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;padding:5px 8px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);font-size:13px;font-weight:650;line-height:1.15;cursor:pointer}
+:is(.biohacks-switch,.biohacks-pane-switch) button[aria-pressed=true] {border-color:color-mix(in srgb,var(--accent) 25%,var(--line));background:var(--accent-soft);color:var(--ink)}
+:is(.biohacks-switch,.biohacks-pane-switch) button:hover {color:var(--ink)}
 .biohacks-switch svg {width:17px;height:17px;flex:none}
 .biohacks-collection {display:grid;gap:14px}
 .biohacks-empty {padding:16px;border:1px solid var(--line);border-radius:14px;color:var(--muted)}

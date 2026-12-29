@@ -35,6 +35,7 @@ import {references,clockComparison} from './evidence.mjs';
 import {birthYearAge} from './profile-age.mjs';
 import {longevityArticle,longevityFeature,longevitySource,renderLongevity,renderMembership,reportLongevityLink} from './longevity-ui.mjs';
 import {defaultLongevityCategory,longevityCategories} from './longevity/catalog.mjs';
+import {newsSource,newsStory,startNewsLaunch} from './news-ui.mjs';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state={...freshAssessment(),view:'home'},draftBackup=null;
 const parkedAssessments=new Map();
@@ -84,6 +85,7 @@ initializeLaunch();
 initializeLabFeedback({getState:()=>state});
 const today=()=>new Date().toLocaleDateString('en-CA');
 const memberArticles=new Map();
+let featuredNewsId=startNewsLaunch();
 const activeMember=()=>Boolean(account()&&auth.membership?.active&&auth.membership.periodEnd>Date.now()/1000);
 async function api(path,method='GET',data){if(PAGES_PREVIEW)throw new Error('Cloud services are unavailable in the GitHub Pages preview.');const csrf=auth.csrf;const timeout=/^store-(?:report|membership)\/(?:complete|refresh)$/.test(path)?35000:10000;const response=await accountFetch(path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(timeout),headers:method==='GET'?{}:{'Content-Type':'application/json','X-KQ-CSRF':csrf||''},...(data===undefined?{}:{body:JSON.stringify(data)})});let result;try{result=await response.json();}catch{throw new Error('Account storage could not be reached. Please try again.');}if(!response.ok){if(response.status===401&&auth.csrf===csrf){auth.authenticated=false;auth.profile=null;auth.history=[];auth.purchases=[];auth.reportReview=false;auth.membership=null;auth.storePurchases=null;auth.storeMembership=null;auth.storeMembershipOffer=null;memberArticles.clear();overviewSnapshots.clear();}throw Object.assign(new Error(result.error||'Your request could not be completed.'),{status:response.status});}return result;}
 let accountRefresh=null;
@@ -138,7 +140,7 @@ const returnFields={
  account:['accountTab','libraryPage','showSampleTrends','trendSeries'],report:['reportTab','reportEdition'],results:['resultTab'],
  consent:['goal'],questionnaire:['goal','step','questionIndex'],review:['goal'],
  labs:['goal','labStep'],heart:['heartStep','heartReviewEdit','heartCompleteVascularAge','heartSpecialist'],
- system:['systemStep','systemMode','systemReviewField','systemReturnStep','systemBase'],longevity:['longevityId','longevitySection'],membership:['membershipTopic','membershipMessage'],
+ system:['systemStep','systemMode','systemReviewField','systemReturnStep','systemBase'],longevity:['longevityId','longevitySection','longevityNewsId'],membership:['membershipTopic','membershipMessage'],
 };
 const navigationHistory=createNavigationHistory({
  read:historyPoint,
@@ -206,7 +208,7 @@ async function membershipReturn(){
  const url=new URL(location.href),completed=url.searchParams.get('biohacks')==='complete';
  url.searchParams.delete('biohacks');url.hash='';
  history.replaceState(history.state,'',url);
- state.longevityId=undefined;state.longevitySection=defaultLongevityCategory;
+ state.longevityId=undefined;state.longevityNewsId=undefined;state.longevitySection=defaultLongevityCategory;
  gotoRoot('longevity',{replace:true});
  showMembership();
  if(!completed||!account())return;
@@ -217,7 +219,8 @@ async function membershipReturn(){
 function returnPoint(opener,{restore='',editStep=''}={}){
  const view=state.view;
  const position=Object.fromEntries((returnFields[view]||[]).map(key=>[key,state[key]]));
- const label=view==='account'?accountLabels[state.accountTab]:view==='longevity'&&state.longevitySection==='guides'?'Health basics':screenLabels[view]||systemAssessment(state.assessmentType)?.title;
+ const longevityLabel=state.longevitySection==='guides'?'Health basics':state.longevitySection==='news'?'Science News':'Biohacks';
+ const label=view==='account'?accountLabels[state.accountTab]:view==='longevity'?longevityLabel:screenLabels[view]||systemAssessment(state.assessmentType)?.title;
  const focus=opener?.closest('#main')?{...opener.dataset}:null;
  return {view,position,label,focus,scrollTop:$('#main').scrollTop,reportScrollTop:$('.report-workspace .report-paper')?.scrollTop,
   entry:navigationHistory.position,editStep,restore,
@@ -228,7 +231,7 @@ function historyPoint(){
  const keyParts={
   account:[state.accountTab],consent:[state.goal],questionnaire:[state.step,state.questionIndex],
   labs:[state.labStep],heart:[state.heartStep,state.heartReviewEdit],
-  system:[state.assessmentType,state.systemStep,state.systemMode],longevity:[state.longevityId,state.longevitySection==='guides'],membership:[state.membershipTopic],
+  system:[state.assessmentType,state.systemStep,state.systemMode],longevity:[state.longevityId,state.longevityNewsId,state.longevitySection],membership:[state.membershipTopic],
  };
  const key=JSON.stringify([point.view,...(keyParts[point.view]||[])]);
  return {...point,key,parent:returnTrail.at(-1)?.entry,trail:[...returnTrail],draft:state,backup:draftBackup,overviewType};
@@ -774,7 +777,7 @@ function render(){
  const {view}=state,main=$('#main');
  if(view==='report'||view==='results')restoreSavedStatus(state);
  document.body.dataset.view=view;
- const views={home,consent,questionnaire,review,labs:labForm,heart:heartForm,system:systemForm,results:result,report,consult:consultation,account:dashboard,enquiry:()=>enquiryDone(state.enquiry),longevity:()=>renderLongevity(state.longevityId,state.longevitySection,{subscribed:activeMember(),memberArticle:memberArticles.get(state.longevityId)}),membership:membershipScreen};
+ const views={home,consent,questionnaire,review,labs:labForm,heart:heartForm,system:systemForm,results:result,report,consult:consultation,account:dashboard,enquiry:()=>enquiryDone(state.enquiry),longevity:()=>renderLongevity(state.longevityId,state.longevitySection,{subscribed:activeMember(),memberArticle:memberArticles.get(state.longevityId),newsId:state.longevityNewsId,featuredNewsId}),membership:membershipScreen};
  main.innerHTML=(views[view]||home)();
  const screen=main.firstElementChild;
  if(['consent','review','results'].includes(view)||view==='report'&&screen?.matches('.report-workspace')||['longevity','membership'].includes(view)&&returnTrail.length){
@@ -1136,10 +1139,12 @@ function loadSample(type,opener,view='results'){
  goto(view);
 }
 document.addEventListener('click',async e=>{
- const source=e.target.closest('a[data-longevity-source]');
+ const source=e.target.closest('a[data-longevity-source],a[data-news-source]');
  if(NATIVE_APP&&source){
   e.preventDefault();
-  const citation=longevitySource(source.dataset.longevitySource);
+  const citation=source.dataset.newsSource
+   ? newsSource(state.longevityNewsId,source.dataset.newsSource)
+   : longevitySource(source.dataset.longevitySource);
   if(citation){
    try{await globalThis.Capacitor.Plugins.Browser.open({url:citation.url});}
    catch{modal('Could not open the source',`<p data-no-translate>${esc(citation.url)}</p><button class="btn" data-action="close">Close</button>`);}
@@ -1193,8 +1198,24 @@ document.addEventListener('click',async e=>{
  }
  if(act==='longevity-home'){
   state.longevityId=undefined;
-  state.longevitySection=defaultLongevityCategory;
+  state.longevityNewsId=undefined;
+  state.longevitySection='news';
   gotoRoot('longevity');
+  return;
+ }
+ if(act==='longevity-pane'){
+  const pane=b.dataset.pane;
+  if(state.view!=='longevity'||state.longevityId||state.longevityNewsId||!['news','library','guides'].includes(pane)||b.getAttribute('aria-pressed')==='true')return;
+  state.longevitySection=pane==='library'?defaultLongevityCategory:pane;
+  goto('longevity',0,{replace:true});
+  $('.biohacks-pane-switch button[aria-pressed="true"]')?.focus({preventScroll:true});
+  return;
+ }
+ if(act==='news-story'){
+  if(state.view!=='longevity'||state.longevitySection!=='news'||state.longevityNewsId||!newsStory(b.dataset.id))return;
+  rememberReturn(b);
+  state.longevityNewsId=b.dataset.id;
+  goto('longevity');
   return;
  }
  if(act==='longevity-section'){
@@ -1202,7 +1223,7 @@ document.addEventListener('click',async e=>{
   if(state.view!=='longevity'||state.longevityId||!Object.hasOwn(longevityCategories,section)||b.getAttribute('aria-pressed')==='true')return;
   state.longevitySection=section;
   goto('longevity',0,{replace:true});
-  $('.biohacks-switch button[aria-pressed="true"]')?.focus({preventScroll:true});
+  $('.biohacks-library-pane .biohacks-switch button[aria-pressed="true"]')?.focus({preventScroll:true});
   return;
  }
  if(act==='longevity'||act==='longevity-article'||act==='longevity-guides'){
@@ -1228,6 +1249,7 @@ document.addEventListener('click',async e=>{
   }
   rememberReturn(b);
   state.longevityId=article?.id;
+  state.longevityNewsId=undefined;
   if(!article)state.longevitySection=act==='longevity-guides'?'guides':defaultLongevityCategory;
   goto('longevity');
   return;
@@ -1781,7 +1803,15 @@ listenForProviderReturn(finishProviderSignIn);
 if(NATIVE_APP){
  listenForNativeReports((...args)=>{if(!nativeReportCheckout()||!account())throw new Error('Sign in to verify your purchase.');return api(...args);},()=>{void refreshAccount();});
  listenForNativeMembership((...args)=>{if(!auth.storeMembership?.[reportStorePlatform()]||!account())throw new Error('Sign in to verify your purchase.');return api(...args);},()=>{void refreshAccount();});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&account()&&(nativeReportCheckout()||auth.storeMembership||auth.membership?.canManage))void refreshAccount();});
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)return;
+  const nextFeaturedNewsId=startNewsLaunch();
+  if(nextFeaturedNewsId!==featuredNewsId){
+   featuredNewsId=nextFeaturedNewsId;
+   if(state.view==='longevity'&&state.longevitySection==='news'&&!state.longevityNewsId)render();
+  }
+  if(account()&&(nativeReportCheckout()||auth.storeMembership||auth.membership?.canManage))void refreshAccount();
+ });
 }
 initializeAppearance();
 render();

@@ -6,7 +6,7 @@ Mobile-friendly full-stack Site with Apple, Google and email-code sign-in, per-u
 
 Current priority: scientific content, design and core functionality. Payment activation is deferred. The private review release enables full report reading without payment through the server setting `REPORT_REVIEW_MODE=true`; this does not create orders or purchased entitlements, and is disabled whenever `PAYMENTS_ENABLED=true`.
 
-[Biohacks](docs/LONGEVITY_LIBRARY.md) brings together practical guides and research articles in English and Bulgarian. Its catalogue records sources, safety information, editorial revisions and clinical review status.
+[Biohacks](docs/LONGEVITY_LIBRARY.md) brings together practical guides and research articles in English and Bulgarian. Its [Science News feed](docs/SCIENCE_NEWS.md) features sourced stories on healthy aging, with a configurable featured article. The Biohacks library records sources, safety information, editorial revisions and clinical review status.
 
 ## Scientific and editorial revision: 4 November 2026
 

@@ -1,0 +1,155 @@
+{
+  "publishedOn": "2026-12-29",
+  "category": {
+    "en": "Aging science",
+    "bg": "Наука за стареенето"
+  },
+  "readMinutes": 3,
+  "title": {
+    "en": "Do we really age faster at 44 and 60?",
+    "bg": "Наистина ли стареем по-бързо на 44 и 60?"
+  },
+  "summary": {
+    "en": "Two studies tracked changes across the body. The headline ages are now under question.",
+    "bg": "Две проучвания проследяват промени в организма. Възрастите, нашумели в медиите, вече са под въпрос."
+  },
+  "standfirst": {
+    "en": "Some markers change sooner than others, even in the same person. Two Stanford studies put that idea to the test. The age peaks that made headlines are now under scrutiny.",
+    "bg": "Някои показатели се променят по-рано от други дори при един и същ човек. Две проучвания на Станфорд изследват тази идея. Пиковете, които влязоха в заглавията, вече са под въпрос."
+  },
+  "cardStat": {
+    "value": {
+      "en": "106 adults",
+      "bg": "106 възрастни"
+    },
+    "label": {
+      "en": "in the original ageotypes study",
+      "bg": "в първото проучване на типовете стареене"
+    }
+  },
+  "art": {
+    "path": "biohacks/nad-precursors.webp",
+    "mode": "object"
+  },
+  "sections": [
+    {
+      "tone": "number",
+      "eyebrow": {
+        "en": "Two cohorts, two questions",
+        "bg": "Две групи, два въпроса"
+      },
+      "blocks": [
+        {
+          "type": "metrics",
+          "items": [
+            {
+              "value": {
+                "en": "106",
+                "bg": "106"
+              },
+              "label": {
+                "en": "Adults profiled in 2020",
+                "bg": "Възрастни с молекулярен профил през 2020 г."
+              }
+            },
+            {
+              "value": {
+                "en": "108",
+                "bg": "108"
+              },
+              "label": {
+                "en": "Adults followed in the 2024 study",
+                "bg": "Възрастни, проследени в проучването от 2024 г."
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The 2020 study described four prominent patterns of molecular change, involving metabolism, immune function, the liver and the kidneys. These were patterns in research data. The authors did not establish a clinical test that assigns a person an ageotype.",
+            "bg": "Проучването от 2020 г. описва четири ясно изразени модела на молекулярна промяна, свързани с обмяната на веществата, имунитета, черния дроб и бъбреците. Това са модели в изследователски данни. Авторите не са създали клиничен тест, който определя типа стареене на отделния човек."
+          }
+        }
+      ],
+      "source": "ahadi",
+      "sourceLabel": {
+        "en": "Read the original ageotypes study",
+        "bg": "Вижте първото проучване"
+      }
+    },
+    {
+      "tone": "trial",
+      "title": {
+        "en": "What happened to the aging cliffs?",
+        "bg": "Какво стана с пиковете на стареене?"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The 2024 paper reported clusters of molecular changes around ages 44 and 60. In the interview, researcher Michael Snyder acknowledges a statistical problem. On 15 July 2026, Nature Aging added an editor’s note questioning the reliability of some of the analyses used to detect the peaks.",
+            "bg": "Публикацията от 2024 г. съобщава за струпвания на молекулярни промени около 44- и 60-годишна възраст. В интервюто изследователят Майкъл Снайдър признава, че има статистически проблем. На 15 юли 2026 г. Nature Aging добавя редакторска бележка, в която поставя под въпрос надеждността на част от анализите за откриване на пиковете."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The peak ages are too uncertain to use as personal milestones or to schedule a test. Neither study established that people suddenly age faster on their birthday.",
+            "bg": "Предполагаемите възрасти са твърде несигурни, за да служат като лични ориентири или основание за изследване. Нито едно от двете проучвания не установява, че хората започват да стареят рязко по-бързо на рождения си ден."
+          }
+        }
+      ],
+      "source": "shen",
+      "sourceLabel": {
+        "en": "Read the paper and the editor’s note",
+        "bg": "Вижте публикацията и редакторската бележка"
+      }
+    },
+    {
+      "tone": "practice",
+      "title": {
+        "en": "Give each marker its own timeline.",
+        "bg": "Проследявайте отделните показатели във времето."
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Two familiar numbers, like LDL cholesterol and blood pressure, can move in different directions. If you already track them, compare each with your earlier readings under similar conditions and discuss persistent changes at your usual checkup. A single number or a birthday tells you very little about how the rest of your body is changing.",
+            "bg": "Два познати показателя, като LDL холестерола и кръвното налягане, могат да се променят в различни посоки. Ако вече ги следите, сравнявайте всеки с предишните си стойности, измерени при сходни условия. Обсъдете трайните промени на обичайния си преглед. Една стойност или един рожден ден дават малко информация за промените в останалата част от организма."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ahadi",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7301912/",
+      "title": {
+        "en": "Personal aging markers and ageotypes",
+        "bg": "Индивидуални показатели и типове стареене"
+      },
+      "citation": "Ahadi et al. · Nature Medicine, 2020"
+    },
+    {
+      "id": "shen",
+      "url": "https://www.nature.com/articles/s43587-024-00692-2",
+      "title": {
+        "en": "Molecular changes across adulthood and the 2026 editor’s note",
+        "bg": "Молекулярни промени в зряла възраст и редакторската бележка от 2026 г."
+      },
+      "citation": "Shen et al. · Nature Aging, 2024 · Editor’s Note, 15 July 2026"
+    },
+    {
+      "id": "episode",
+      "url": "https://lifespan.com/products/youll-never-eat-the-same-again-lifespan-with-dr-david-sinclair-season-2-episode-16",
+      "title": {
+        "en": "Interview with Michael Snyder, 01:10:43–01:14:24",
+        "bg": "Интервю с Майкъл Снайдър, 01:10:43–01:14:24"
+      },
+      "citation": "Lifespan with David Sinclair · S2 E16"
+    }
+  ]
+}

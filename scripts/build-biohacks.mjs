@@ -3,8 +3,8 @@ import {articles, defaultLongevityCategory, freeBiohacks, longevityCategories, s
 
 const publicArticles = articles.map(article => {
   if (!article.study || freeBiohacks.has(article.id)) return article;
-  const {id, category, section, study, en, bg} = article;
-  return {id, category, section, locked: true, study: {preview: study.preview}, en: {title: en.title}, bg: {title: bg.title}};
+  const {id, category, section, artwork, study, en, bg} = article;
+  return {id, category, section, ...(artwork ? {artwork} : {}), locked: true, study: {preview: study.preview}, en: {title: en.title}, bg: {title: bg.title}};
 });
 const output = new URL('../public/longevity/catalog.mjs', import.meta.url);
 const exports = {articles: publicArticles, defaultLongevityCategory, longevityCategories, sources};

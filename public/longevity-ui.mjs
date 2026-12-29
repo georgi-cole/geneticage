@@ -1,6 +1,7 @@
 import {escapeHTML as esc, uiIcon} from './ui-components.mjs';
 import {articles, defaultLongevityCategory, longevityCategories, sources} from './longevity/catalog.mjs';
 import {BIOHACKS_AMOUNT, BIOHACKS_CURRENCY} from './longevity/plan.mjs';
+import {newsStory, renderNewsFeed, renderNewsStory} from './news-ui.mjs';
 
 const topics = {
   movement: ['fitness', 'copper'],
@@ -61,7 +62,7 @@ function disclaimerBlock() {
 function studyArtwork(article) {
   return `<span class="biohacks-study-art" data-artwork="${esc(article.id)}">
     <span class="biohacks-art-object">
-      <img src="/assets/biohacks/${esc(article.id)}.webp" width="560" height="560" alt="" decoding="async" loading="lazy">
+      <img src="/assets/biohacks/${esc(article.artwork ?? article.id)}.webp" width="560" height="560" alt="" decoding="async" loading="lazy">
       <span class="biohacks-art-gloss" aria-hidden="true"></span>
     </span>
   </span>`;
@@ -97,11 +98,7 @@ export function reportLongevityLink(goal) {
 function catalogue(section, subscribed) {
   const category = Object.hasOwn(longevityCategories, section) ? section : defaultLongevityCategory;
   const items = articles.filter(article => article.category === category);
-  return `<header class="biohacks-heading biohacks-catalogue-heading">
-    <div><h1>Biohacks</h1><p>Research on aging and immunity</p></div>
-    <button class="text-btn biohacks-membership-link" type="button" data-action="membership">Biohacks Plus ${uiIcon('forward')}</button>
-  </header>
-  <button class="biohacks-basics-entry" type="button" data-action="longevity-guides">
+  return `<div id="biohacks-pane" class="biohacks-library-pane"><button class="biohacks-basics-entry" type="button" data-action="longevity-guides">
     <span class="biohacks-basics-copy"><strong>Health basics</strong><span>Free guides on food, sleep and everyday risks</span></span>
     ${studyArtwork(longevityArticle('food'))}
     ${uiIcon('forward')}
@@ -114,7 +111,18 @@ function catalogue(section, subscribed) {
     ${items.length
       ? `<ul class="biohacks-cards">${items.map(article => articleCard(article, subscribed)).join('')}</ul>`
       : '<p class="biohacks-empty">No studies in this category yet.</p>'}
-  </section>`;
+  </section></div>`;
+}
+
+function biohacksHeader(pane) {
+  const panes = [['news', 'News'], ['library', 'Library'], ['guides', 'Health basics']];
+  return `<header class="biohacks-heading biohacks-catalogue-heading">
+    <div><h1>${pane === 'guides' ? 'Health basics' : 'Biohacks'}</h1><p>${pane === 'news' ? 'Science for healthier aging' : pane === 'guides' ? 'Evidence-based guides for daily life' : 'Research on aging and immunity'}</p></div>
+    <button class="text-btn biohacks-membership-link" type="button" data-action="membership">Biohacks Plus ${uiIcon('forward')}</button>
+  </header>
+  <div class="biohacks-pane-switch" role="group" aria-label="Browse Biohacks sections">
+    ${panes.map(([id, label]) => `<button type="button" data-action="longevity-pane" data-pane="${id}" aria-pressed="${id === pane}" aria-controls="biohacks-pane">${label}</button>`).join('')}
+  </div>`;
 }
 
 const price = locale => new Intl.NumberFormat(locale, {style: 'currency', currency: BIOHACKS_CURRENCY.toUpperCase()}).format(BIOHACKS_AMOUNT / 100);
@@ -157,11 +165,11 @@ export function renderMembership({topic, subscribed, pending, canManage, canChec
 
 function guideLibrary() {
   const groups = [['daily','Food, sleep & movement'], ['substances','Smoking & alcohol'], ['exposures','Everyday exposures']];
-  return `<header class="biohacks-heading"><h1>Health basics</h1><p>Evidence-based guides for daily life</p></header>
+  return `<div id="biohacks-pane" class="biohacks-library-pane">
     ${groups.map(([group, label]) => `<section class="biohacks-collection" aria-labelledby="basics-${group}">
       <h2 class="biohacks-guide-group" id="basics-${group}">${label}</h2>
       <ul class="biohacks-cards">${articles.filter(article => article.guide?.group === group).map(article => articleCard(article)).join('')}</ul>
-    </section>`).join('')}`;
+    </section>`).join('')}</div>`;
 }
 
 function formatDate(value) {
@@ -241,12 +249,16 @@ function articleDetail(article) {
   </article>`;
 }
 
-export function renderLongevity(id, section = defaultLongevityCategory, {subscribed = false, memberArticle} = {}) {
+export function renderLongevity(id, section = defaultLongevityCategory, {subscribed = false, memberArticle, newsId, featuredNewsId} = {}) {
+  const story = newsStory(newsId);
+  if (story) return `<div class="wrap app-screen news-reader-screen">${renderNewsStory(story)}</div>`;
   const card = longevityArticle(id);
   const article = card?.locked ? subscribed && memberArticle?.id === id && memberArticle : card;
-  const content = article ? articleDetail(article) : section === 'guides' ? guideLibrary() : catalogue(section, subscribed);
+  const pane = ['news', 'guides'].includes(section) ? section : 'library';
+  const content = article ? articleDetail(article)
+    : biohacksHeader(pane) + (pane === 'news' ? renderNewsFeed(featuredNewsId) : pane === 'guides' ? guideLibrary() : catalogue(section, subscribed));
   return `<div class="wrap app-screen longevity-screen${article ? ' biohacks-article-screen' : ''}">
     ${content}
-    ${disclaimerBlock()}
+    ${article || pane !== 'news' ? disclaimerBlock() : ''}
   </div>`;
 }

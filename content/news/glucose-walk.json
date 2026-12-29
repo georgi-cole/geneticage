@@ -1,0 +1,146 @@
+{
+  "publishedOn": "2026-12-29",
+  "category": {
+    "en": "Movement & glucose",
+    "bg": "Движение и кръвна захар"
+  },
+  "readMinutes": 2,
+  "title": {
+    "en": "A 10-minute walk changed the blood sugar response to a glucose drink",
+    "bg": "10 минути ходене променят реакцията на кръвната захар след прием на глюкоза"
+  },
+  "summary": {
+    "en": "Twelve adults tried a short walk and sitting after the same glucose drink.",
+    "bg": "Дванайсет възрастни опитват кратка разходка и седене след една и съща глюкозна напитка."
+  },
+  "standfirst": {
+    "en": "In a lab experiment, researchers changed what people did just after the drink and measured how high their blood sugar rose.",
+    "bg": "В лабораторен експеримент изследователите променят какво правят участниците веднага след напитката и измерват пика на кръвната захар."
+  },
+  "cardStat": {
+    "value": {
+      "en": "10 min",
+      "bg": "10 мин"
+    },
+    "label": {
+      "en": "walking immediately after the drink",
+      "bg": "ходене веднага след напитката"
+    }
+  },
+  "art": {
+    "path": "biohacks/post-meal-walk.webp",
+    "mode": "object"
+  },
+  "sections": [
+    {
+      "tone": "number",
+      "eyebrow": {
+        "en": "Average glucose peak",
+        "bg": "Среден пик на кръвната захар"
+      },
+      "blocks": [
+        {
+          "type": "metrics",
+          "items": [
+            {
+              "value": {
+                "en": "182 mg/dL",
+                "bg": "182 mg/dL"
+              },
+              "label": {
+                "en": "Sitting after the drink",
+                "bg": "Седене след напитката"
+              }
+            },
+            {
+              "value": {
+                "en": "164 mg/dL",
+                "bg": "164 mg/dL"
+              },
+              "label": {
+                "en": "Walking immediately for 10 minutes",
+                "bg": "10 минути ходене веднага след напитката"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Rounded averages for 12 healthy young adults in a randomized crossover experiment. Each participant completed all three conditions after a 75 g glucose drink.",
+            "bg": "Закръглени средни стойности при 12 здрави млади възрастни в рандомизирано кръстосано проучване. Всеки участник преминава през трите условия след напитка със 75 г глюкоза."
+          }
+        }
+      ],
+      "source": "hashimoto",
+      "sourceLabel": {
+        "en": "Read the lab experiment",
+        "bg": "Вижте лабораторния експеримент"
+      }
+    },
+    {
+      "tone": "trial",
+      "title": {
+        "en": "The first ten minutes.",
+        "bg": "Първите десет минути"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Walking started immediately in the 10-minute condition. In the third condition, people walked for 30 minutes starting half an hour after the drink. The study found no clear difference in peak glucose between the two walks, so it cannot isolate whether timing or duration mattered more.",
+            "bg": "При 10-минутната разходка участниците тръгват веднага. В третото условие ходят 30 минути, започвайки половин час след напитката. Няма ясна разлика в пика между двете разходки, затова проучването не може да отдели ефекта на началния час от ефекта на продължителността."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "A 2026 review of randomized trials found that short movement breaks during prolonged sitting can also reduce short-term post-meal glucose and insulin responses. An ordinary meal, a different person or a longer follow-up could give a different result.",
+            "bg": "Анализ на рандомизирани проучвания от 2026 г. показва, че кратките паузи за движение при продължително седене също могат да намалят краткосрочния отговор на глюкозата и инсулина след хранене. При обичайно хранене, друг човек или по-дълго проследяване резултатът може да е различен."
+          }
+        }
+      ],
+      "source": "zhang",
+      "sourceLabel": {
+        "en": "Read the 2026 review",
+        "bg": "Вижте анализа от 2026 г."
+      }
+    },
+    {
+      "tone": "practice",
+      "title": {
+        "en": "Try moving the walk you already take.",
+        "bg": "Опитайте да преместите обичайната си разходка"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "If a short walk feels comfortable, try taking it soon after a meal instead of saving it for later. The numbers in the graphic come from a glucose drink in a lab.",
+            "bg": "Ако кратка разходка ви е удобна, опитайте скоро след хранене вместо по-късно. Стойностите в графиката са измерени след глюкозна напитка в лаборатория."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "hashimoto",
+      "url": "https://doi.org/10.1038/s41598-025-07312-y",
+      "title": {
+        "en": "Ten minutes of walking after a glucose drink",
+        "bg": "Десет минути ходене след прием на глюкоза"
+      },
+      "citation": "Hashimoto et al. · Scientific Reports · 2025"
+    },
+    {
+      "id": "zhang",
+      "url": "https://www.sciencedirect.com/science/article/pii/S009174352600023X",
+      "title": {
+        "en": "Movement breaks and post-meal metabolism",
+        "bg": "Паузи за движение и метаболизъм след хранене"
+      },
+      "citation": "Zhang et al. · Preventive Medicine · 2026"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "publishedOn": "2026-12-29",
+  "category": {
+    "en": "Hearing & longevity",
+    "bg": "Слух и дълголетие"
+  },
+  "readMinutes": 3,
+  "title": {
+    "en": "Bank your cells or check your hearing? What the evidence says",
+    "bg": "Да съхраните клетки или да проверите слуха си? Какво показват данните"
+  },
+  "summary": {
+    "en": "An interview raised both ideas. A 977-person trial tested one of them.",
+    "bg": "Две идеи от едно интервю. Едната е проучена в изпитване с 977 души."
+  },
+  "standfirst": {
+    "en": "Saving cells for future rejuvenation and making dinner-table conversations easier both came up in the same longevity interview. Hearing care already has a large randomized trial to learn from.",
+    "bg": "Съхранението на клетки за бъдещо подмладяване и по-лесното общуване на маса бяха теми в едно интервю за дълголетие. За грижата за слуха вече има голямо рандомизирано проучване."
+  },
+  "cardStat": {
+    "value": {
+      "en": "977 adults",
+      "bg": "977 възрастни"
+    },
+    "label": {
+      "en": "in a three-year hearing trial",
+      "bg": "в тригодишно проучване на слуха"
+    }
+  },
+  "art": {
+    "path": "biohacks/hearing-in-noise.webp",
+    "mode": "photo",
+    "credit": "Brett Sayles / Pexels",
+    "creditUrl": "https://www.pexels.com/photo/grayscale-photo-of-a-man-with-a-hearing-aid-14682242/"
+  },
+  "sections": [
+    {
+      "tone": "number",
+      "eyebrow": {
+        "en": "Hearing care in a randomized trial",
+        "bg": "Грижа за слуха в рандомизирано проучване"
+      },
+      "blocks": [
+        {
+          "type": "metrics",
+          "items": [
+            {
+              "value": {
+                "en": "977",
+                "bg": "977"
+              },
+              "label": {
+                "en": "Adults aged 70–84 in ACHIEVE",
+                "bg": "Участници на 70–84 г. в ACHIEVE"
+              }
+            },
+            {
+              "value": {
+                "en": "3 years",
+                "bg": "3 години"
+              },
+              "label": {
+                "en": "Follow-up for the cognitive outcome",
+                "bg": "Проследяване на познавателните способности"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "ACHIEVE found no clear difference in cognitive decline across the whole trial. In a prespecified group of 238 older adults with a higher risk of cognitive decline, the hearing-care group declined about 48% more slowly on the study’s composite score. The subgroup finding gives researchers a lead. It leaves individual dementia risk uncertain.",
+            "bg": "В ACHIEVE няма ясна разлика в познавателния спад за цялата група. В предварително определена група от 238 възрастни с по-висок риск спадът по общия познавателен показател е с около 48% по-бавен при получилите грижа за слуха. Този резултат дава насока за следващи изследвания. Индивидуалният риск от деменция остава неясен."
+          }
+        }
+      ],
+      "source": "achieve",
+      "sourceLabel": {
+        "en": "Read the ACHIEVE trial",
+        "bg": "Вижте проучването ACHIEVE"
+      }
+    },
+    {
+      "tone": "trial",
+      "title": {
+        "en": "What can a cell bank actually do today?",
+        "bg": "За какво се използват съхранените клетки днес?"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "Cord blood has established uses in stem-cell transplants for certain blood and immune disorders. The American College of Obstetricians and Gynecologists says the evidence does not support routine private cord blood banking. Storing your own cells today for future age reversal remains speculative.",
+            "bg": "Кръвта от пъпна връв има утвърдени приложения при трансплантации на стволови клетки за някои кръвни и имунни заболявания. Американската колегия по акушерство и гинекология посочва, че данните не подкрепят рутинното частно съхранение на кръв от пъпна връв. Съхранението на собствени клетки с цел бъдещо подмладяване остава хипотеза."
+          }
+        }
+      ],
+      "source": "acog",
+      "sourceLabel": {
+        "en": "Read ACOG’s opinion on cord blood",
+        "bg": "Вижте становището на ACOG"
+      }
+    },
+    {
+      "tone": "practice",
+      "title": {
+        "en": "Start with one noisy room.",
+        "bg": "Започнете с едно шумно място."
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "If you often lose the thread when several people are talking, try sitting closer and away from speakers or music. If it keeps happening, ask a hearing professional about a hearing assessment and mention that background noise is the problem. Easier conversations are a meaningful outcome in their own right.",
+            "bg": "Ако често губите нишката, когато говорят няколко души, опитайте да седнете по-близо до събеседника и по-далеч от музика или високоговорители. Ако това се повтаря, попитайте специалист за проверка на слуха и споменете, че проблемът е фоновият шум. По-лесното общуване само по себе си има значение."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "The interview also floated a study using hearing aids to measure conversations. It shared no results. The daily conversation target mentioned on the show was an example, and there is no validated longevity threshold from this research.",
+            "bg": "В интервюто се обсъжда и идея за проучване, което измерва разговорите чрез слухови апарати. Резултати не са представени. Споменатата дневна цел за разговори е пример, а в тези изследвания няма потвърден праг, свързан с дълголетието."
+          }
+        }
+      ],
+      "source": "episode",
+      "sourceLabel": {
+        "en": "Listen to the discussion at 17:14",
+        "bg": "Чуйте разговора от 17:14"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "achieve",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37478886/",
+      "title": {
+        "en": "Hearing intervention and cognitive decline",
+        "bg": "Грижа за слуха и познавателен спад"
+      },
+      "citation": "Lin et al. · The Lancet, 2023 · ACHIEVE"
+    },
+    {
+      "id": "acog",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30801478/",
+      "title": {
+        "en": "Committee opinion on umbilical cord blood banking",
+        "bg": "Становище за съхранение на кръв от пъпна връв"
+      },
+      "citation": "ACOG Committee Opinion No. 771 · 2019"
+    },
+    {
+      "id": "episode",
+      "url": "https://lifespan.com/products/youll-never-eat-the-same-again-lifespan-with-dr-david-sinclair-season-2-episode-16",
+      "title": {
+        "en": "Interview with Michael Snyder, 17:14–25:32",
+        "bg": "Интервю с Майкъл Снайдър, 17:14–25:32"
+      },
+      "citation": "Lifespan with David Sinclair · S2 E16"
+    }
+  ]
+}
