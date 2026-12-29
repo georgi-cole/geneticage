@@ -3,6 +3,21 @@ import {articles, defaultLongevityCategory, longevityCategories, sources} from '
 import {BIOHACKS_AMOUNT, BIOHACKS_CURRENCY} from './longevity/plan.mjs';
 import {newsStory, renderNewsFeed, renderNewsStory} from './news-ui.mjs';
 
+const lifestyleOrder = new Map([
+  'zoster-vaccine',
+  'exercise-lactate-brain',
+  'bedroom-light-heart',
+  'gum-health',
+  'hearing-in-noise',
+  'saline-nasal-spray',
+  'sauna-heart',
+  'cycling-immune-aging',
+  'caffeine-and-sleep',
+  'daily-sunscreen',
+  'actual-sleep-duration',
+  'combined-aerobic-strength',
+].map((id, index) => [id, index]));
+
 const topics = {
   movement: ['fitness', 'copper'],
   food: ['leaf', 'sage'],
@@ -84,6 +99,10 @@ export function reportLongevityLink(goal) {
 function catalogue(section, subscribed) {
   const category = Object.hasOwn(longevityCategories, section) ? section : defaultLongevityCategory;
   const items = articles.filter(article => article.category === category);
+  if (category === 'lifestyle') {
+    const rank = article => lifestyleOrder.get(article.id) ?? lifestyleOrder.size;
+    items.sort((first, second) => rank(first) - rank(second));
+  }
   return `<div id="biohacks-pane" class="biohacks-library-pane">
   <div class="biohacks-switch" role="group" aria-label="Browse Biohacks">
     ${Object.entries(longevityCategories).map(([id, {label, icon}]) =>

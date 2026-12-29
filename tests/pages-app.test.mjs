@@ -125,13 +125,12 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.equal(document.activeElement.dataset.id,'fermented-foods');
  await click('.biohacks-switch [data-section="lifestyle"]');
  assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),[
-  'cycling-immune-aging','gum-health','zoster-vaccine','saline-nasal-spray',
-  'daily-sunscreen','sauna-heart','caffeine-and-sleep',
-  'combined-aerobic-strength','hearing-in-noise','actual-sleep-duration',
-  'exercise-lactate-brain','bedroom-light-heart',
+  'zoster-vaccine','exercise-lactate-brain','bedroom-light-heart','gum-health',
+  'hearing-in-noise','saline-nasal-spray','sauna-heart','cycling-immune-aging',
+  'caffeine-and-sleep','daily-sunscreen','actual-sleep-duration','combined-aerobic-strength',
  ]);
  assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,9);
- await click('.biohacks-story');
+ await click('.biohacks-story[data-id="cycling-immune-aging"]');
  assert.match($('.biohacks-findings dd').textContent,/125 cyclists/);
  await click('.longevity-screen .task-back');
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'lifestyle');
