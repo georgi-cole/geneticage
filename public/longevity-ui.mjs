@@ -30,7 +30,6 @@ const topics = {
   'gum-health': ['pulse', 'sage'],
   'zoster-vaccine': ['shield', 'lilac'],
   'saline-nasal-spray': ['shield', 'blue'],
-  'post-meal-walk': ['fitness', 'sage'],
   'daily-sunscreen': ['sun', 'copper'],
   'sauna-heart': ['pulse', 'copper'],
   'caffeine-and-sleep': ['eclipse', 'lilac'],

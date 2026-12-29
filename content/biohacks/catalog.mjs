@@ -90,8 +90,6 @@ export const sources = {
   zosterDementiaReview: source('https://pubmed.ncbi.nlm.nih.gov/43083809/', 'Systematic review · Shingles vaccination and dementia risk', 'Систематичен преглед · Ваксина срещу херпес зостер и риск от деменция'),
   zosterEma: source('https://www.ema.europa.eu/en/medicines/human/EPAR/shingrix', 'EMA · Shingles vaccination and approved use', 'EMA · Ваксинация срещу херпес зостер и одобрена употреба'),
   salineSprayTrial: source('https://pubmed.ncbi.nlm.nih.gov/39004091/', 'Little and colleagues · Respiratory illness and nasal sprays', 'Little и съавтори · Дихателни инфекции и спрейове за нос'),
-  walkAfterMealsTrial: source('https://pubmed.ncbi.nlm.nih.gov/27747394/', 'Reynolds and colleagues · Walking after meals in type 2 diabetes', 'Reynolds и съавтори · Ходене след хранене при диабет тип 2'),
-  diabetesExercise: source('https://www.ncbi.nlm.nih.gov/books/NBK279012/', 'Endotext · Physical activity and blood sugar in diabetes', 'Endotext · Физическа активност и кръвна захар при диабет'),
   sunscreenAgingTrial: source('https://pubmed.ncbi.nlm.nih.gov/23732711/', 'Hughes and colleagues · Sunscreen and visible skin aging', 'Hughes и съавтори · Слънцезащита и видимо стареене на кожата'),
   sunscreenGuidance: source('https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/choosing-right-sunscreen', 'American Academy of Dermatology · Choosing sunscreen', 'Американска академия по дерматология · Избор на слънцезащитен продукт'),
   saunaFinnishCohort: source('https://pubmed.ncbi.nlm.nih.gov/25705824/', 'Laukkanen and colleagues · Sauna and cardiovascular mortality', 'Laukkanen и съавтори · Сауна и сърдечносъдова смъртност'),

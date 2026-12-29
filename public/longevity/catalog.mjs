@@ -1771,30 +1771,6 @@ export const articles = [
     }
   },
   {
-    "id": "post-meal-walk",
-    "category": "lifestyle",
-    "section": "research",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Randomized crossover trial in type 2 diabetes",
-          "bg": "Рандомизирано кръстосано изпитване при диабет тип 2"
-        },
-        "summary": {
-          "en": "Walking after each main meal reduced the glucose rise most after dinner.",
-          "bg": "Разходката след всяко основно хранене намалява покачването на кръвната захар най-силно след вечеря."
-        }
-      }
-    },
-    "en": {
-      "title": "The ten-minute walks that softened the dinner glucose rise"
-    },
-    "bg": {
-      "title": "Десетминутните разходки, които смекчиха покачването на захарта след вечеря"
-    }
-  },
-  {
     "id": "daily-sunscreen",
     "category": "lifestyle",
     "section": "research",
@@ -4120,20 +4096,6 @@ export const sources = {
     "label": {
       "en": "Little and colleagues · Respiratory illness and nasal sprays",
       "bg": "Little и съавтори · Дихателни инфекции и спрейове за нос"
-    }
-  },
-  "walkAfterMealsTrial": {
-    "url": "https://pubmed.ncbi.nlm.nih.gov/27747394/",
-    "label": {
-      "en": "Reynolds and colleagues · Walking after meals in type 2 diabetes",
-      "bg": "Reynolds и съавтори · Ходене след хранене при диабет тип 2"
-    }
-  },
-  "diabetesExercise": {
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK279012/",
-    "label": {
-      "en": "Endotext · Physical activity and blood sugar in diabetes",
-      "bg": "Endotext · Физическа активност и кръвна захар при диабет"
     }
   },
   "sunscreenAgingTrial": {

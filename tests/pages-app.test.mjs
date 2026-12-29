@@ -126,11 +126,11 @@ test('Pages runs the actual app without a backend, fake account or stored health
  await click('.biohacks-switch [data-section="lifestyle"]');
  assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),[
   'balance-training','cycling-immune-aging','gum-health','zoster-vaccine','saline-nasal-spray',
-  'post-meal-walk','daily-sunscreen','sauna-heart','caffeine-and-sleep','stair-exercise',
+  'daily-sunscreen','sauna-heart','caffeine-and-sleep','stair-exercise',
   'combined-aerobic-strength','hearing-in-noise','actual-sleep-duration','weekend-workouts','late-workout-sleep',
   'exercise-lactate-brain','midlife-training-heart-stiffness','bedroom-light-heart','cold-plunge-after-lifting',
  ]);
- assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,16);
+ assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,15);
  await click('.biohacks-story');
  assert.match($('.biohacks-findings dd').textContent,/24% fewer/);
  await click('.longevity-screen .task-back');
