@@ -1145,6 +1145,15 @@ function loadSample(type,opener,view='results'){
  goto(view);
 }
 document.addEventListener('click',async e=>{
+ const summary=e.target.closest('[data-report-panel="data"] .report-answer-group > summary');
+ const answerGroup=summary?.parentElement;
+ if(answerGroup&&!answerGroup.open&&window.matchMedia('(max-width: 1000px)').matches){
+  const openSiblings=answerGroup.parentElement.querySelectorAll(':scope > .report-answer-group[open]');
+  for(const group of openSiblings)group.open=false;
+  if(openSiblings.length)window.requestAnimationFrame(()=>{
+   if(answerGroup.isConnected&&answerGroup.open)summary.scrollIntoView?.({block:'nearest'});
+  });
+ }
  const source=e.target.closest('a[data-longevity-source],a[data-news-source]');
  if(NATIVE_APP&&source){
   e.preventDefault();

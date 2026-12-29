@@ -277,6 +277,15 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.equal(document.querySelectorAll('.report-tabs button').length,3);assert.equal(document.querySelector('#report-chapter'),null);
  assert.ok($('[data-report-panel="summary"] .personal-report-document'));
  await click('[data-action="report-tab"][data-tab="data"]');
+ const answerGroups=$('[data-report-panel="data"]').querySelectorAll('details.report-answer-group');
+ assert.ok(answerGroups.length>=2);
+ answerGroups[0].querySelector('summary').click();
+ assert.equal(answerGroups[0].open,true);
+ answerGroups[1].querySelector('summary').click();
+ assert.equal(answerGroups[0].open,false);
+ assert.equal(answerGroups[1].open,true);
+ answerGroups[1].querySelector('summary').click();
+ assert.equal(answerGroups[1].open,false);
  assert.match($('[data-report-panel="data"]').textContent,/Fictional test country/);assert.match($('[data-report-panel="data"]').textContent,/52 years/);
  assert.equal(document.querySelectorAll('[data-reference-source="lab"]').length,1);assert.equal(document.querySelectorAll('[data-reference-source="published"]').length,8);
  assert.ok([...$('[data-report-panel="data"]').querySelectorAll('a')].some(a=>a.href==='https://www.mayocliniclabs.com/test-catalog/Overview/800024'));
