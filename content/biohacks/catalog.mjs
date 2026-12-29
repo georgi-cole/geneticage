@@ -5,6 +5,7 @@ import {supplementStudies} from './supplement-studies.mjs';
 import {healthBasics, healthBasicsSources} from './health-basics.mjs';
 import {newStudies, newSources} from './new-studies.mjs';
 import {episodeStudies, episodeSources} from './episode-studies.mjs';
+import {patrickStudies, patrickSources} from './patrick-studies.mjs';
 
 export const freeBiohacks = new Set([
   'vitamin-c', 'nad-precursors', 'creatine-strength',
@@ -34,6 +35,7 @@ export const sources = {
   creatineStrengthUpdate: source('https://pubmed.ncbi.nlm.nih.gov/42712402/', '2026 systematic review · Creatine with resistance training in older adults', 'Систематичен преглед от 2026 г. · Креатин при силови тренировки в по-напреднала възраст'),
   ...newSources,
   ...episodeSources,
+  ...patrickSources,
   activity: source(existingUrl('activity'), 'WHO · Physical activity recommendations', 'СЗО · Препоръки за физическа активност'),
   activityStart: source('https://www.cdc.gov/physical-activity-basics/guidelines/adults.html', 'CDC · Physical activity for adults', 'CDC · Физическа активност при възрастни'),
   diet: source(existingUrl('diet'), 'WHO · Healthy diet', 'СЗО · Здравословно хранене'),
@@ -569,4 +571,5 @@ export const articles = [
   ...lifestyleStudies,
   ...newStudies,
   ...episodeStudies,
+  ...patrickStudies,
 ];

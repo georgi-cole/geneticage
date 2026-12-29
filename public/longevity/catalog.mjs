@@ -2404,6 +2404,431 @@ export const articles = [
     "bg": {
       "title": "Кога храненето преди тренировка може да помогне?"
     }
+  },
+  {
+    "id": "urolithin-a",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "nad-precursors",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human trials · Muscle endurance",
+          "bg": "Проучвания при хора · Мускулна издръжливост"
+        },
+        "summary": {
+          "en": "Older adults sustained repeated muscle contractions for longer in laboratory tests.",
+          "bg": "По-възрастни хора издържат по-дълго при повтарящи се мускулни съкращения в лаборатория."
+        }
+      }
+    },
+    "en": {
+      "title": "Urolithin A and the muscle endurance you use every day"
+    },
+    "bg": {
+      "title": "Уролитин A и мускулната издръжливост в ежедневието"
+    }
+  },
+  {
+    "id": "sulforaphane-myrosinase",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "broccoli-air-pollution",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human trial · Pollutant breakdown products",
+          "bg": "Изпитване при хора · Продукти от разграждането на замърсители"
+        },
+        "summary": {
+          "en": "A broccoli-sprout drink increased urinary excretion of breakdown products from two air pollutants.",
+          "bg": "Напитка от броколи кълнове увеличава отделянето с урината на продукти от разграждането на два замърсителя на въздуха."
+        }
+      }
+    },
+    "en": {
+      "title": "Sulforaphane. Why the form on the label matters"
+    },
+    "bg": {
+      "title": "Сулфорафан. Защо формата на етикета е важна"
+    }
+  },
+  {
+    "id": "coq10-ubiquinone",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "nad-precursors",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human trial · Statin-related muscle pain",
+          "bg": "Изпитване при хора · Мускулна болка от статини"
+        },
+        "summary": {
+          "en": "CoQ10 helps cells make energy. In a statin trial, muscle pain was similar to placebo.",
+          "bg": "CoQ10 помага на клетките да произвеждат енергия. При изпитване със статин мускулната болка е сходна с тази при плацебо."
+        }
+      }
+    },
+    "en": {
+      "title": "CoQ10 (ubiquinone). What it does for cellular energy"
+    },
+    "bg": {
+      "title": "CoQ10 (убихинон). Ролята му в производството на енергия"
+    }
+  },
+  {
+    "id": "ubiquinol",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "vitamin-d-autoimmunity",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human crossover trial · Absorption",
+          "bg": "Кръстосано изпитване при хора · Усвояване"
+        },
+        "summary": {
+          "en": "A well-formulated ubiquinone and a well-formulated ubiquinol ranked highest for absorption.",
+          "bg": "Добре формулирани продукти с убихинон и с убихинол се усвояват най-добре от сравнените."
+        }
+      }
+    },
+    "en": {
+      "title": "Ubiquinol. Is the more expensive form of CoQ10 better?"
+    },
+    "bg": {
+      "title": "Убихинол. По-добра ли е по-скъпата форма на CoQ10?"
+    }
+  },
+  {
+    "id": "pqq",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "nad-precursors",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Small human studies · Biomarkers and thinking",
+          "bg": "Малки проучвания при хора · Показатели и мислене"
+        },
+        "summary": {
+          "en": "Small studies found changes in some inflammation markers and computerized thinking tests.",
+          "bg": "Малки проучвания отчитат промени в някои показатели за възпаление и компютърни когнитивни тестове."
+        }
+      }
+    },
+    "en": {
+      "title": "PQQ. From energy signals to tests of memory and attention"
+    },
+    "bg": {
+      "title": "PQQ. От енергията в клетките до тестовете за памет и внимание"
+    }
+  },
+  {
+    "id": "cocoa-flavanols",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "green-tea",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human trials · Artery function and heart outcomes",
+          "bg": "Изпитвания при хора · Артериална функция и сърдечносъдови резултати"
+        },
+        "summary": {
+          "en": "High-flavanol cocoa helped arteries widen. The large COSMOS trial found no clear difference in total cardiovascular events.",
+          "bg": "Какаото с повече флаваноли помага на артериите да се разширят. Голямото изпитване COSMOS не отчита ясна разлика в общия брой сърдечносъдови събития."
+        }
+      }
+    },
+    "en": {
+      "title": "Cocoa flavanols and the blood vessels you use on every walk"
+    },
+    "bg": {
+      "title": "Какаови флаваноли и кръвотокът, от който имате нужда при всяка разходка"
+    }
+  },
+  {
+    "id": "ergothioneine",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "plant-variety",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human studies · Absorption and retention",
+          "bg": "Проучвания при хора · Усвояване и задържане"
+        },
+        "summary": {
+          "en": "People absorb ergothioneine from mushrooms and from supplements. Health effects are still being studied.",
+          "bg": "Хората усвояват ерготионеин от гъби и от добавки. Ефектите върху здравето все още се проучват."
+        }
+      }
+    },
+    "en": {
+      "title": "Ergothioneine. What your body gets from mushrooms"
+    },
+    "bg": {
+      "title": "Ерготионеин. Какво получава тялото ви от гъбите"
+    }
+  },
+  {
+    "id": "benfotiamine",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "vitamin-d-autoimmunity",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human trials · Nerve function and cognition",
+          "bg": "Изпитвания при хора · Нервна функция и мислене"
+        },
+        "summary": {
+          "en": "Trials studied benfotiamine in early Alzheimer’s disease and diabetic nerve damage. The main outcomes showed no clear advantage.",
+          "bg": "Изпитванията проучват бенфотиамин при ранна болест на Алцхаймер и диабетно увреждане на нервите. По основните показатели няма ясна полза."
+        }
+      }
+    },
+    "en": {
+      "title": "Benfotiamine. Why researchers are looking at vitamin B₁ and the brain"
+    },
+    "bg": {
+      "title": "Бенфотиамин. Защо се изследва връзката между витамин B₁ и мозъка"
+    }
+  },
+  {
+    "id": "n-acetylcysteine",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "nad-precursors",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Small human trial · GlyNAC and glutathione",
+          "bg": "Малко изпитване при хора · GlyNAC и глутатион"
+        },
+        "summary": {
+          "en": "NAC plus glycine improved glutathione and some measures of physical function in a small older-adult trial.",
+          "bg": "NAC с глицин подобрява глутатиона и някои показатели за физическа функция в малко изпитване при по-възрастни хора."
+        }
+      }
+    },
+    "en": {
+      "title": "NAC. How cells make glutathione and what GlyNAC tested"
+    },
+    "bg": {
+      "title": "NAC. Как клетките произвеждат глутатион и какво тества GlyNAC"
+    }
+  },
+  {
+    "id": "mustard-cooked-broccoli",
+    "category": "food",
+    "section": "research",
+    "artwork": "broccoli-air-pollution",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human crossover trial · Food preparation",
+          "bg": "Кръстосано изпитване при хора · Приготвяне на храна"
+        },
+        "summary": {
+          "en": "A little ground mustard seed increased the amount of a sulforaphane metabolite after cooked broccoli.",
+          "bg": "Малко смлени синапени семена увеличават количеството на продукт от обмяната на сулфорафана след сготвени броколи."
+        }
+      }
+    },
+    "en": {
+      "title": "What a pinch of mustard does to cooked broccoli"
+    },
+    "bg": {
+      "title": "Какво променя щипка синап в сготвените броколи"
+    }
+  },
+  {
+    "id": "berry-smoothie-flavanols",
+    "category": "food",
+    "section": "research",
+    "artwork": "blueberries-arteries",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Small human crossover trial · Absorption",
+          "bg": "Малко кръстосано изпитване при хора · Усвояване"
+        },
+        "summary": {
+          "en": "The banana smoothie reduced the peak blood level of the measured flavanol metabolites.",
+          "bg": "Смутито с банан понижава пиковото ниво в кръвта на измерените продукти от обмяната на флаванолите."
+        }
+      }
+    },
+    "en": {
+      "title": "Why Rhonda Patrick changes what goes into a berry smoothie"
+    },
+    "bg": {
+      "title": "Защо Ронда Патрик променя съставките на смутито си с горски плодове"
+    }
+  },
+  {
+    "id": "pomegranate-urolithin-conversion",
+    "category": "food",
+    "section": "research",
+    "artwork": "plant-variety",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human crossover study · Gut conversion",
+          "bg": "Кръстосано проучване при хора · Превръщане от чревните бактерии"
+        },
+        "summary": {
+          "en": "People made very different amounts of urolithin A after the same pomegranate juice.",
+          "bg": "След един и същ сок от нар хората образуват много различни количества уролитин A."
+        }
+      }
+    },
+    "en": {
+      "title": "Same pomegranate, different results in your gut"
+    },
+    "bg": {
+      "title": "Един и същ нар, различен резултат в червата"
+    }
+  },
+  {
+    "id": "late-meal-melatonin-gene",
+    "category": "food",
+    "section": "research",
+    "artwork": "earlier-dinner",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Randomized crossover trial · Glucose and genetics",
+          "bg": "Рандомизирано кръстосано изпитване · Глюкоза и генетика"
+        },
+        "summary": {
+          "en": "Glucose rose more after a late-evening test, especially in carriers of one melatonin receptor variant.",
+          "bg": "При късния вечерен тест глюкозата се повишава повече, особено при носителите на един вариант на рецептора за мелатонин."
+        }
+      }
+    },
+    "en": {
+      "title": "Why the same late meal can hit your blood sugar differently"
+    },
+    "bg": {
+      "title": "Защо едно и също късно хранене влияе различно на кръвната захар"
+    }
+  },
+  {
+    "id": "exercise-lactate-brain",
+    "category": "lifestyle",
+    "section": "research",
+    "artwork": "cycling-immune-aging",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human experiments · Exercise and brain signals",
+          "bg": "Експерименти при хора · Натоварване и сигнали към мозъка"
+        },
+        "summary": {
+          "en": "After intense cycling, blood lactate and BDNF rose and some thinking tasks improved.",
+          "bg": "След интензивно колоездене лактатът и BDNF в кръвта се повишават, а резултатите на някои когнитивни задачи се подобряват."
+        }
+      }
+    },
+    "en": {
+      "title": "The brain can use lactate made by your muscles"
+    },
+    "bg": {
+      "title": "Мозъкът може да използва лактата, произведен от мускулите"
+    }
+  },
+  {
+    "id": "midlife-training-heart-stiffness",
+    "category": "lifestyle",
+    "section": "research",
+    "artwork": "cycling-immune-aging",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Randomized trial · Fitness and cardiac stiffness",
+          "bg": "Рандомизирано изпитване · Физическа форма и скованост на сърцето"
+        },
+        "summary": {
+          "en": "Two years of progressive exercise helped the left ventricle fill more easily in previously inactive adults.",
+          "bg": "След две години постепенно натоварване лявата камера се пълни по-лесно при хора с преди това заседнал начин на живот."
+        }
+      }
+    },
+    "en": {
+      "title": "How training in midlife made the heart easier to fill"
+    },
+    "bg": {
+      "title": "Как тренировките на средна възраст улесняват пълненето на сърцето"
+    }
+  },
+  {
+    "id": "bedroom-light-heart",
+    "category": "lifestyle",
+    "section": "research",
+    "artwork": "sleep",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Wearable cohort · Night light and the heart",
+          "bg": "Наблюдателно проучване · Нощна светлина и сърце"
+        },
+        "summary": {
+          "en": "People exposed to more light at night had small differences on later heart scans.",
+          "bg": "При хората, изложени на повече светлина през нощта, по-късните образни изследвания показват малки разлики в сърцето."
+        }
+      }
+    },
+    "en": {
+      "title": "Could light in your bedroom show up on a heart scan?"
+    },
+    "bg": {
+      "title": "Може ли светлината в спалнята да личи на ЯМР на сърцето?"
+    }
+  },
+  {
+    "id": "cold-plunge-after-lifting",
+    "category": "lifestyle",
+    "section": "research",
+    "artwork": "recovery",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Review of human trials · Muscle growth",
+          "bg": "Преглед на изпитвания при хора · Мускулен растеж"
+        },
+        "summary": {
+          "en": "Repeated cold immersion immediately after lifting may blunt some muscle growth.",
+          "bg": "Редовното потапяне в студена вода веднага след силова тренировка може да ограничи част от мускулния растеж."
+        }
+      }
+    },
+    "en": {
+      "title": "The trade-off of an ice bath right after lifting"
+    },
+    "bg": {
+      "title": "Какъв е компромисът с ледената вана веднага след силова тренировка"
+    }
   }
 ];
 export const defaultLongevityCategory = "supplements";
@@ -3015,6 +3440,412 @@ export const sources = {
     "label": {
       "en": "CDC · Balance, aerobic activity and strength for older adults",
       "bg": "CDC · Баланс, аеробна активност и сила при по-възрастни хора"
+    }
+  },
+  "patrickUrolithin": {
+    "url": "https://www.foundmyfitness.com/episodes/how-urolithin-a-supports-mitochondrial-health",
+    "label": {
+      "en": "FoundMyFitness · Urolithin A and mitochondrial health",
+      "bg": "FoundMyFitness · Уролитин A и здраве на митохондриите"
+    }
+  },
+  "urolithinEndurance": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35050355/",
+    "label": {
+      "en": "Liu et al. · Urolithin A and muscle endurance in older adults",
+      "bg": "Liu и съавтори · Уролитин A и мускулна издръжливост при по-възрастни хора"
+    }
+  },
+  "urolithinStrength": {
+    "url": "https://doi.org/10.1016/j.xcrm.2022.100633",
+    "label": {
+      "en": "Singh et al. · Urolithin A and muscle strength",
+      "bg": "Singh и съавтори · Уролитин A и мускулна сила"
+    }
+  },
+  "urolithinTiming": {
+    "url": "https://doi.org/10.1001/jamanetworkopen.2026.38047",
+    "label": {
+      "en": "JAMA Network Open · Four-week urolithin A trial",
+      "bg": "JAMA Network Open · Четириседмично изпитване с уролитин A"
+    }
+  },
+  "urolithinEuApplication": {
+    "url": "https://food.ec.europa.eu/food-safety/novel-food/authorisations/summary-applications-and-notifications_en",
+    "label": {
+      "en": "European Commission · Novel food applications",
+      "bg": "Европейска комисия · Заявления за нови храни"
+    }
+  },
+  "patrickSulforaphane": {
+    "url": "https://www.foundmyfitness.com/episodes/the-evidence-behind-four-supplements-rhonda-patrick-takes",
+    "label": {
+      "en": "FoundMyFitness · Sulforaphane, labels and human evidence",
+      "bg": "FoundMyFitness · Сулфорафан, етикети и данни при хора"
+    }
+  },
+  "sulforaphaneAbsorption": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25522265/",
+    "label": {
+      "en": "Atwell et al. · Sulforaphane absorption from sprouts and extract",
+      "bg": "Atwell и съавтори · Усвояване на сулфорафан от кълнове и екстракт"
+    }
+  },
+  "patrickMitochondrialSupplements": {
+    "url": "https://www.foundmyfitness.com/episodes/supplements-mitochondrial-energy-production",
+    "label": {
+      "en": "FoundMyFitness · CoQ10, PQQ and energy production",
+      "bg": "FoundMyFitness · CoQ10, PQQ и производство на енергия"
+    }
+  },
+  "coq10Statins": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25545331/",
+    "label": {
+      "en": "Taylor et al. · CoQ10 and confirmed statin-related muscle pain",
+      "bg": "Taylor и съавтори · CoQ10 и потвърдена мускулна болка от статини"
+    }
+  },
+  "coq10HeartFailure": {
+    "url": "https://www.cochrane.org/evidence/CD008684_coenzyme-q10-sahrabphawahawiclmehlw",
+    "label": {
+      "en": "Cochrane · Coenzyme Q10 in heart failure",
+      "bg": "Cochrane · Коензим Q10 при сърдечна недостатъчност"
+    }
+  },
+  "coq10Formulations": {
+    "url": "https://doi.org/10.1016/j.nut.2018.05.020",
+    "label": {
+      "en": "López-Lluch et al. · A comparison of seven CoQ10 formulations",
+      "bg": "López-Lluch и съавтори · Сравнение на седем формули с CoQ10"
+    }
+  },
+  "coq10Food": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17666877/",
+    "label": {
+      "en": "Ochiai et al. · CoQ10 absorption with food",
+      "bg": "Ochiai и съавтори · Усвояване на CoQ10 с храна"
+    }
+  },
+  "coq10Safety": {
+    "url": "https://www.nccih.nih.gov/health/coenzyme-q10",
+    "label": {
+      "en": "NCCIH · CoQ10 evidence and medication interactions",
+      "bg": "NCCIH · Данни за CoQ10 и взаимодействия с лекарства"
+    }
+  },
+  "coq10Mitochondria": {
+    "url": "https://ods.od.nih.gov/factsheets/primarymitochondrialdisorders-healthprofessional/",
+    "label": {
+      "en": "NIH · CoQ10 forms and mitochondrial energy",
+      "bg": "NIH · Форми на CoQ10 и енергия в митохондриите"
+    }
+  },
+  "patrickUbiquinol": {
+    "url": "https://www.foundmyfitness.com/episodes/how-three-supplements-affect-mitochondrial-health",
+    "label": {
+      "en": "FoundMyFitness · Ubiquinol and mitochondrial health",
+      "bg": "FoundMyFitness · Убихинол и здраве на митохондриите"
+    }
+  },
+  "pqqMarkers": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24231099/",
+    "label": {
+      "en": "Harris et al. · PQQ and markers of inflammation and metabolism",
+      "bg": "Harris и съавтори · PQQ и показатели за възпаление и обмяна"
+    }
+  },
+  "pqqCognition": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34415830/",
+    "label": {
+      "en": "Shiojima et al. · Twelve-week PQQ cognition trial",
+      "bg": "Shiojima и съавтори · Дванадесетседмично изпитване с PQQ и когнитивни тестове"
+    }
+  },
+  "pqqEu": {
+    "url": "https://eur-lex.europa.eu/eli/reg_impl/2018/1122/oj/eng",
+    "label": {
+      "en": "European Union · PQQ conditions of use",
+      "bg": "Европейски съюз · Условия за употреба на PQQ"
+    }
+  },
+  "patrickNacPqq": {
+    "url": "https://www.foundmyfitness.com/episodes/qa-44-dr-rhonda-patrick",
+    "label": {
+      "en": "FoundMyFitness Q&A #44 · NAC and PQQ",
+      "bg": "Въпроси и отговори №44 на FoundMyFitness · NAC и PQQ"
+    }
+  },
+  "patrickCocoa": {
+    "url": "https://www.foundmyfitness.com/episodes/qa-34-dr-rhonda-patrick",
+    "label": {
+      "en": "FoundMyFitness Q&A #34 · Cocoa flavanols and blood flow",
+      "bg": "Въпроси и отговори №34 на FoundMyFitness · Какаови флаваноли и кръвоток"
+    }
+  },
+  "patrickCocoaTiming": {
+    "url": "https://www.foundmyfitness.com/episodes/qa-24-dr-rhonda-patrick",
+    "label": {
+      "en": "FoundMyFitness Q&A #24 · Patrick’s cocoa routine",
+      "bg": "Въпроси и отговори №24 на FoundMyFitness · Как Патрик приема какао"
+    }
+  },
+  "cocoaArteries": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25380152/",
+    "label": {
+      "en": "Grassi et al. · Cocoa flavanols and artery dilation",
+      "bg": "Grassi и съавтори · Какаови флаваноли и разширяване на артериите"
+    }
+  },
+  "cocoaCosmos": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35294962/",
+    "label": {
+      "en": "COSMOS · Cocoa extract and cardiovascular events",
+      "bg": "COSMOS · Какаов екстракт и сърдечносъдови събития"
+    }
+  },
+  "cocoaCosmosMind": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36102337/",
+    "label": {
+      "en": "COSMOS-Mind · Cocoa extract and cognitive function",
+      "bg": "COSMOS-Mind · Какаов екстракт и когнитивни способности"
+    }
+  },
+  "cocoaEfsa": {
+    "url": "https://doi.org/10.2903/j.efsa.2014.3654",
+    "label": {
+      "en": "EFSA · Cocoa flavanols and normal blood flow",
+      "bg": "EFSA · Какаови флаваноли и нормален кръвоток"
+    }
+  },
+  "cocoaProcessing": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18710243/",
+    "label": {
+      "en": "Miller et al. · How cocoa processing changes flavanol content",
+      "bg": "Miller и съавтори · Как обработката на какаото променя флаванолите"
+    }
+  },
+  "patrickErgothioneine": {
+    "url": "https://www.foundmyfitness.com/episodes/why-mushrooms-are-a-rich-source-of-ergothioneine",
+    "label": {
+      "en": "FoundMyFitness · Mushrooms and ergothioneine",
+      "bg": "FoundMyFitness · Гъби и ерготионеин"
+    }
+  },
+  "ergothioneineTrial": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27488221/",
+    "label": {
+      "en": "Cheah et al. · Ergothioneine uptake in healthy adults",
+      "bg": "Cheah и съавтори · Усвояване на ерготионеин при здрави възрастни"
+    }
+  },
+  "ergothioneineMushrooms": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22230474/",
+    "label": {
+      "en": "Weigand-Heller et al. · Ergothioneine from mushrooms",
+      "bg": "Weigand-Heller и съавтори · Ерготионеин от гъби"
+    }
+  },
+  "ergothioneineEfsa": {
+    "url": "https://doi.org/10.2903/j.efsa.2016.4629",
+    "label": {
+      "en": "EFSA · Ergothioneine absorption and safety assessment",
+      "bg": "EFSA · Усвояване и оценка на безопасността на ерготионеина"
+    }
+  },
+  "patrickBenfotiamine": {
+    "url": "https://www.foundmyfitness.com/episodes/dr-rhonda-patricks-october-2024-supplement-routine",
+    "label": {
+      "en": "FoundMyFitness · Patrick’s October 2024 routine",
+      "bg": "FoundMyFitness · Режимът на Патрик през октомври 2024 г."
+    }
+  },
+  "benfotiamineAbsorption": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955752/",
+    "label": {
+      "en": "Sheng et al. · Benfotiamine and blood thiamine levels",
+      "bg": "Sheng и съавтори · Бенфотиамин и нива на тиамин в кръвта"
+    }
+  },
+  "benfotiamineAlzheimer": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33074237/",
+    "label": {
+      "en": "Gibson et al. · Benfotiamine in early Alzheimer’s disease",
+      "bg": "Gibson и съавтори · Бенфотиамин при ранна болест на Алцхаймер"
+    }
+  },
+  "benfotiamineBond": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41571333/",
+    "label": {
+      "en": "BOND · Benfotiamine and diabetic neuropathy",
+      "bg": "BOND · Бенфотиамин и диабетна невропатия"
+    }
+  },
+  "benfotiamineEfsa": {
+    "url": "https://doi.org/10.2903/j.efsa.2026.10301",
+    "label": {
+      "en": "EFSA · Benfotiamine novel food safety assessment",
+      "bg": "EFSA · Оценка на безопасността на бенфотиамин като нова храна"
+    }
+  },
+  "glyNacOlder": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35975308/",
+    "label": {
+      "en": "Kumar et al. · Glycine plus NAC in older adults",
+      "bg": "Kumar и съавтори · Глицин и NAC при по-възрастни хора"
+    }
+  },
+  "nacFood": {
+    "url": "https://www.healthhub.sg/medication-devices-and-treatment/medications/acetylcysteine",
+    "label": {
+      "en": "HealthHub Singapore · Oral acetylcysteine and meals",
+      "bg": "HealthHub Сингапур · Прием на ацетилцистеин и хранене"
+    }
+  },
+  "nacSafety": {
+    "url": "https://www.medicines.org.uk/emc/product/8576/smpc",
+    "label": {
+      "en": "Acetylcysteine product information · Interactions and side effects",
+      "bg": "Лекарствена информация за ацетилцистеин · Взаимодействия и нежелани реакции"
+    }
+  },
+  "nacGlutathione": {
+    "url": "https://ods.od.nih.gov/factsheets/COVID19-HealthProfessional/",
+    "label": {
+      "en": "NIH · NAC as a source of cysteine for glutathione",
+      "bg": "NIH · NAC като източник на цистеин за глутатиона"
+    }
+  },
+  "patrickMustard": {
+    "url": "https://www.foundmyfitness.com/episodes/supplemental-myrosinase-daikon-mustard",
+    "label": {
+      "en": "FoundMyFitness · Getting more sulforaphane from broccoli",
+      "bg": "FoundMyFitness · Как да получим повече сулфорафан от броколите"
+    }
+  },
+  "mustardBroccoliTrial": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29806738/",
+    "label": {
+      "en": "Okunade et al. · Cooked broccoli with ground mustard seed",
+      "bg": "Okunade и съавтори · Сготвени броколи със смлени синапени семена"
+    }
+  },
+  "patrickSmoothie": {
+    "url": "https://www.foundmyfitness.com/episodes/why-banana-can-reduce-flavanol-absorption-in-smoothies",
+    "label": {
+      "en": "FoundMyFitness · Smoothies and flavanol absorption",
+      "bg": "FoundMyFitness · Смутита и усвояване на флаваноли"
+    }
+  },
+  "bananaFlavanolTrial": {
+    "url": "https://doi.org/10.1039/D3FO01599H",
+    "label": {
+      "en": "Ottaviani et al. · Banana and berry smoothies in a crossover trial",
+      "bg": "Ottaviani и съавтори · Смутита с банан и горски плодове в кръстосано изпитване"
+    }
+  },
+  "patrickColdLifting": {
+    "url": "https://www.foundmyfitness.com/episodes/qa-36-dr-rhonda-patrick",
+    "label": {
+      "en": "FoundMyFitness Q&A #36 · Cold exposure and strength training",
+      "bg": "Въпроси и отговори №36 на FoundMyFitness · Студ и силови упражнения"
+    }
+  },
+  "coldLiftingReview": {
+    "url": "https://doi.org/10.1002/ejsc.12074",
+    "label": {
+      "en": "Piñero et al. · Cold immersion and muscle growth",
+      "bg": "Piñero и съавтори · Потапяне в студена вода и мускулен растеж"
+    }
+  },
+  "coldLiftingTrial": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26174323/",
+    "label": {
+      "en": "Roberts et al. · Cold water and training adaptation",
+      "bg": "Roberts и съавтори · Студена вода и адаптация към тренировки"
+    }
+  },
+  "patrickNightLight": {
+    "url": "https://www.foundmyfitness.com/newsletter/archive/1605",
+    "label": {
+      "en": "FoundMyFitness · Nighttime light and the heart",
+      "bg": "FoundMyFitness · Светлината през нощта и сърцето"
+    }
+  },
+  "nightLightHeart": {
+    "url": "https://doi.org/10.1093/eurheartj/ehag563",
+    "label": {
+      "en": "European Heart Journal · Nighttime light and cardiac structure",
+      "bg": "European Heart Journal · Светлина през нощта и структура на сърцето"
+    }
+  },
+  "patrickPomegranate": {
+    "url": "https://www.foundmyfitness.com/episodes/choosing-urolithin-a-supplements-and-weighing-less-frequent-dosing",
+    "label": {
+      "en": "FoundMyFitness · Pomegranate and gut conversion",
+      "bg": "FoundMyFitness · Нар и превръщане на веществата от чревните бактерии"
+    }
+  },
+  "pomegranateConversion": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34117375/",
+    "label": {
+      "en": "Singh et al. · Urolithin A production after pomegranate juice",
+      "bg": "Singh и съавтори · Образуване на уролитин A след сок от нар"
+    }
+  },
+  "patrickLateMeal": {
+    "url": "https://www.foundmyfitness.com/episodes/how-late-night-eating-affects-sleep-glucose-and-blood-pressure",
+    "label": {
+      "en": "FoundMyFitness · Late meals, melatonin and glucose",
+      "bg": "FoundMyFitness · Късно хранене, мелатонин и глюкоза"
+    }
+  },
+  "lateMealGenotype": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35015083/",
+    "label": {
+      "en": "Garaulet et al. · Meal timing and the MTNR1B variant",
+      "bg": "Garaulet и съавтори · Час на хранене и вариантът MTNR1B"
+    }
+  },
+  "patrickLactate": {
+    "url": "https://www.foundmyfitness.com/episodes/how-lactate-links-vigorous-exercise-to-brain-health",
+    "label": {
+      "en": "FoundMyFitness · Exercise lactate and brain health",
+      "bg": "FoundMyFitness · Лактат от натоварване и здраве на мозъка"
+    }
+  },
+  "humanLactateBdnf": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21094220/",
+    "label": {
+      "en": "Schiffer et al. · Lactate and blood BDNF in humans",
+      "bg": "Schiffer и съавтори · Лактат и BDNF в кръвта при хора"
+    }
+  },
+  "patrickHeartStiffness": {
+    "url": "https://www.foundmyfitness.com/episodes/the-two-year-exercise-program-that-reduced-heart-stiffness",
+    "label": {
+      "en": "FoundMyFitness · Two years of training and heart stiffness",
+      "bg": "FoundMyFitness · Две години тренировки и скованост на сърцето"
+    }
+  },
+  "heartStiffnessTrial": {
+    "url": "https://doi.org/10.1161/CIRCULATIONAHA.117.030617",
+    "label": {
+      "en": "Howden et al. · Progressive training and cardiac stiffness",
+      "bg": "Howden и съавтори · Постепенно натоварване и скованост на сърцето"
+    }
+  },
+  "sprintBrainStudy": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32038149/",
+    "label": {
+      "en": "Kujach et al. · Sprint cycling and short-term thinking tests",
+      "bg": "Kujach и съавтори · Спринтове на колело и краткосрочни когнитивни тестове"
+    }
+  },
+  "coldImmersionSafety": {
+    "url": "https://www.heart.org/en/news/2022/12/09/youre-not-a-polar-bear-the-plunge-into-cold-water-comes-with-risks",
+    "label": {
+      "en": "American Heart Association · The cold shock response",
+      "bg": "Американска кардиологична асоциация · Реакция при внезапно потапяне в студена вода"
     }
   },
   "activity": {
