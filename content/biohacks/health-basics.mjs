@@ -35,9 +35,9 @@ export const healthBasicsSources = {
   basicsPlasticsFDA: source('https://www.fda.gov/food/environmental-contaminants-food/microplastics-and-nanoplastics-foods', 'FDA · Microplastics in food and evidence gaps', 'FDA · Микропластмаси в храните и ограничения на данните'),
 };
 
-function guide({id, group, sourceIds, copy, steps, science}) {
+function guide({id, group, sourceIds, copy, steps, science, updatedOn = '2026-12-27'}) {
   return {
-    id, section: 'guides', evidence: 'guideline', updatedOn: '2026-12-27', sourceIds,
+    id, section: 'guides', evidence: 'guideline', updatedOn, sourceIds,
     en: Object.fromEntries(Object.entries(copy).map(([field, [en]]) => [field, en])),
     bg: Object.fromEntries(Object.entries(copy).map(([field, [, bg]]) => [field, bg])),
     guide: {group, steps: sections(steps), mechanism: sections(science)},
@@ -141,17 +141,19 @@ export const healthBasics = [
     science: [[['What insulin does','Какво прави инсулинът'], ['Insulin signals muscles and other tissues to take up and use glucose and tells the liver to release less of it. With insulin resistance, tissues respond less strongly and the pancreas may compensate by producing more insulin.', 'Инсулинът дава сигнал на мускулите и други тъкани да поемат и използват глюкоза, а на черния дроб да отделя по-малко. При инсулинова резистентност тъканите реагират по-слабо и панкреасът може да компенсира, като произвежда повече инсулин.']]],
   }),
   guide({
-    id: 'movement', group: 'daily', sourceIds: ['basicsStrength','basicsActivity','basicsAttia','basicsSinclair'],
+    id: 'movement', group: 'daily', updatedOn: '2026-12-29',
+    sourceIds: ['basicsStrength','basicsActivity','basicsAttia','basicsSinclair','exerciseStartCohort','olderActivityBalance'],
     copy: {
       title: ['Build strength you can use','Изградете сила за ежедневието'],
       summary: ['Build a repeatable routine with aerobic activity and simple strength work.', 'Създайте устойчив режим с аеробна активност и лесни силови упражнения.'],
       findings: ['Recent cardiovascular guidance recommends about 150 minutes of moderate activity or 75 minutes of vigorous activity per week for adults. The 2026 ACSM position stand emphasizes regularly training the major muscle groups at least twice weekly for healthy adults.', 'Новите сърдечносъдови насоки препоръчват на възрастните около 150 минути умерена или 75 минути интензивна активност седмично. Позицията на ACSM от 2026 г. подчертава редовното трениране на основните мускулни групи поне два пъти седмично при здрави възрастни.'],
-      action: ['Start with a level walk, a chair sit-to-stand or a wall push-up that feels manageable. Schedule the next session before you finish the first.', 'Започнете с разходка на равно, ставане от стол или лицева опора на стена, ако са поносими. Планирайте следващия път, преди да приключите първата тренировка.'],
+      action: ['If you are starting from little activity, try 10–15 minutes of easy walking after lunch or on your way home. Start with a shorter walk if that feels more manageable. Pick a time you can repeat.', 'Ако досега сте се движили малко, опитайте 10–15 минути спокойно ходене след обяд или на път за вкъщи. Започнете с по-кратка разходка, ако ви е по-удобно. Изберете час, който можете да повтаряте.'],
       safety: ['Adapt the pace and exercises to your abilities. Discuss new chest discomfort, fainting or unusual breathlessness during activity with a healthcare professional.', 'Съобразете темпото и упражненията с възможностите си. Обсъдете с медицински специалист нов дискомфорт в гърдите, припадък или необичаен задух при движение.'],
     },
     steps: [
       [['Aerobic work','Аеробно натоварване'], ['Start with short blocks you can repeat. At moderate effort, you can usually still talk in sentences.', 'Започнете с кратки периоди, които можете да повтаряте. При умерено усилие обикновено все още можете да говорите с цели изречения.']],
       [['Strength work','Силови упражнения'], ['Try a push, a pull and a supported lower-body exercise that suit you. Household objects, bands and body weight can all provide resistance.', 'Опитайте подходящи упражнения за избутване, придърпване и за краката с опора. Можете да използвате предмети от дома, ластици или собственото си тегло.']],
+      [['Balance practice','Упражнения за баланс'], ['If you are older or feel less steady, try a supported heel-to-toe stance beside a fixed counter. Keep a hand on the counter and ask for help adapting the exercise if you are unsteady.', 'Ако сте по-възрастни или се чувствате по-несигурни на краката си, опитайте да поставите единия крак пред другия до стабилен плот. Дръжте се за плота и потърсете помощ за адаптиране на упражнението, ако губите равновесие.']],
     ],
     science: [[['Two different adaptations','Две различни приспособявания'], ['Regular aerobic effort helps the body deliver and use oxygen. Resistance exercise trains muscles and the nerves that activate them to produce more force. Both help preserve daily function as you age.', 'Редовното аеробно усилие помага на организма да доставя и използва кислород. Силовите упражнения тренират мускулите и нервите, които ги активират, да развиват повече сила. И двете подпомагат ежедневната самостоятелност с възрастта.']]],
   }),

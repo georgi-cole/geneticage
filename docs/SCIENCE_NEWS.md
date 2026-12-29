@@ -1,12 +1,12 @@
 # Science News in Biohacks
 
-The News tab shows one featured story above More to read. Every story is available in English and Bulgarian. Stories are published with the app, so the feed also works in the static and native builds. Follow the normal publishing process for each surface after your changes are approved.
+On each web launch or native app open, the News tab randomly features one story published within the previous two calendar months, including the boundary date. If at least two stories qualify, the app avoids the previous pick when local storage is available. The feature stays fixed while you browse. With no recent stories, the tab opens directly to More to read. Every story is available in English and Bulgarian. Stories are published with the app, so the feed also works in the static and native builds. Follow the normal publishing process for each surface after your changes are approved.
 
-## Add, promote or remove a story
+## Add or remove a story
 
 1. Copy a short story in [content/news](../content/news/), such as [night-light.json](../content/news/night-light.json), to a new file with a unique, lowercase hyphenated name. That filename without .json is its permanent ID. Keep the ID when editing the title.
 2. Write the headline, card summary and standfirst in both languages. Add the category, reading time, artwork and sources. Card artwork comes from [public/assets](../public/assets). Use artwork owned by the project or licensed for this use, and add its credit where applicable.
-3. Add the story ID to the articles list in [feed.json](../content/news/feed.json). The list controls the More to read order. The featured value is the ID of the story in the lead slot, or null when the feed should show only the list. The lead story is omitted from More to read. To withdraw a story or keep it as a draft, remove its ID from articles and update featured if it pointed to that story. Keep draft artwork out of public/assets until release.
+3. Add the story ID to the articles list in [feed.json](../content/news/feed.json). Set the story’s publishedOn to its first GeneticAge publication date in YYYY-MM-DD format. Keep that date when editing its copy. The device compares publication dates against its local calendar. The list controls the More to read order, with the selected feature omitted from that list. To withdraw a story or keep it as a draft, remove its ID from articles. Keep draft artwork out of public/assets until release.
 4. Run `npm run news:build` and commit the source files, artwork and regenerated catalogue. Run `npm run check` and `npm run build:pages`, then preview both languages in Biohacks → News. Open the story, check the source links, and return to the feed.
 
 Routine story edits take place in the source files under `content/news/`. The build validates bilingual fields, known section and block types, artwork paths, public HTTPS links, and source references. Files omitted from the feed are excluded from the generated news catalogue.
@@ -15,6 +15,7 @@ Routine story edits take place in the source files under `content/news/`. The bu
 
 | Field | Use |
 | --- | --- |
+| publishedOn | First publication date in GeneticAge. Determines eligibility for the rotating feature. |
 | cardStat | Optional number and label on the feed. Keep details readers should discover inside the article out of this field. |
 | coverTitle | Optional three-part hero for a headline built around one large number. The plain title is used in the feed. |
 | sections | Place sections in reading order. Available styles are number, prose, trial, healthspan and practice. A section can reference a source by its ID. |

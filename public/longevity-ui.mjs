@@ -249,14 +249,14 @@ function articleDetail(article) {
   </article>`;
 }
 
-export function renderLongevity(id, section = defaultLongevityCategory, {subscribed = false, memberArticle, newsId} = {}) {
+export function renderLongevity(id, section = defaultLongevityCategory, {subscribed = false, memberArticle, newsId, featuredNewsId} = {}) {
   const story = newsStory(newsId);
   if (story) return `<div class="wrap app-screen news-reader-screen">${renderNewsStory(story)}</div>`;
   const card = longevityArticle(id);
   const article = card?.locked ? subscribed && memberArticle?.id === id && memberArticle : card;
   const pane = ['news', 'guides'].includes(section) ? section : 'library';
   const content = article ? articleDetail(article)
-    : biohacksHeader(pane) + (pane === 'news' ? renderNewsFeed() : pane === 'guides' ? guideLibrary() : catalogue(section, subscribed));
+    : biohacksHeader(pane) + (pane === 'news' ? renderNewsFeed(featuredNewsId) : pane === 'guides' ? guideLibrary() : catalogue(section, subscribed));
   return `<div class="wrap app-screen longevity-screen${article ? ' biohacks-article-screen' : ''}">
     ${content}
     ${article || pane !== 'news' ? disclaimerBlock() : ''}

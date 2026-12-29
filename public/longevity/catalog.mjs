@@ -409,25 +409,27 @@ export const articles = [
     "id": "movement",
     "section": "guides",
     "evidence": "guideline",
-    "updatedOn": "2026-12-27",
+    "updatedOn": "2026-12-29",
     "sourceIds": [
       "basicsStrength",
       "basicsActivity",
       "basicsAttia",
-      "basicsSinclair"
+      "basicsSinclair",
+      "exerciseStartCohort",
+      "olderActivityBalance"
     ],
     "en": {
       "title": "Build strength you can use",
       "summary": "Build a repeatable routine with aerobic activity and simple strength work.",
       "findings": "Recent cardiovascular guidance recommends about 150 minutes of moderate activity or 75 minutes of vigorous activity per week for adults. The 2026 ACSM position stand emphasizes regularly training the major muscle groups at least twice weekly for healthy adults.",
-      "action": "Start with a level walk, a chair sit-to-stand or a wall push-up that feels manageable. Schedule the next session before you finish the first.",
+      "action": "If you are starting from little activity, try 10–15 minutes of easy walking after lunch or on your way home. Start with a shorter walk if that feels more manageable. Pick a time you can repeat.",
       "safety": "Adapt the pace and exercises to your abilities. Discuss new chest discomfort, fainting or unusual breathlessness during activity with a healthcare professional."
     },
     "bg": {
       "title": "Изградете сила за ежедневието",
       "summary": "Създайте устойчив режим с аеробна активност и лесни силови упражнения.",
       "findings": "Новите сърдечносъдови насоки препоръчват на възрастните около 150 минути умерена или 75 минути интензивна активност седмично. Позицията на ACSM от 2026 г. подчертава редовното трениране на основните мускулни групи поне два пъти седмично при здрави възрастни.",
-      "action": "Започнете с разходка на равно, ставане от стол или лицева опора на стена, ако са поносими. Планирайте следващия път, преди да приключите първата тренировка.",
+      "action": "Ако досега сте се движили малко, опитайте 10–15 минути спокойно ходене след обяд или на път за вкъщи. Започнете с по-кратка разходка, ако ви е по-удобно. Изберете час, който можете да повтаряте.",
       "safety": "Съобразете темпото и упражненията с възможностите си. Обсъдете с медицински специалист нов дискомфорт в гърдите, припадък или необичаен задух при движение."
     },
     "guide": {
@@ -451,6 +453,16 @@ export const articles = [
           "body": {
             "en": "Try a push, a pull and a supported lower-body exercise that suit you. Household objects, bands and body weight can all provide resistance.",
             "bg": "Опитайте подходящи упражнения за избутване, придърпване и за краката с опора. Можете да използвате предмети от дома, ластици или собственото си тегло."
+          }
+        },
+        {
+          "title": {
+            "en": "Balance practice",
+            "bg": "Упражнения за баланс"
+          },
+          "body": {
+            "en": "If you are older or feel less steady, try a supported heel-to-toe stance beside a fixed counter. Keep a hand on the counter and ask for help adapting the exercise if you are unsteady.",
+            "bg": "Ако сте по-възрастни или се чувствате по-несигурни на краката си, опитайте да поставите единия крак пред другия до стабилен плот. Дръжте се за плота и потърсете помощ за адаптиране на упражнението, ако губите равновесие."
           }
         }
       ],
@@ -2317,6 +2329,81 @@ export const articles = [
     "bg": {
       "title": "Какво съдържат продуктите за „азотен оксид“?"
     }
+  },
+  {
+    "id": "weekend-workouts",
+    "category": "lifestyle",
+    "section": "research",
+    "artwork": "cycling-immune-aging",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Wearable study of 95,468 adults",
+          "bg": "Проучване с носими устройства при 95 468 възрастни"
+        },
+        "summary": {
+          "en": "In one cohort, people who fit most of their exercise into one or two days had a lower death rate than people below the activity target.",
+          "bg": "В едно проучване хората, които събират повечето си движение в един или два дни, имат по-нисък риск от смърт от хората под целта за активност."
+        }
+      }
+    },
+    "en": {
+      "title": "Only have the weekend to work out?"
+    },
+    "bg": {
+      "title": "Имате време за тренировка само през уикенда?"
+    }
+  },
+  {
+    "id": "late-workout-sleep",
+    "category": "lifestyle",
+    "section": "research",
+    "artwork": "sleep",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Wearable study of 4.1 million nights",
+          "bg": "Проучване с носими устройства за 4,1 млн. нощи"
+        },
+        "summary": {
+          "en": "Two hours before usual sleep onset, maximal effort was linked to falling asleep about 36 minutes later than after light exercise.",
+          "bg": "Два часа преди обичайното заспиване максималното натоварване е свързано с около 36 минути по-късно заспиване спрямо лекото движение."
+        }
+      }
+    },
+    "en": {
+      "title": "Does a hard late workout push your sleep back?"
+    },
+    "bg": {
+      "title": "Отлага ли заспиването интензивната късна тренировка?"
+    }
+  },
+  {
+    "id": "meals-around-training",
+    "category": "food",
+    "section": "research",
+    "artwork": "food",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Review of fed and fasted exercise",
+          "bg": "Преглед на тренировки след хранене и на гладно"
+        },
+        "summary": {
+          "en": "Eating before exercise improved longer aerobic efforts on average. Shorter efforts showed no clear advantage.",
+          "bg": "Храненето преди тренировка подобрява средно представянето при по-дълги аеробни усилия. При кратки усилия няма ясна полза."
+        }
+      }
+    },
+    "en": {
+      "title": "When might eating before a workout help?"
+    },
+    "bg": {
+      "title": "Кога храненето преди тренировка може да помогне?"
+    }
   }
 ];
 export const defaultLongevityCategory = "supplements";
@@ -2872,6 +2959,62 @@ export const sources = {
     "label": {
       "en": "NIDCD · Sudden hearing loss",
       "bg": "NIDCD · Внезапна загуба на слуха"
+    }
+  },
+  "exerciseStartCohort": {
+    "url": "https://doi.org/10.1016/S0140-6736(11)60749-6",
+    "label": {
+      "en": "Wen et al. · Low weekly activity and mortality",
+      "bg": "Wen и съавтори · Малко движение и смъртност"
+    }
+  },
+  "exerciseSnackReview": {
+    "url": "https://doi.org/10.1136/bjsports-2025-110027",
+    "label": {
+      "en": "Rodríguez et al. · Review of 11 exercise-snack trials",
+      "bg": "Rodríguez и съавтори · Преглед на 11 изпитвания с кратки упражнения"
+    }
+  },
+  "weekendActivityCohort": {
+    "url": "https://doi.org/10.1016/j.mayocp.2024.10.022",
+    "label": {
+      "en": "Mayo Clinic Proceedings · Weekly exercise patterns and mortality",
+      "bg": "Mayo Clinic Proceedings · Седмично разпределение на движението и смъртност"
+    }
+  },
+  "lateExerciseSleep": {
+    "url": "https://doi.org/10.1038/s41467-025-58271-x",
+    "label": {
+      "en": "Leota et al. · Evening exercise strain and sleep",
+      "bg": "Leota и съавтори · Натоварване вечер и сън"
+    }
+  },
+  "eveningExerciseReview": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34416428/",
+    "label": {
+      "en": "Frimpong et al. · Evening high-intensity exercise and sleep",
+      "bg": "Frimpong и съавтори · Интензивни вечерни тренировки и сън"
+    }
+  },
+  "fedExerciseReview": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29315892/",
+    "label": {
+      "en": "Aird et al. · Fed and fasted exercise performance",
+      "bg": "Aird и съавтори · Тренировка след хранене и на гладно"
+    }
+  },
+  "trainingProteinTiming": {
+    "url": "https://doi.org/10.1186/1550-2783-10-53",
+    "label": {
+      "en": "Schoenfeld et al. · Review of protein timing and training outcomes",
+      "bg": "Schoenfeld и съавтори · Преглед на приема на белтъчини около тренировка"
+    }
+  },
+  "olderActivityBalance": {
+    "url": "https://www.cdc.gov/physical-activity-basics/guidelines/older-adults.html",
+    "label": {
+      "en": "CDC · Balance, aerobic activity and strength for older adults",
+      "bg": "CDC · Баланс, аеробна активност и сила при по-възрастни хора"
     }
   },
   "activity": {

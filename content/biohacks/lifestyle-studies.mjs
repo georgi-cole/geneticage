@@ -528,8 +528,8 @@ export const lifestyleStudies = [
     },
   },
   {
-    id: 'stair-exercise', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-28',
-    sourceIds: ['stairExerciseTrial', 'activityStart', 'patrickInterview'],
+    id: 'stair-exercise', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-29',
+    sourceIds: ['stairExerciseTrial', 'exerciseSnackReview', 'activityStart', 'patrickInterview'],
     researchProtocol: [
       {
         title: {en: 'Stair routine in the six-week trial', bg: 'Режим със стълби в шестседмичното изпитване'},
@@ -579,16 +579,16 @@ export const lifestyleStudies = [
       title: 'Three flights at a time improved aerobic fitness in six weeks',
       summary: 'In a small trial of inactive young adults, brief, vigorous stair climbs repeated during the day modestly improved peak oxygen uptake.',
       findings: 'Twenty-four adults were randomly assigned to a stair program or a control group. Each training bout was a vigorous climb of three flights. The group did three separate bouts on training days, three days a week, for six weeks.',
-      whyItMatters: 'An aerobic reserve makes it easier to take stairs, walk uphill or keep up when you are in a hurry. The trial found an improvement in fitness in previously inactive young adults. It was too small and short to measure heart disease or lifespan.',
-      action: 'Try taking one convenient flight at a pace you can manage, using the rail as needed. Build gradually if that feels comfortable.',
+      whyItMatters: 'An aerobic reserve makes it easier to take stairs, walk uphill or keep up when you are in a hurry. A later review of 11 randomized trials (414 participants) found that structured bouts of activity lasting up to five minutes improved aerobic fitness in inactive adults. The review found no clear difference in blood pressure, cholesterol or body composition.',
+      action: 'Try one convenient flight between meetings or a short brisk loop during a phone call. Use the rail if needed and build up gradually.',
       safety: 'If you are unsteady on stairs, choose a safer activity on level ground. Ask for advice before starting vigorous exercise if you have a heart or lung condition.',
     },
     bg: {
       title: 'Кратки изкачвания подобриха аеробната форма за шест седмици',
       summary: 'В малко изпитване при неактивни млади възрастни кратки енергични изкачвания по стълби, повтаряни през деня, подобряват умерено върховото потребление на кислород.',
       findings: 'Двадесет и четири възрастни са разпределени на случаен принцип в група с изкачвания и контролна група. Всяко усилие включва енергично изкачване на три стълбищни рамена. Участниците правят по три отделни изкачвания на ден, три дни седмично, в продължение на шест седмици.',
-      whyItMatters: 'Аеробната издръжливост улеснява изкачването на стълби, ходенето нагоре и бързането. Изпитването установява подобрение във физическата форма при млади хора, които преди това се движат малко. То е твърде малко и кратко, за да измери сърдечни заболявания или дълголетие.',
-      action: 'Опитайте да изкачите един удобен за вас участък в темпо, което понасяте, като ползвате парапета при нужда. Увеличавайте постепенно, ако се чувствате добре.',
+      whyItMatters: 'Аеробната издръжливост улеснява изкачването на стълби, ходенето нагоре и бързането. По-късен преглед на 11 рандомизирани изпитвания (414 участници) установява по-добра аеробна форма при неактивни възрастни след кратки упражнения до пет минути. Няма ясна разлика в кръвното налягане, холестерола или телесния състав.',
+      action: 'Опитайте да изкачите един етаж между две срещи или да направите кратка бърза разходка по време на телефонен разговор. Ползвайте парапета при нужда и увеличавайте постепенно.',
       safety: 'Ако сте нестабилни по стълби, изберете по-безопасна дейност на равно. При сърдечно или белодробно заболяване потърсете съвет преди енергично натоварване.',
     },
   },

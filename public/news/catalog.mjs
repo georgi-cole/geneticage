@@ -1,8 +1,218 @@
 // Generated from content/news. Run npm run news:build.
-export const featured = "10000-steps";
 export const stories = [
   {
+    "id": "exercise-minutes-life",
+    "publishedOn": "2026-12-29",
+    "category": {
+      "en": "Movement & longevity",
+      "bg": "Движение и дълголетие"
+    },
+    "readMinutes": 4,
+    "title": {
+      "en": "Can 15 minutes of movement really add years to your life?",
+      "bg": "Могат ли 15 минути движение да добавят години към живота ви?"
+    },
+    "summary": {
+      "en": "A study of 416,175 adults found a difference at a level of activity many people overlook.",
+      "bg": "Проучване с 416 175 възрастни открива разлика при малко движение, което често подценяваме."
+    },
+    "standfirst": {
+      "en": "You may have heard that a minute of exercise buys seven more minutes of life. The research behind that claim is more useful if you are just getting started: even a modest, repeatable amount of movement was linked to a longer life.",
+      "bg": "Може би сте чували, че една минута упражнения добавя седем минути живот. Ако тепърва започвате, изводът от изследванията е по-практичен. Дори малко, но редовно движение е свързано с по-дълъг живот."
+    },
+    "cardStat": {
+      "value": {
+        "en": "416,175",
+        "bg": "416 175"
+      },
+      "label": {
+        "en": "adults in the Taiwan study",
+        "bg": "възрастни в проучването от Тайван"
+      }
+    },
+    "coverTitle": {
+      "before": {
+        "en": "Can",
+        "bg": "Могат ли"
+      },
+      "number": {
+        "en": "15 minutes",
+        "bg": "15 минути"
+      },
+      "after": {
+        "en": "of movement really add years to your life?",
+        "bg": "движение да добавят години към живота ви?"
+      }
+    },
+    "art": {
+      "path": "biohacks/post-meal-walk.webp",
+      "mode": "object"
+    },
+    "sections": [
+      {
+        "tone": "number",
+        "eyebrow": {
+          "en": "A small habit in a large cohort",
+          "bg": "Малък навик в голямо проучване"
+        },
+        "blocks": [
+          {
+            "type": "metrics",
+            "items": [
+              {
+                "value": {
+                  "en": "92 min",
+                  "bg": "92 мин"
+                },
+                "label": {
+                  "en": "Per week in the low-activity group",
+                  "bg": "Седмично при ниска активност"
+                }
+              },
+              {
+                "value": {
+                  "en": "−14%",
+                  "bg": "−14%"
+                },
+                "label": {
+                  "en": "Relative death rate vs the inactive group",
+                  "bg": "Риск от смърт спрямо неактивната група"
+                }
+              },
+              {
+                "value": {
+                  "en": "~3 years",
+                  "bg": "~3 г."
+                },
+                "label": {
+                  "en": "Difference in estimated life expectancy",
+                  "bg": "Разлика в очакваните години живот"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "The study followed 416,175 Taiwanese adults for about eight years. People in the low-activity group reported about 92 minutes per week, described as roughly 15 minutes per day. Their adjusted all-cause mortality hazard ratio was 0.86 (95% confidence interval 0.81–0.91). The 14% is a relative comparison. The estimated life expectancy difference was about three years. People reported their own activity, and differences between groups may explain part of the result.",
+              "bg": "Проучването проследява 416 175 възрастни от Тайван около осем години. Групата с ниска активност съобщава за около 92 минути седмично, описани от авторите като приблизително 15 минути дневно. Коригираното отношение на риска от смърт по всякаква причина е 0,86 (95% доверителен интервал 0,81–0,91). Разликата от 14% е относителна. Прогнозната продължителност на живота е с около три години по-дълга. Участниците сами съобщават за активността си и други различия между групите могат да обяснят част от резултата."
+            }
+          }
+        ],
+        "source": "wen",
+        "sourceLabel": {
+          "en": "Read the Taiwan cohort study",
+          "bg": "Вижте проучването от Тайван"
+        }
+      },
+      {
+        "tone": "trial",
+        "title": {
+          "en": "Where did the 6.3 hours come from?",
+          "bg": "Откъде идват 6,3 часа?"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "A separate U.S. study used a population model. It estimated the biggest return per hour for the least active quarter moving into the next activity group. That shift was equivalent to about 28.5 extra minutes each day of walking at 4.8 km/h (3 mph). On this sustained-change scenario, the model estimated about 6.3 hours of extra life expectancy per hour of walking-equivalent activity accumulated over time. One isolated walk has no measured return of 6.3 hours.",
+              "bg": "Друго проучване използва модел за населението на САЩ. Най-голямата прогнозна полза на час е за най-слабо активната четвърт при преминаване в следващата група по активност. Промяната отговаря на около 28,5 допълнителни минути ходене дневно със скорост 4,8 км/ч. Ако промяната се запази, моделът оценява около 6,3 часа повече очакван живот на всеки натрупан час движение, изразено като ходене. Проучването не измерва какво добавя една отделна разходка."
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "The paper’s 5.3 extra years (uncertainty interval 3.7–6.8 years) came from a different scenario in which all U.S. adults aged 40 and over became as active as the top quarter.",
+              "bg": "Прогнозата за 5,3 допълнителни години (интервал на неопределеност 3,7–6,8 години) идва от друг сценарий, при който всички възрастни в САЩ на 40 и повече години достигат активността на най-активната четвърт."
+            }
+          }
+        ],
+        "source": "veerman",
+        "sourceLabel": {
+          "en": "Read the U.S. model and Table 2",
+          "bg": "Вижте модела за САЩ и таблица 2"
+        }
+      },
+      {
+        "tone": "prose",
+        "title": {
+          "en": "Does every minute buy seven?",
+          "bg": "Добавя ли всяка минута по седем?"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "The podcast’s seven-minute illustration uses the Taiwan cohort result. Converting the estimated three-year difference into minutes per minute of exercise requires assuming how long people keep exercising. The studies do not establish a universal payoff or tell you how many minutes any given workout adds to your life.",
+              "bg": "Илюстрацията със седем минути в подкаста използва резултата от Тайван. За да превърнем оценената разлика от три години в минути живот на минута движение, трябва да допуснем колко дълго хората поддържат навика. Изследванията не дават универсално съотношение и не показват колко минути живот би добавила конкретна тренировка."
+            }
+          }
+        ]
+      },
+      {
+        "tone": "practice",
+        "title": {
+          "en": "Make the first walk easy to repeat.",
+          "bg": "Изберете разходка, която лесно да повторите."
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "If you are starting from very little activity, try a comfortable 10–15 minute walk after lunch or on your way home. Pick a route that fits your day and track how many times you repeat it this week. A review of 94 cohorts also found the largest differences in risk near the low end of the activity range.",
+              "bg": "Ако се движите малко, опитайте 10–15 минути ходене с удобно темпо след обяд или на път за вкъщи. Изберете маршрут, който се вписва в деня ви, и проследете колко пъти го повтаряте тази седмица. Преглед на 94 групи участници също установява най-големи разлики в риска при по-ниска активност."
+            }
+          }
+        ],
+        "source": "garcia",
+        "sourceLabel": {
+          "en": "Read the review of 94 cohorts",
+          "bg": "Вижте прегледа на 94 групи участници"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "wen",
+        "url": "https://doi.org/10.1016/S0140-6736(11)60749-6",
+        "title": {
+          "en": "Activity and life expectancy in a Taiwanese cohort",
+          "bg": "Активност и продължителност на живота в тайванско проучване"
+        },
+        "citation": "Wen et al. · The Lancet, 2011"
+      },
+      {
+        "id": "veerman",
+        "url": "https://bjsm.bmj.com/content/early/2024/10/07/bjsports-2024-108125?versioned=true",
+        "title": {
+          "en": "U.S. life expectancy estimates, including Table 2",
+          "bg": "Прогнози за продължителността на живота в САЩ, включително таблица 2"
+        },
+        "citation": "Veerman et al. · British Journal of Sports Medicine, 2025"
+      },
+      {
+        "id": "garcia",
+        "url": "https://doi.org/10.1136/bjsports-2022-105669",
+        "title": {
+          "en": "Physical activity and mortality across 94 cohorts",
+          "bg": "Физическа активност и смъртност в 94 групи участници"
+        },
+        "citation": "Garcia et al. · British Journal of Sports Medicine, 2023"
+      },
+      {
+        "id": "episode",
+        "url": "https://lifespan.com/products/how-to-exercise-to-live-longer-lifespan-with-dr-david-sinclair-season-2-episode-5",
+        "title": {
+          "en": "Exercise for longevity, 04:02–05:58",
+          "bg": "Движение за дълголетие, 04:02–05:58"
+        },
+        "citation": "Lifespan with David Sinclair · S2 E5"
+      }
+    ]
+  },
+  {
     "id": "10000-steps",
+    "publishedOn": "2026-12-29",
     "category": {
       "en": "Movement",
       "bg": "Движение"
@@ -348,6 +558,7 @@ export const stories = [
   },
   {
     "id": "night-light",
+    "publishedOn": "2026-12-29",
     "category": {
       "en": "Sleep & heart health",
       "bg": "Сън и сърдечно здраве"
@@ -498,6 +709,7 @@ export const stories = [
   },
   {
     "id": "coffee-timing",
+    "publishedOn": "2026-12-29",
     "category": {
       "en": "Coffee & heart health",
       "bg": "Кафе и сърдечно здраве"
@@ -623,6 +835,7 @@ export const stories = [
   },
   {
     "id": "glucose-walk",
+    "publishedOn": "2026-12-29",
     "category": {
       "en": "Movement & glucose",
       "bg": "Движение и кръвна захар"
@@ -769,6 +982,7 @@ export const stories = [
   },
   {
     "id": "dinner-timing",
+    "publishedOn": "2026-12-29",
     "category": {
       "en": "Meal timing & blood pressure",
       "bg": "Час на хранене и кръвно налягане"
@@ -901,6 +1115,7 @@ export const stories = [
   },
   {
     "id": "ageotypes-aging-cliffs",
+    "publishedOn": "2026-12-29",
     "category": {
       "en": "Aging science",
       "bg": "Наука за стареенето"
@@ -1056,6 +1271,7 @@ export const stories = [
   },
   {
     "id": "biobanking-hearing-connection",
+    "publishedOn": "2026-12-29",
     "category": {
       "en": "Hearing & longevity",
       "bg": "Слух и дълголетие"

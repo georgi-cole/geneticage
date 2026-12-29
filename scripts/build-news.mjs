@@ -27,6 +27,7 @@ const section = z.strictObject({
   blocks: z.array(block).min(1), source: slug.optional(), sourceLabel: copy.optional(),
 }).refine(value => !value.sourceLabel || value.source, {message: 'A source label needs a source ID'});
 const story = z.strictObject({
+  publishedOn: z.iso.date(),
   category: copy, readMinutes: z.number().int().positive(),
   title: copy, summary: copy, standfirst: copy, cardStat: metric.optional(),
   coverTitle: z.strictObject({before: copy, number: copy, after: copy}).optional(),
@@ -37,12 +38,9 @@ const story = z.strictObject({
   sections: z.array(section).min(1),
   sources: z.array(z.strictObject({id: slug, url: https, title: copy, citation: text})).min(1),
 });
-const feed = z.strictObject({featured: slug.nullable(), articles: z.array(slug)}).superRefine((value, ctx) => {
+const feed = z.strictObject({articles: z.array(slug)}).superRefine((value, ctx) => {
   if (new Set(value.articles).size !== value.articles.length) {
     ctx.addIssue({code: 'custom', message: 'Story IDs must be unique', path: ['articles']});
-  }
-  if (value.featured && !value.articles.includes(value.featured)) {
-    ctx.addIssue({code: 'custom', message: 'The featured story must be in articles', path: ['featured']});
   }
 });
 
@@ -68,7 +66,6 @@ const articles = await Promise.all(manifest.articles.map(async id => {
   return {id, ...entry};
 }));
 const generated = '// Generated from content/news. Run npm run news:build.\n'
-  + 'export const featured = ' + JSON.stringify(manifest.featured) + ';\n'
   + 'export const stories = ' + JSON.stringify(articles, null, 2) + ';\n';
 if (args.length) {
   const existing = await readFile(output, 'utf8');

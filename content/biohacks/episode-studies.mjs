@@ -18,9 +18,17 @@ export const episodeSources = {
   magnesiumSafety: source("https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/", "NIH · Magnesium, kidney function and interactions", "NIH · Магнезий, бъбречна функция и взаимодействия"),
   nitricOxideIngredients: source("https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/", "NIH · Nitrate, arginine and citrulline evidence", "NIH · Данни за нитрати, аргинин и цитрулин"),
   hearingUrgency: source("https://www.nidcd.nih.gov/health/sudden-deafness", "NIDCD · Sudden hearing loss", "NIDCD · Внезапна загуба на слуха"),
+  exerciseStartCohort: source("https://doi.org/10.1016/S0140-6736(11)60749-6", "Wen et al. · Low weekly activity and mortality", "Wen и съавтори · Малко движение и смъртност"),
+  exerciseSnackReview: source("https://doi.org/10.1136/bjsports-2025-110027", "Rodríguez et al. · Review of 11 exercise-snack trials", "Rodríguez и съавтори · Преглед на 11 изпитвания с кратки упражнения"),
+  weekendActivityCohort: source("https://doi.org/10.1016/j.mayocp.2024.10.022", "Mayo Clinic Proceedings · Weekly exercise patterns and mortality", "Mayo Clinic Proceedings · Седмично разпределение на движението и смъртност"),
+  lateExerciseSleep: source("https://doi.org/10.1038/s41467-025-58271-x", "Leota et al. · Evening exercise strain and sleep", "Leota и съавтори · Натоварване вечер и сън"),
+  eveningExerciseReview: source("https://pubmed.ncbi.nlm.nih.gov/34416428/", "Frimpong et al. · Evening high-intensity exercise and sleep", "Frimpong и съавтори · Интензивни вечерни тренировки и сън"),
+  fedExerciseReview: source("https://pubmed.ncbi.nlm.nih.gov/29315892/", "Aird et al. · Fed and fasted exercise performance", "Aird и съавтори · Тренировка след хранене и на гладно"),
+  trainingProteinTiming: source("https://doi.org/10.1186/1550-2783-10-53", "Schoenfeld et al. · Review of protein timing and training outcomes", "Schoenfeld и съавтори · Преглед на приема на белтъчини около тренировка"),
+  olderActivityBalance: source("https://www.cdc.gov/physical-activity-basics/guidelines/older-adults.html", "CDC · Balance, aerobic activity and strength for older adults", "CDC · Баланс, аеробна активност и сила при по-възрастни хора"),
 };
 
-// The interview supplied the topics. The references support each result.
+// The interviews supplied the topics. The references support each result.
 export const episodeStudies = [
   {
     id: "vegetables-protein-first",
@@ -92,7 +100,7 @@ export const episodeStudies = [
       summary: "A six-month trial compared the two types of exercise separately and together in adults aged 65 and older with obesity.",
       findings: "Physical performance scores improved by 21% in the combined group and 14% in each single-exercise group. These are changes from baseline in a test of daily movements. All three groups also took part in a weight-management program.",
       whyItMatters: "Physical function helps people stay mobile and independent. This trial measured functional performance for six months in a specific group. Its results cannot predict gains for an individual.",
-      action: "Look at a typical week. If it already includes brisk walking or cycling, add a manageable strength session. If you already lift, make room for an activity that raises your breathing rate.",
+      action: "Look at a typical week. If it already includes brisk walking or cycling, work toward two manageable full-body strength sessions. If you already lift, make room for an activity that raises your breathing rate.",
       safety: "Start at a manageable level and build gradually. Ask a clinician or physiotherapist to help adapt exercises if pain, balance problems or a health condition limits you.",
     },
     bg: {
@@ -100,7 +108,7 @@ export const episodeStudies = [
       summary: "Шестмесечно изпитване сравнява двата вида упражнения поотделно и заедно при хора със затлъстяване на 65 и повече години.",
       findings: "Оценката за физическа функция се подобрява с 21% в комбинираната група и с 14% във всяка от групите с един вид упражнения. Това са промени спрямо началото в тест за ежедневни движения. И трите групи участват и в програма за контрол на теглото.",
       whyItMatters: "Физическата функция помага на хората да запазят подвижността и самостоятелността си. Изпитването измерва резултатите в конкретна група за шест месеца. То не предсказва ползата за отделния човек.",
-      action: "Погледнете обичайната си седмица. Ако вече ходите бързо или карате колело, добавете силова тренировка според възможностите си. Ако вече тренирате с тежести, добавете активност, която ускорява дишането.",
+      action: "Погледнете обичайната си седмица. Ако вече ходите бързо или карате колело, постепенно включете две силови тренировки за цялото тяло според възможностите си. Ако вече тренирате с тежести, добавете активност, която ускорява дишането.",
       safety: "Започнете според възможностите си и увеличавайте натоварването постепенно. При болка, проблеми с равновесието или заболяване потърсете помощ от лекар или физиотерапевт за адаптиране на упражненията.",
     },
   },
@@ -384,6 +392,129 @@ export const episodeStudies = [
       whyItMatters: "Кръвното налягане е важно за дългосрочното здраве на сърцето. Тези проучвания измерват налягане. Те не установяват по-малко сърдечни събития или същия ефект за аргинин, цитрулин или смеси.",
       action: "Ако сравнявате продукти, потърсете точната съставка и количеството в една порция. Покажете етикета на фармацевт, ако обмисляте прием.",
       safety: "Попитайте лекар или фармацевт преди употреба на концентрат, ако приемате лекарства за кръвно налягане или често имате ниско кръвно. Продължете предписаното лечение според указанията.",
+    },
+  },
+  {
+    id: "weekend-workouts",
+    category: "lifestyle",
+    artwork: "cycling-immune-aging",
+    sourceIds: ["weekendActivityCohort", "activityStart"],
+    researchProtocol: [{
+      title: pair("How the study defined the two schedules", "Как са определени двата режима в проучването"),
+      body: pair("Both active groups accumulated at least 150 weekly minutes of moderate to vigorous activity. The concentrated group did at least half its active minutes in one or two days. The median follow-up was about eight years.", "И двете активни групи събират поне 150 минути седмично умерена или интензивна активност. Едната група натрупва поне половината от минутите за един или два дни. Медианата на проследяване е около осем години."),
+      sourceIds: ["weekendActivityCohort"],
+    }],
+    study: {
+      preview: {
+        label: pair("Wearable study of 95,468 adults", "Проучване с носими устройства при 95 468 възрастни"),
+        summary: pair("In one cohort, people who fit most of their exercise into one or two days had a lower death rate than people below the activity target.", "В едно проучване хората, които събират повечето си движение в един или два дни, имат по-нисък риск от смърт от хората под целта за активност."),
+      },
+      measures: [
+        {value: pair("0.72", "0,72"), label: pair("Adjusted mortality hazard ratio, concentrated activity", "Коригирано отношение на риска от смърт, активност в 1–2 дни")},
+        {value: pair("0.74", "0,74"), label: pair("With more evenly spread activity", "При по-равномерно разпределена активност")},
+      ],
+      mechanism: [{
+        title: pair("What the schedule comparison measures", "Какво измерва сравнението на режимите"),
+        body: pair("The device measured movement in daily life. Researchers grouped people by their usual pattern and followed mortality. They did not randomly assign people to train on certain days.", "Устройството измерва движението в ежедневието. Изследователите групират участниците според режима им и проследяват смъртността. Участниците не са разпределени на случаен принцип да тренират в определени дни."),
+      }],
+    },
+    en: {
+      title: "Only have the weekend to work out?",
+      summary: "A wearable study compared people who did most of their weekly activity in one or two days with people who spread it out.",
+      findings: "Compared with adults below the study’s 150-minute target, the adjusted mortality hazard was 28% lower with concentrated activity and 26% lower with activity spread out. The estimates overlap. The study could not determine how changing an individual’s schedule would affect their health.",
+      whyItMatters: "A schedule that fits your life may make the habit easier to keep. This study measured mortality and leaves injury risk, recovery and differences in fitness gains between schedules uncertain.",
+      action: "If Saturday and Sunday are your free days, use them as a starting point. Build up gradually and fit in a short weekday walk or ride when you can.",
+      safety: "Start with a level of effort you can manage. If you have been inactive, build up over several weeks before taking on a long or hard session.",
+    },
+    bg: {
+      title: "Имате време за тренировка само през уикенда?",
+      summary: "Проучване с носими устройства сравнява хора, които събират повечето си движение в един или два дни, с хора, които го разпределят през седмицата.",
+      findings: "Спрямо възрастните под целта от 150 минути седмично коригираният риск от смърт е с 28% по-нисък при концентрирана активност и с 26% по-нисък при разпределена активност. Интервалите на оценките се припокриват. Проучването не определя как промяната в графика би повлияла здравето на отделния човек.",
+      whyItMatters: "График, който се вписва в живота ви, може да улесни поддържането на навика. Проучването проследява смъртността и оставя неясни риска от травми, възстановяването и разликите във физическата форма между режимите.",
+      action: "Ако събота и неделя са свободните ви дни, започнете с тях. Увеличавайте постепенно и добавяйте кратко ходене или каране на колело през седмицата, когато можете.",
+      safety: "Започнете с усилие според възможностите си. Ако досега сте били неактивни, увеличавайте натоварването за няколко седмици, преди да опитате дълга или интензивна тренировка.",
+    },
+  },
+  {
+    id: "late-workout-sleep",
+    category: "lifestyle",
+    artwork: "sleep",
+    sourceIds: ["lateExerciseSleep", "eveningExerciseReview"],
+    researchProtocol: [{
+      title: pair("Timing and exercise strain", "Час на тренировка и натоварване"),
+      body: pair("Wearables estimated sleep and classified workout strain from duration and heart-rate data. The 36-minute comparison used workouts ending two hours before each participant’s usual sleep onset, with maximal and light strain compared at that time.", "Устройствата оценяват съня и разделят тренировките по натоварване според продължителността и пулса. Сравнението от 36 минути е между максимално и леко натоварване, приключили два часа преди обичайното заспиване на участника."),
+      sourceIds: ["lateExerciseSleep"],
+    }],
+    study: {
+      preview: {
+        label: pair("Wearable study of 4.1 million nights", "Проучване с носими устройства за 4,1 млн. нощи"),
+        summary: pair("Two hours before usual sleep onset, maximal effort was linked to falling asleep about 36 minutes later than after light exercise.", "Два часа преди обичайното заспиване максималното натоварване е свързано с около 36 минути по-късно заспиване спрямо лекото движение."),
+      },
+      measures: [
+        {value: pair("36 min", "36 мин"), label: pair("Later sleep onset with maximal vs light effort", "По-късно заспиване след максимално спрямо леко натоварване")},
+        {value: pair("14,689", "14 689"), label: pair("Physically active wearable users", "Физически активни хора с носими устройства")},
+      ],
+      mechanism: [{
+        title: pair("What the watch measured", "Какво измерва часовникът"),
+        body: pair("Hard sessions can leave some people feeling alert. Wearables estimate when sleep starts. This study links strain with estimated sleep onset and does not show that the workout caused the delay.", "След интензивна тренировка някои хора остават по-бодри. Носимите устройства оценяват кога започва сънят. Проучването свързва натоварването с оцененото време на заспиване, без да установява причината за забавянето."),
+      }],
+    },
+    en: {
+      title: "Does a hard late workout push your sleep back?",
+      summary: "A study of wearable data found that the hardest sessions near habitual sleep time went with later sleep onset.",
+      findings: "The clearest contrasts were between heavier and lighter exercise close to usual sleep onset. A separate review of experiments found that hard sessions ending two to four hours before bed generally had little effect on most sleep measures in healthy good sleepers. The wearable cohort was observational, and two authors were affiliated with the device maker.",
+      whyItMatters: "A workout time that lets you stay active and get enough sleep is useful for everyday recovery. The group average does not set a bedtime rule for an individual.",
+      action: "If late hard sessions regularly keep you alert, move the hardest part earlier or try a lighter workout in that slot. For a week, compare when you fall asleep on similar days and keep other factors such as caffeine as steady as possible.",
+      safety: "Base changes on how you sleep over several nights. If poor sleep or daytime sleepiness persists, discuss it with a healthcare professional.",
+    },
+    bg: {
+      title: "Отлага ли заспиването интензивната късна тренировка?",
+      summary: "Данни от носими устройства свързват най-интензивните тренировки близо до обичайното време за сън с по-късно заспиване.",
+      findings: "Най-ясни са разликите между по-тежко и по-леко натоварване близо до обичайното заспиване. Отделен преглед на експерименти установява, че интензивни тренировки, приключили два до четири часа преди лягане, обикновено имат малък ефект върху повечето показатели на съня при здрави хора с добър сън. Проучването с носими устройства е наблюдателно, а двама автори са свързани с производителя.",
+      whyItMatters: "Час за тренировка, който ви позволява да се движите и да спите достатъчно, помага за ежедневното възстановяване. Средната стойност за групата не определя час за тренировка за отделния човек.",
+      action: "Ако късните интензивни тренировки редовно ви държат будни, преместете най-трудната част по-рано или опитайте по-лека тренировка в този час. За една седмица сравнявайте кога заспивате в сходни дни и запазете други фактори, като кофеина, възможно най-постоянни.",
+      safety: "Ориентирайте се по съня си в няколко последователни нощи. Ако лошият сън или дневната сънливост продължават, обсъдете ги със здравен специалист.",
+    },
+  },
+  {
+    id: "meals-around-training",
+    category: "food",
+    artwork: "food",
+    sourceIds: ["fedExerciseReview", "trainingProteinTiming"],
+    researchProtocol: [{
+      title: pair("Eating and fasting in the exercise studies", "Хранене и гладуване в проучванията"),
+      body: pair("The review compared exercise after eating with exercise in a fasted state. The studies used varied meals, schedules and exercise tests, and did not establish one best pre-workout meal or interval.", "Прегледът сравнява тренировки след хранене с тренировки на гладно. Проучванията използват различни храни, часове и тестове и не установяват едно най-добро хранене или интервал преди тренировка."),
+      sourceIds: ["fedExerciseReview"],
+    }],
+    study: {
+      preview: {
+        label: pair("Review of fed and fasted exercise", "Преглед на тренировки след хранене и на гладно"),
+        summary: pair("Eating before exercise improved longer aerobic efforts on average. Shorter efforts showed no clear advantage.", "Храненето преди тренировка подобрява средно представянето при по-дълги аеробни усилия. При кратки усилия няма ясна полза."),
+      },
+      measures: [
+        {value: pair("46 studies", "46 проучвания"), label: pair("In the fed versus fasted exercise review", "В прегледа на тренировки след хранене и на гладно")},
+        {value: pair("Longer efforts", "По-дълги усилия"), label: pair("Where performance improved after eating", "При тях представянето се подобрява след хранене")},
+      ],
+      mechanism: [{
+        title: pair("Longer sessions and fuel", "Гориво за по-дълги тренировки"),
+        body: pair("Fuel availability can matter more when aerobic effort goes on for longer. Performance in an exercise test is distinct from health outcomes over months or years.", "Наличието на гориво може да има по-голямо значение, когато аеробното усилие е продължително. Представянето в тест за натоварване е различно от здравните резултати през следващите месеци или години."),
+      }],
+    },
+    en: {
+      title: "When might eating before a workout help?",
+      summary: "A review found a performance advantage from eating before longer aerobic sessions. The best time for your next meal can still depend on your routine.",
+      findings: "Eating before exercise helped prolonged aerobic performance in the pooled studies. Shorter aerobic efforts did not show a clear improvement. A separate review of strength training found that total protein intake explained much of the apparent muscle-growth advantage attributed to immediate post-workout protein.",
+      whyItMatters: "Feeling better during a workout can make it easier to keep up your routine. These studies measured performance and muscle adaptation. They did not establish that training at a particular meal time extends life.",
+      action: "If a longer session consistently feels worse on an empty stomach, try scheduling it after a meal you tolerate. After a strength workout, fit your next ordinary meal into your routine.",
+      safety: "If you take medicines that can lower blood sugar or follow a medical nutrition plan, ask your care team how to fit meals and exercise around it.",
+    },
+    bg: {
+      title: "Кога храненето преди тренировка може да помогне?",
+      summary: "Преглед открива по-добро представяне след хранене преди по-дълги аеробни тренировки. Часът за следващото хранене зависи и от ежедневието ви.",
+      findings: "Храненето преди тренировка помага при продължително аеробно усилие в обобщените проучвания. При по-кратки усилия няма ясно подобрение. Отделен преглед на силови тренировки показва, че общият прием на белтъчини обяснява голяма част от привидната полза за мускулния растеж, отдавана на приема веднага след тренировка.",
+      whyItMatters: "По-доброто усещане по време на тренировка може да улесни поддържането на навика. Проучванията измерват представянето и мускулната адаптация. Не установяват, че тренировката в определен час спрямо храненето удължава живота.",
+      action: "Ако по-дълга тренировка редовно ви се отразява по-зле на гладно, опитайте да я планирате след хранене, което понасяте добре. След силова тренировка вместете следващото обичайно хранене в графика си.",
+      safety: "Ако приемате лекарства, които могат да понижат кръвната захар, или спазвате лечебен хранителен режим, обсъдете с медицинския си екип как да съчетаете храненията и тренировките.",
     },
   },
 ].map(article => ({

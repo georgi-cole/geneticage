@@ -1,5 +1,5 @@
 import {escapeHTML as esc, uiIcon} from './ui-components.mjs';
-import {featured, stories} from './news/catalog.mjs';
+import {stories} from './news/catalog.mjs';
 
 const localized = ({en, bg}) => '<span data-kq-en="' + esc(en) + '" data-kq-bg="' + esc(bg) + '">' + esc(en) + '</span>';
 const readTime = minutes => localized({en: minutes + ' min read', bg: minutes + ' мин четене'});
@@ -7,6 +7,31 @@ const arrow = uiIcon('forward');
 
 export const newsStory = id => stories.find(story => story.id === id);
 export const newsSource = (storyId, sourceId) => newsStory(storyId)?.sources.find(source => source.id === sourceId);
+
+const lastFeaturedNewsKey = 'kq-last-featured-news';
+const calendarDay = date => [
+  date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0'),
+].join('-');
+
+export function selectFeaturedNews(catalogue, {now = new Date(), previousId, random = Math.random} = {}) {
+  const month = now.getMonth() - 2;
+  const lastDay = new Date(now.getFullYear(), month + 1, 0).getDate();
+  const earliest = calendarDay(new Date(now.getFullYear(), month, Math.min(now.getDate(), lastDay)));
+  const latest = calendarDay(now);
+  const recent = catalogue.filter(({publishedOn}) => publishedOn >= earliest && publishedOn <= latest);
+  const choices = recent.length > 1 ? recent.filter(story => story.id !== previousId) : recent;
+  return choices[Math.floor(random() * choices.length)]?.id;
+}
+
+export function startNewsLaunch() {
+  let previousId;
+  try { previousId = globalThis.localStorage?.getItem(lastFeaturedNewsKey); } catch { /* Storage is optional. */ }
+  const id = selectFeaturedNews(stories, {previousId});
+  if (id) {
+    try { globalThis.localStorage?.setItem(lastFeaturedNewsKey, id); } catch { /* Storage is optional. */ }
+  }
+  return id;
+}
 
 function artwork(story, eager = false) {
   const loading = eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
@@ -24,8 +49,8 @@ function storyCard(story, isFeatured = false) {
     + '</button>';
 }
 
-export function renderNewsFeed() {
-  const lead = newsStory(featured);
+export function renderNewsFeed(featuredNewsId) {
+  const lead = newsStory(featuredNewsId);
   const more = stories.filter(story => story !== lead);
   return '<section id="biohacks-pane" class="news-feed" aria-label="Science News">'
     + (lead ? storyCard(lead, true) : '')
