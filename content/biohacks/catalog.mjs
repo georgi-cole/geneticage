@@ -5,11 +5,12 @@ import {supplementStudies} from './supplement-studies.mjs';
 import {healthBasics, healthBasicsSources} from './health-basics.mjs';
 import {newStudies, newSources} from './new-studies.mjs';
 import {episodeStudies, episodeSources} from './episode-studies.mjs';
+import {patrickStudies, patrickSources} from './patrick-studies.mjs';
 
 export const freeBiohacks = new Set([
   'vitamin-c', 'nad-precursors', 'creatine-strength',
   'fermented-foods', 'earlier-dinner', 'potassium-salt',
-  'balance-training', 'cycling-immune-aging', 'gum-health',
+  'cycling-immune-aging', 'gum-health', 'zoster-vaccine',
 ]);
 
 const existingUrl = id => references.find(reference => reference.id === id).url;
@@ -27,13 +28,13 @@ export const sources = {
   creatineSleepTrial: source('https://pubmed.ncbi.nlm.nih.gov/42075005/', 'Gordji-Nejad and colleagues · Creatine during sleep deprivation', 'Gordji-Nejad и съавтори · Креатин при недоспиване'),
   proteinEfsa: source('https://www.efsa.europa.eu/en/press/news/120209', 'EFSA · Population reference intake for protein', 'EFSA · Референтен прием на протеин'),
   pulseUpdate: source('https://doi.org/10.1161/JAHA.125.046659', 'Journal of the American Heart Association · 2026 review of 38 pulse trials', 'Journal of the American Heart Association · Преглед от 2026 г. на 38 изпитвания с бобови храни'),
-  fallsGuideline: source('https://doi.org/10.1093/ageing/afac205', 'World guidelines · Falls prevention for older adults', 'Световни насоки · Предотвратяване на падания при възрастни хора'),
   sunscreenCancerTrial: source('https://pubmed.ncbi.nlm.nih.gov/10475183/', 'Green and colleagues · Daily sunscreen and skin cancer', 'Green и съавтори · Ежедневна слънцезащита и рак на кожата'),
   beetrootReview: source('https://pubmed.ncbi.nlm.nih.gov/39069465/', '2024 review · Beetroot juice and hypertension', 'Преглед от 2024 г. · Сок от цвекло и хипертония'),
   vitaminDEfsa: source('https://doi.org/10.2903/j.efsa.2016.4547', 'EFSA · Dietary reference values for vitamin D', 'EFSA · Референтен прием на витамин D'),
   creatineStrengthUpdate: source('https://pubmed.ncbi.nlm.nih.gov/42712402/', '2026 systematic review · Creatine with resistance training in older adults', 'Систематичен преглед от 2026 г. · Креатин при силови тренировки в по-напреднала възраст'),
   ...newSources,
   ...episodeSources,
+  ...patrickSources,
   activity: source(existingUrl('activity'), 'WHO · Physical activity recommendations', 'СЗО · Препоръки за физическа активност'),
   activityStart: source('https://www.cdc.gov/physical-activity-basics/guidelines/adults.html', 'CDC · Physical activity for adults', 'CDC · Физическа активност при възрастни'),
   diet: source(existingUrl('diet'), 'WHO · Healthy diet', 'СЗО · Здравословно хранене'),
@@ -62,9 +63,6 @@ export const sources = {
   fermentedTrial: source('https://doi.org/10.1016/j.cell.2021.06.019', 'Wastyk and colleagues · Fermented-food trial, 2021', 'Wastyk и съавтори · Изпитване с ферментирали храни, 2021 г.'),
   dairySafety: source('https://www.cdc.gov/food-safety/foods/weakened-immune-systems.html', 'CDC · Safer food choices for people with weakened immune systems', 'CDC · По-безопасен избор на храни при отслабен имунитет'),
   spectorInterview: source('https://stevenbartlett.com/doac/episodes/tim-spector-gut-brain/', 'Tim Spector · The Diary Of A CEO, fermented foods at 48:07', 'Tim Spector · The Diary Of A CEO, ферментирали храни от 48:07'),
-  fallReview: source('https://pubmed.ncbi.nlm.nih.gov/31792067/', 'Sherrington and colleagues · Cochrane review of fall prevention', 'Sherrington и съавтори · Преглед на Cochrane за предотвратяване на падания'),
-  balanceExercises: source('https://www.nhs.uk/live-well/exercise/balance-exercises/', 'NHS · Balance exercises at home', 'NHS · Упражнения за баланс у дома'),
-  attiaInterview: source('https://stevenbartlett.com/doac/episodes/peter-attia-longevity/', 'Peter Attia · The Diary Of A CEO, falls after 65 at 42:34', 'Peter Attia · The Diary Of A CEO, падания след 65 г. от 42:34'),
   creatineStrengthReview: source('https://pubmed.ncbi.nlm.nih.gov/29138605/', 'Chilibeck and colleagues · Creatine with resistance training', 'Chilibeck и съавтори · Креатин при силови тренировки'),
   creatineSafety: source('https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/', 'NIH · Creatine and exercise supplements', 'NIH · Креатин и добавки за физическо натоварване'),
   patrickInterview: source('https://stevenbartlett.com/doac/episodes/rhonda-patrick-longevity/', 'Rhonda Patrick · The Diary Of A CEO, creatine, exercise and sauna', 'Rhonda Patrick · The Diary Of A CEO, креатин, упражнения и сауна'),
@@ -88,8 +86,6 @@ export const sources = {
   zosterDementiaReview: source('https://pubmed.ncbi.nlm.nih.gov/43083809/', 'Systematic review · Shingles vaccination and dementia risk', 'Систематичен преглед · Ваксина срещу херпес зостер и риск от деменция'),
   zosterEma: source('https://www.ema.europa.eu/en/medicines/human/EPAR/shingrix', 'EMA · Shingles vaccination and approved use', 'EMA · Ваксинация срещу херпес зостер и одобрена употреба'),
   salineSprayTrial: source('https://pubmed.ncbi.nlm.nih.gov/39004091/', 'Little and colleagues · Respiratory illness and nasal sprays', 'Little и съавтори · Дихателни инфекции и спрейове за нос'),
-  walkAfterMealsTrial: source('https://pubmed.ncbi.nlm.nih.gov/27747394/', 'Reynolds and colleagues · Walking after meals in type 2 diabetes', 'Reynolds и съавтори · Ходене след хранене при диабет тип 2'),
-  diabetesExercise: source('https://www.ncbi.nlm.nih.gov/books/NBK279012/', 'Endotext · Physical activity and blood sugar in diabetes', 'Endotext · Физическа активност и кръвна захар при диабет'),
   sunscreenAgingTrial: source('https://pubmed.ncbi.nlm.nih.gov/23732711/', 'Hughes and colleagues · Sunscreen and visible skin aging', 'Hughes и съавтори · Слънцезащита и видимо стареене на кожата'),
   sunscreenGuidance: source('https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/choosing-right-sunscreen', 'American Academy of Dermatology · Choosing sunscreen', 'Американска академия по дерматология · Избор на слънцезащитен продукт'),
   saunaFinnishCohort: source('https://pubmed.ncbi.nlm.nih.gov/25705824/', 'Laukkanen and colleagues · Sauna and cardiovascular mortality', 'Laukkanen и съавтори · Сауна и сърдечносъдова смъртност'),
@@ -98,7 +94,6 @@ export const sources = {
   caffeineTimingTrial: source('https://pubmed.ncbi.nlm.nih.gov/39377163/', 'Gardiner and colleagues · Caffeine dose, timing and sleep', 'Gardiner и съавтори · Доза и час на прием на кофеин и сън'),
   caffeineSafety: source('https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much', 'FDA · Caffeine intake and safety', 'FDA · Прием на кофеин и безопасност'),
   walkerInterview: source('https://stevenbartlett.com/doac/episodes/matthew-walker-sleep/', 'Matthew Walker · The Diary Of A CEO, sleep and stimulant timing', 'Matthew Walker · The Diary Of A CEO, сън и време на прием на стимуланти'),
-  stairExerciseTrial: source('https://pubmed.ncbi.nlm.nih.gov/30649897/', 'Jenkins and colleagues · Stair climbing as short exercise bouts', 'Jenkins и съавтори · Кратки натоварвания с изкачване на стълби'),
 };
 
 export const longevityCategories = {
@@ -500,73 +495,9 @@ export const articles = [
       safety: 'Избирайте продукти от пастьоризирано мляко. Ако имунната ви система е силно отслабена, обсъдете с лекуващия екип кои ферментирали храни са подходящи за вас.',
     },
   },
-  {
-    id: 'balance-training', section: 'research', category: 'lifestyle', evidence: 'human', updatedOn: '2026-12-28',
-    sourceIds: ['fallReview', 'balanceExercises', 'attiaInterview', 'fallsGuideline'],
-    researchProtocol: [
-      {
-        title: {en: 'Fall-prevention program', bg: 'Програма за предотвратяване на падания'},
-        body: {
-          en: 'International guidance for older adults recommends balance and functional exercises at least three times a week for at least 12 weeks, tailored to ability and made gradually more challenging. Continued practice helps maintain the effect.',
-          bg: 'Международните насоки за хора в напреднала възраст препоръчват упражнения за баланс и ежедневни движения поне три пъти седмично в продължение на поне 12 седмици. Натоварването се съобразява с възможностите и постепенно се увеличава. Продължаването на упражненията помага да се запази ефектът.',
-        },
-        sourceIds: ['fallsGuideline'],
-      },
-    ],
-    study: {
-      preview: {
-        label: {en: 'Cochrane review of fall prevention', bg: 'Преглед на Cochrane за предотвратяване на падания'},
-        summary: {
-          en: 'Older adults who trained balance and everyday movements fell 24% less often across 39 trials.',
-          bg: 'В 39 изпитвания хората в напреднала възраст, които тренират баланс и ежедневни движения, падат с 24% по-рядко.',
-        },
-      },
-      measures: [
-        {
-          value: {en: '24% fewer', bg: '24% по-малко'},
-          label: {en: 'Falls per person over the same amount of time, on average', bg: 'Падания средно на човек за същия период'},
-        },
-        {
-          value: {en: '39 trials', bg: '39 изпитвания'},
-          label: {en: 'Contributed to the balance and movement result', bg: 'Включени в анализа на упражненията за баланс и движение'},
-        },
-      ],
-      mechanism: [
-        {
-          title: {en: 'Balance is a practiced skill', bg: 'Балансът е умение, което се тренира'},
-          body: {
-            en: 'Your eyes, inner ear and muscles all help you sense how your weight is shifting. Controlled stepping and shifting exercises give you practice making small corrections, like the quick step you need when a foot catches a rug.',
-            bg: 'Очите, вътрешното ухо и мускулите ви помагат да усещате как се измества тежестта на тялото. Упражненията с контролирани стъпки и пренасяне на тежестта ви учат да правите малки корекции, например да пристъпите бързо, ако се спънете в килим.',
-          },
-        },
-        {
-          title: {en: 'Practice the movements you want to keep', bg: 'Упражнявайте движенията, които искате да запазите'},
-          body: {
-            en: 'Stepping around an obstacle and getting up from a chair ask different things of your body. Programs in the review trained balance alongside functional movements. They give a better basis for a fall-prevention plan than a single exercise done occasionally.',
-            bg: 'Заобикалянето на препятствие и ставането от стол поставят различни задачи пред тялото. Програмите в прегледа съчетават тренировка за баланс с движения от ежедневието. Такова съчетание дава по-добра основа за предотвратяване на падания от едно упражнение, правено от време на време.',
-          },
-        },
-      ],
-    },
-    en: {
-      title: 'Balance training cut falls by nearly a quarter',
-      summary: 'Across 39 trials, older adults who practiced balance and everyday movements fell 24% less often than the comparison groups. Researchers counted actual falls.',
-      findings: 'The Cochrane review combined randomized trials of older adults living in the community. The 24% estimate came from programs focused on balance and movements such as stepping or transferring weight. The routines varied across trials and generally involved regular practice.',
-      whyItMatters: 'Fewer falls can mean fewer injuries and more confidence walking, shopping or getting out on your own. The trials counted actual falls. Programs that train both balance and everyday movement help protect independence as you age.',
-      action: 'Start beside a fixed kitchen counter. With your hand on it, try placing one heel just ahead of the other foot’s toes, then switch sides. Build from there with a regular balance and strength program that fits your ability.',
-      safety: 'Keep a secure support within reach. If you have fallen recently, feel dizzy, or are unsteady on your feet, ask a physiotherapist or clinician for a tailored plan.',
-    },
-    bg: {
-      title: 'Тренировките за баланс намалиха паданията с близо една четвърт',
-      summary: 'В 39 изпитвания хората в напреднала възраст, които тренират баланс и ежедневни движения, падат с 24% по-рядко от участниците в контролните групи. Учените броят действителни падания.',
-      findings: 'Прегледът на Cochrane обединява рандомизирани изпитвания с възрастни хора, които живеят в обичайната си среда. Оценката от 24% идва от програми за баланс и движения като пристъпване и пренасяне на тежестта. Програмите се различават, но обикновено изискват редовни упражнения.',
-      whyItMatters: 'По-малко падания могат да означават по-малко травми и повече увереност при ходене, пазаруване или самостоятелно излизане. Изпитванията броят действителни падания. Програмите за баланс и ежедневни движения помагат да запазите самостоятелността си с възрастта.',
-      action: 'Застанете до стабилен кухненски плот и се подпрете с ръка. Поставете петата на единия крак пред пръстите на другия, после сменете страните. Продължете с редовна програма за сила и баланс, съобразена с възможностите ви.',
-      safety: 'Дръжте се за сигурна опора. Ако скоро сте падали, имате замайване или се чувствате нестабилно, потърсете индивидуални насоки от физиотерапевт или медицински специалист.',
-    },
-  },
   ...foodStudies,
   ...lifestyleStudies,
   ...newStudies,
   ...episodeStudies,
+  ...patrickStudies,
 ];

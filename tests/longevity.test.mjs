@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {existsSync, readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {articles, freeBiohacks, longevityCategories, sources} from '../content/biohacks/catalog.mjs';
 import {articles as publicArticles} from '../public/longevity/catalog.mjs';
@@ -7,6 +8,7 @@ import {articles as publicArticles} from '../public/longevity/catalog.mjs';
 test('longevity articles have stable IDs, bilingual copy, valid citations and truthful review metadata', () => {
   const ids = new Set(articles.map(article => article.id));
   assert.equal(ids.size, articles.length);
+  const usedCovers = new Map();
 
   for (const article of articles) {
     assert.match(article.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -41,7 +43,11 @@ test('longevity articles have stable IDs, bilingual copy, valid citations and tr
     }
     const artwork = article.artwork ?? article.id;
     assert.match(artwork, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-    assert.ok(existsSync(new URL(`../public/assets/biohacks/${artwork}.webp`, import.meta.url)), `${article.id}: missing cover artwork`);
+    const cover = new URL(`../public/assets/biohacks/${artwork}.webp`, import.meta.url);
+    assert.ok(existsSync(cover), `${article.id}: missing cover artwork`);
+    const fingerprint = createHash('sha256').update(readFileSync(cover)).digest('hex');
+    assert.ok(!usedCovers.has(fingerprint), `${article.id}: cover artwork is already used by ${usedCovers.get(fingerprint)}`);
+    usedCovers.set(fingerprint, article.id);
     if (article.study) {
       for (const field of ['label', 'summary']) {
         assert.ok(article.study.preview[field].en.trim() && article.study.preview[field].bg.trim(), article.id);

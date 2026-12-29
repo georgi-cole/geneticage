@@ -1177,106 +1177,6 @@ export const articles = [
     }
   },
   {
-    "id": "balance-training",
-    "section": "research",
-    "category": "lifestyle",
-    "evidence": "human",
-    "updatedOn": "2026-12-28",
-    "sourceIds": [
-      "fallReview",
-      "balanceExercises",
-      "attiaInterview",
-      "fallsGuideline"
-    ],
-    "researchProtocol": [
-      {
-        "title": {
-          "en": "Fall-prevention program",
-          "bg": "Програма за предотвратяване на падания"
-        },
-        "body": {
-          "en": "International guidance for older adults recommends balance and functional exercises at least three times a week for at least 12 weeks, tailored to ability and made gradually more challenging. Continued practice helps maintain the effect.",
-          "bg": "Международните насоки за хора в напреднала възраст препоръчват упражнения за баланс и ежедневни движения поне три пъти седмично в продължение на поне 12 седмици. Натоварването се съобразява с възможностите и постепенно се увеличава. Продължаването на упражненията помага да се запази ефектът."
-        },
-        "sourceIds": [
-          "fallsGuideline"
-        ]
-      }
-    ],
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Cochrane review of fall prevention",
-          "bg": "Преглед на Cochrane за предотвратяване на падания"
-        },
-        "summary": {
-          "en": "Older adults who trained balance and everyday movements fell 24% less often across 39 trials.",
-          "bg": "В 39 изпитвания хората в напреднала възраст, които тренират баланс и ежедневни движения, падат с 24% по-рядко."
-        }
-      },
-      "measures": [
-        {
-          "value": {
-            "en": "24% fewer",
-            "bg": "24% по-малко"
-          },
-          "label": {
-            "en": "Falls per person over the same amount of time, on average",
-            "bg": "Падания средно на човек за същия период"
-          }
-        },
-        {
-          "value": {
-            "en": "39 trials",
-            "bg": "39 изпитвания"
-          },
-          "label": {
-            "en": "Contributed to the balance and movement result",
-            "bg": "Включени в анализа на упражненията за баланс и движение"
-          }
-        }
-      ],
-      "mechanism": [
-        {
-          "title": {
-            "en": "Balance is a practiced skill",
-            "bg": "Балансът е умение, което се тренира"
-          },
-          "body": {
-            "en": "Your eyes, inner ear and muscles all help you sense how your weight is shifting. Controlled stepping and shifting exercises give you practice making small corrections, like the quick step you need when a foot catches a rug.",
-            "bg": "Очите, вътрешното ухо и мускулите ви помагат да усещате как се измества тежестта на тялото. Упражненията с контролирани стъпки и пренасяне на тежестта ви учат да правите малки корекции, например да пристъпите бързо, ако се спънете в килим."
-          }
-        },
-        {
-          "title": {
-            "en": "Practice the movements you want to keep",
-            "bg": "Упражнявайте движенията, които искате да запазите"
-          },
-          "body": {
-            "en": "Stepping around an obstacle and getting up from a chair ask different things of your body. Programs in the review trained balance alongside functional movements. They give a better basis for a fall-prevention plan than a single exercise done occasionally.",
-            "bg": "Заобикалянето на препятствие и ставането от стол поставят различни задачи пред тялото. Програмите в прегледа съчетават тренировка за баланс с движения от ежедневието. Такова съчетание дава по-добра основа за предотвратяване на падания от едно упражнение, правено от време на време."
-          }
-        }
-      ]
-    },
-    "en": {
-      "title": "Balance training cut falls by nearly a quarter",
-      "summary": "Across 39 trials, older adults who practiced balance and everyday movements fell 24% less often than the comparison groups. Researchers counted actual falls.",
-      "findings": "The Cochrane review combined randomized trials of older adults living in the community. The 24% estimate came from programs focused on balance and movements such as stepping or transferring weight. The routines varied across trials and generally involved regular practice.",
-      "whyItMatters": "Fewer falls can mean fewer injuries and more confidence walking, shopping or getting out on your own. The trials counted actual falls. Programs that train both balance and everyday movement help protect independence as you age.",
-      "action": "Start beside a fixed kitchen counter. With your hand on it, try placing one heel just ahead of the other foot’s toes, then switch sides. Build from there with a regular balance and strength program that fits your ability.",
-      "safety": "Keep a secure support within reach. If you have fallen recently, feel dizzy, or are unsteady on your feet, ask a physiotherapist or clinician for a tailored plan."
-    },
-    "bg": {
-      "title": "Тренировките за баланс намалиха паданията с близо една четвърт",
-      "summary": "В 39 изпитвания хората в напреднала възраст, които тренират баланс и ежедневни движения, падат с 24% по-рядко от участниците в контролните групи. Учените броят действителни падания.",
-      "findings": "Прегледът на Cochrane обединява рандомизирани изпитвания с възрастни хора, които живеят в обичайната си среда. Оценката от 24% идва от програми за баланс и движения като пристъпване и пренасяне на тежестта. Програмите се различават, но обикновено изискват редовни упражнения.",
-      "whyItMatters": "По-малко падания могат да означават по-малко травми и повече увереност при ходене, пазаруване или самостоятелно излизане. Изпитванията броят действителни падания. Програмите за баланс и ежедневни движения помагат да запазите самостоятелността си с възрастта.",
-      "action": "Застанете до стабилен кухненски плот и се подпрете с ръка. Поставете петата на единия крак пред пръстите на другия, после сменете страните. Продължете с редовна програма за сила и баланс, съобразена с възможностите ви.",
-      "safety": "Дръжте се за сигурна опора. Ако скоро сте падали, имате замайване или се чувствате нестабилно, потърсете индивидуални насоки от физиотерапевт или медицински специалист."
-    }
-  },
-  {
     "id": "earlier-dinner",
     "section": "research",
     "category": "food",
@@ -1724,9 +1624,30 @@ export const articles = [
   },
   {
     "id": "zoster-vaccine",
-    "category": "lifestyle",
     "section": "research",
-    "locked": true,
+    "category": "lifestyle",
+    "evidence": "natural-experiment",
+    "updatedOn": "2026-12-28",
+    "sourceIds": [
+      "zosterDementiaStudy",
+      "zosterDementiaReview",
+      "zosterEma"
+    ],
+    "researchProtocol": [
+      {
+        "title": {
+          "en": "Approved Shingrix schedule in the EU",
+          "bg": "Одобрена схема за Shingrix в ЕС"
+        },
+        "body": {
+          "en": "EMA lists two doses, usually two months apart. When needed, the second may be given within six months. Some people with weakened immunity can use a shorter interval under clinical guidance. This is the schedule for shingles prevention.",
+          "bg": "EMA посочва две дози, обикновено през два месеца. При нужда втората може да се постави в рамките на шест месеца. За някои хора с отслабен имунитет лекар може да определи по-кратък интервал. Това е схемата за предпазване от херпес зостер."
+        },
+        "sourceIds": [
+          "zosterEma"
+        ]
+      }
+    ],
     "study": {
       "preview": {
         "label": {
@@ -1737,13 +1658,67 @@ export const articles = [
           "en": "A study of an older shingles vaccine estimated fewer new dementia diagnoses over seven years.",
           "bg": "Изследване на по-стара ваксина срещу херпес зостер отчита по-малко нови диагнози деменция за седем години."
         }
-      }
+      },
+      "measures": [
+        {
+          "value": {
+            "en": "20% lower",
+            "bg": "20% по-нисък"
+          },
+          "label": {
+            "en": "Estimated relative risk of a new dementia diagnosis",
+            "bg": "Оценен относителен риск от нова диагноза деменция"
+          }
+        },
+        {
+          "value": {
+            "en": "3.5 points",
+            "bg": "3,5 пункта"
+          },
+          "label": {
+            "en": "Estimated absolute difference in percentage points over seven years",
+            "bg": "Оценена абсолютна разлика в процентни пункта за седем години"
+          }
+        }
+      ],
+      "mechanism": [
+        {
+          "title": {
+            "en": "Why shingles can return years later",
+            "bg": "Защо херпес зостер може да се появи години по-късно"
+          },
+          "body": {
+            "en": "After chickenpox, the virus stays dormant in nerves. It can reactivate later as shingles. Vaccination helps the immune system recognize the virus and lowers the risk of shingles and its complications.",
+            "bg": "След варицела вирусът остава в неактивно състояние в нервите. По-късно може да се активира като херпес зостер. Ваксинацията помага на имунитета да разпознае вируса и намалява риска от херпес зостер и усложненията му."
+          }
+        },
+        {
+          "title": {
+            "en": "The open question about dementia",
+            "bg": "Откритият въпрос за деменцията"
+          },
+          "body": {
+            "en": "One hypothesis is that preventing viral reactivation may matter for brain health. A wider change in the immune response is another possibility. The Welsh study looked at diagnoses and could not distinguish between those explanations.",
+            "bg": "Една хипотеза е, че предотвратяването на повторното активиране на вируса може да има значение за мозъка. Друга възможност е по-широка промяна в имунния отговор. Проучването в Уелс разглежда диагнози и не може да разграничи тези обяснения."
+          }
+        }
+      ]
     },
     "en": {
-      "title": "A shingles vaccine study found 20% fewer dementia diagnoses"
+      "title": "A shingles vaccine study found 20% fewer dementia diagnoses",
+      "summary": "In Wales, a birth-date cutoff gave researchers a way to estimate what happened after an older shingles vaccine was offered. The study found fewer new dementia diagnoses over seven years.",
+      "findings": "People born just before or after an eligibility cutoff had very different chances of receiving the older live vaccine. Researchers used that comparison to estimate a 3.5 percentage-point reduction in new diagnoses. Reviews still consider the evidence for dementia prevention uncertain.",
+      "whyItMatters": "Preventing shingles helps avoid a painful illness that can disrupt sleep and daily life, sometimes for months. A Welsh study also raises a question about brain health. It looked at an older live vaccine, and dementia prevention remains unproven for today’s vaccine.",
+      "action": "Check shingles vaccination with your GP or pharmacist at your next preventive visit. Ask what is recommended for your age and health history where you live.",
+      "safety": "Local eligibility and vaccine choice can vary. A clinician can check suitability if your immune system is weakened or you had a severe reaction to a vaccine."
     },
     "bg": {
-      "title": "Изследване на ваксина срещу херпес зостер отчита с 20% по-малко диагнози деменция"
+      "title": "Изследване на ваксина срещу херпес зостер отчита с 20% по-малко диагнози деменция",
+      "summary": "В Уелс допустимостта за по-стара ваксина срещу херпес зостер зависи от рождената дата. Това дава на учените начин да оценят ефекта и те установяват по-малко нови диагнози деменция за седем години.",
+      "findings": "Хората, родени малко преди или след определена дата, имат много различна вероятност да получат по-старата жива ваксина. От това сравнение учените оценяват спад от 3,5 процентни пункта при новите диагнози. Според прегледите ползата за предпазване от деменция остава несигурна.",
+      "whyItMatters": "Предпазването от херпес зостер намалява риска от болезнено заболяване, което понякога нарушава съня и ежедневието с месеци. Проучването в Уелс поставя и въпрос за здравето на мозъка. То разглежда по-стара жива ваксина, а предпазването от деменция със съвременната ваксина остава недоказано.",
+      "action": "При следващия профилактичен преглед попитайте личния си лекар или фармацевт за ваксина срещу херпес зостер. Проверете какво се препоръчва за вашата възраст и здравословно състояние.",
+      "safety": "Условията за поставяне и изборът на ваксина зависят от местните препоръки. При отслабен имунитет или предишна тежка реакция към ваксина се посъветвайте с лекар."
     }
   },
   {
@@ -1768,30 +1743,6 @@ export const articles = [
     },
     "bg": {
       "title": "Солевият спрей се свърза с близо два дни по-малко боледуване"
-    }
-  },
-  {
-    "id": "post-meal-walk",
-    "category": "lifestyle",
-    "section": "research",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Randomized crossover trial in type 2 diabetes",
-          "bg": "Рандомизирано кръстосано изпитване при диабет тип 2"
-        },
-        "summary": {
-          "en": "Walking after each main meal reduced the glucose rise most after dinner.",
-          "bg": "Разходката след всяко основно хранене намалява покачването на кръвната захар най-силно след вечеря."
-        }
-      }
-    },
-    "en": {
-      "title": "The ten-minute walks that softened the dinner glucose rise"
-    },
-    "bg": {
-      "title": "Десетминутните разходки, които смекчиха покачването на захарта след вечеря"
     }
   },
   {
@@ -1864,30 +1815,6 @@ export const articles = [
     },
     "bg": {
       "title": "Висока доза кофеин промени съня 12 часа по-късно"
-    }
-  },
-  {
-    "id": "stair-exercise",
-    "category": "lifestyle",
-    "section": "research",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Six-week randomized fitness trial",
-          "bg": "Шестседмично рандомизирано изпитване за физическа форма"
-        },
-        "summary": {
-          "en": "Short bouts of brisk stair climbing modestly improved aerobic fitness in inactive young adults.",
-          "bg": "Кратки енергични изкачвания по стълби подобряват умерено аеробната форма при неактивни млади възрастни."
-        }
-      }
-    },
-    "en": {
-      "title": "Three flights at a time improved aerobic fitness in six weeks"
-    },
-    "bg": {
-      "title": "Кратки изкачвания подобриха аеробната форма за шест седмици"
     }
   },
   {
@@ -2110,7 +2037,6 @@ export const articles = [
     "id": "vegetables-protein-first",
     "category": "food",
     "section": "research",
-    "artwork": "food",
     "locked": true,
     "study": {
       "preview": {
@@ -2135,7 +2061,6 @@ export const articles = [
     "id": "combined-aerobic-strength",
     "category": "lifestyle",
     "section": "research",
-    "artwork": "movement",
     "locked": true,
     "study": {
       "preview": {
@@ -2184,7 +2109,6 @@ export const articles = [
     "id": "actual-sleep-duration",
     "category": "lifestyle",
     "section": "research",
-    "artwork": "sleep",
     "locked": true,
     "study": {
       "preview": {
@@ -2209,7 +2133,6 @@ export const articles = [
     "id": "nmn-aging-evidence",
     "category": "supplements",
     "section": "research",
-    "artwork": "nad-precursors",
     "locked": true,
     "study": {
       "preview": {
@@ -2234,7 +2157,6 @@ export const articles = [
     "id": "omega-3-vital",
     "category": "supplements",
     "section": "research",
-    "artwork": "vitamin-d-autoimmunity",
     "locked": true,
     "study": {
       "preview": {
@@ -2259,7 +2181,6 @@ export const articles = [
     "id": "glycine-sleep",
     "category": "supplements",
     "section": "research",
-    "artwork": "protein-strength",
     "locked": true,
     "study": {
       "preview": {
@@ -2284,7 +2205,6 @@ export const articles = [
     "id": "magnesium-glycinate-sleep",
     "category": "supplements",
     "section": "research",
-    "artwork": "vitamin-d-autoimmunity",
     "locked": true,
     "study": {
       "preview": {
@@ -2309,7 +2229,6 @@ export const articles = [
     "id": "nitric-oxide-products",
     "category": "supplements",
     "section": "research",
-    "artwork": "beetroot-pressure",
     "locked": true,
     "study": {
       "preview": {
@@ -2331,60 +2250,9 @@ export const articles = [
     }
   },
   {
-    "id": "weekend-workouts",
-    "category": "lifestyle",
-    "section": "research",
-    "artwork": "cycling-immune-aging",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Wearable study of 95,468 adults",
-          "bg": "Проучване с носими устройства при 95 468 възрастни"
-        },
-        "summary": {
-          "en": "In one cohort, people who fit most of their exercise into one or two days had a lower death rate than people below the activity target.",
-          "bg": "В едно проучване хората, които събират повечето си движение в един или два дни, имат по-нисък риск от смърт от хората под целта за активност."
-        }
-      }
-    },
-    "en": {
-      "title": "Only have the weekend to work out?"
-    },
-    "bg": {
-      "title": "Имате време за тренировка само през уикенда?"
-    }
-  },
-  {
-    "id": "late-workout-sleep",
-    "category": "lifestyle",
-    "section": "research",
-    "artwork": "sleep",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Wearable study of 4.1 million nights",
-          "bg": "Проучване с носими устройства за 4,1 млн. нощи"
-        },
-        "summary": {
-          "en": "Two hours before usual sleep onset, maximal effort was linked to falling asleep about 36 minutes later than after light exercise.",
-          "bg": "Два часа преди обичайното заспиване максималното натоварване е свързано с около 36 минути по-късно заспиване спрямо лекото движение."
-        }
-      }
-    },
-    "en": {
-      "title": "Does a hard late workout push your sleep back?"
-    },
-    "bg": {
-      "title": "Отлага ли заспиването интензивната късна тренировка?"
-    }
-  },
-  {
     "id": "meals-around-training",
     "category": "food",
     "section": "research",
-    "artwork": "food",
     "locked": true,
     "study": {
       "preview": {
@@ -2403,6 +2271,294 @@ export const articles = [
     },
     "bg": {
       "title": "Кога храненето преди тренировка може да помогне?"
+    }
+  },
+  {
+    "id": "urolithin-a",
+    "category": "supplements",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human trials · Muscle endurance",
+          "bg": "Проучвания при хора · Мускулна издръжливост"
+        },
+        "summary": {
+          "en": "Older adults sustained repeated muscle contractions for longer in laboratory tests.",
+          "bg": "По-възрастни хора издържат по-дълго при повтарящи се мускулни съкращения в лаборатория."
+        }
+      }
+    },
+    "en": {
+      "title": "Urolithin A and the muscle endurance you use every day"
+    },
+    "bg": {
+      "title": "Уролитин A и мускулната издръжливост в ежедневието"
+    }
+  },
+  {
+    "id": "sulforaphane-myrosinase",
+    "category": "supplements",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human trial · Pollutant breakdown products",
+          "bg": "Изпитване при хора · Продукти от разграждането на замърсители"
+        },
+        "summary": {
+          "en": "A broccoli-sprout drink increased urinary excretion of breakdown products from two air pollutants.",
+          "bg": "Напитка от броколи кълнове увеличава отделянето с урината на продукти от разграждането на два замърсителя на въздуха."
+        }
+      }
+    },
+    "en": {
+      "title": "Sulforaphane. Why the form on the label matters"
+    },
+    "bg": {
+      "title": "Сулфорафан. Защо формата на етикета е важна"
+    }
+  },
+  {
+    "id": "coq10-ubiquinone",
+    "category": "supplements",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human trial · Statin-related muscle pain",
+          "bg": "Изпитване при хора · Мускулна болка от статини"
+        },
+        "summary": {
+          "en": "CoQ10 helps cells make energy. In a statin trial, muscle pain was similar to placebo.",
+          "bg": "CoQ10 помага на клетките да произвеждат енергия. При изпитване със статин мускулната болка е сходна с тази при плацебо."
+        }
+      }
+    },
+    "en": {
+      "title": "CoQ10 (ubiquinone). What it does for cellular energy"
+    },
+    "bg": {
+      "title": "CoQ10 (убихинон). Ролята му в производството на енергия"
+    }
+  },
+  {
+    "id": "ubiquinol",
+    "category": "supplements",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human crossover trial · Absorption",
+          "bg": "Кръстосано изпитване при хора · Усвояване"
+        },
+        "summary": {
+          "en": "A well-formulated ubiquinone and a well-formulated ubiquinol ranked highest for absorption.",
+          "bg": "Добре формулирани продукти с убихинон и с убихинол се усвояват най-добре от сравнените."
+        }
+      }
+    },
+    "en": {
+      "title": "Ubiquinol. Is the more expensive form of CoQ10 better?"
+    },
+    "bg": {
+      "title": "Убихинол. По-добра ли е по-скъпата форма на CoQ10?"
+    }
+  },
+  {
+    "id": "pqq",
+    "category": "supplements",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Small human studies · Biomarkers and thinking",
+          "bg": "Малки проучвания при хора · Показатели и мислене"
+        },
+        "summary": {
+          "en": "Small studies found changes in some inflammation markers and computerized thinking tests.",
+          "bg": "Малки проучвания отчитат промени в някои показатели за възпаление и компютърни когнитивни тестове."
+        }
+      }
+    },
+    "en": {
+      "title": "PQQ. From energy signals to tests of memory and attention"
+    },
+    "bg": {
+      "title": "PQQ. От енергията в клетките до тестовете за памет и внимание"
+    }
+  },
+  {
+    "id": "cocoa-flavanols",
+    "category": "supplements",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human trials · Artery function and heart outcomes",
+          "bg": "Изпитвания при хора · Артериална функция и сърдечносъдови резултати"
+        },
+        "summary": {
+          "en": "High-flavanol cocoa helped arteries widen. The large COSMOS trial found no clear difference in total cardiovascular events.",
+          "bg": "Какаото с повече флаваноли помага на артериите да се разширят. Голямото изпитване COSMOS не отчита ясна разлика в общия брой сърдечносъдови събития."
+        }
+      }
+    },
+    "en": {
+      "title": "Cocoa flavanols and the blood vessels you use on every walk"
+    },
+    "bg": {
+      "title": "Какаови флаваноли и кръвотокът, от който имате нужда при всяка разходка"
+    }
+  },
+  {
+    "id": "ergothioneine",
+    "category": "supplements",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human studies · Absorption and retention",
+          "bg": "Проучвания при хора · Усвояване и задържане"
+        },
+        "summary": {
+          "en": "People absorb ergothioneine from mushrooms and from supplements. Health effects are still being studied.",
+          "bg": "Хората усвояват ерготионеин от гъби и от добавки. Ефектите върху здравето все още се проучват."
+        }
+      }
+    },
+    "en": {
+      "title": "Ergothioneine. What your body gets from mushrooms"
+    },
+    "bg": {
+      "title": "Ерготионеин. Какво получава тялото ви от гъбите"
+    }
+  },
+  {
+    "id": "benfotiamine",
+    "category": "supplements",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human trials · Nerve function and cognition",
+          "bg": "Изпитвания при хора · Нервна функция и мислене"
+        },
+        "summary": {
+          "en": "Trials studied benfotiamine in early Alzheimer’s disease and diabetic nerve damage. The main outcomes showed no clear advantage.",
+          "bg": "Изпитванията проучват бенфотиамин при ранна болест на Алцхаймер и диабетно увреждане на нервите. По основните показатели няма ясна полза."
+        }
+      }
+    },
+    "en": {
+      "title": "Benfotiamine. Why researchers are looking at vitamin B₁ and the brain"
+    },
+    "bg": {
+      "title": "Бенфотиамин. Защо се изследва връзката между витамин B₁ и мозъка"
+    }
+  },
+  {
+    "id": "n-acetylcysteine",
+    "category": "supplements",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Small human trial · GlyNAC and glutathione",
+          "bg": "Малко изпитване при хора · GlyNAC и глутатион"
+        },
+        "summary": {
+          "en": "NAC plus glycine improved glutathione and some measures of physical function in a small older-adult trial.",
+          "bg": "NAC с глицин подобрява глутатиона и някои показатели за физическа функция в малко изпитване при по-възрастни хора."
+        }
+      }
+    },
+    "en": {
+      "title": "NAC. How cells make glutathione and what GlyNAC tested"
+    },
+    "bg": {
+      "title": "NAC. Как клетките произвеждат глутатион и какво тества GlyNAC"
+    }
+  },
+  {
+    "id": "late-meal-melatonin-gene",
+    "category": "food",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Randomized crossover trial · Glucose and genetics",
+          "bg": "Рандомизирано кръстосано изпитване · Глюкоза и генетика"
+        },
+        "summary": {
+          "en": "Glucose rose more after a late-evening test, especially in carriers of one melatonin receptor variant.",
+          "bg": "При късния вечерен тест глюкозата се повишава повече, особено при носителите на един вариант на рецептора за мелатонин."
+        }
+      }
+    },
+    "en": {
+      "title": "Why the same late meal can hit your blood sugar differently"
+    },
+    "bg": {
+      "title": "Защо едно и също късно хранене влияе различно на кръвната захар"
+    }
+  },
+  {
+    "id": "exercise-lactate-brain",
+    "category": "lifestyle",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Human experiments · Exercise and brain signals",
+          "bg": "Експерименти при хора · Натоварване и сигнали към мозъка"
+        },
+        "summary": {
+          "en": "After intense cycling, blood lactate and BDNF rose and some thinking tasks improved.",
+          "bg": "След интензивно колоездене лактатът и BDNF в кръвта се повишават, а резултатите на някои когнитивни задачи се подобряват."
+        }
+      }
+    },
+    "en": {
+      "title": "The brain can use lactate made by your muscles"
+    },
+    "bg": {
+      "title": "Мозъкът може да използва лактата, произведен от мускулите"
+    }
+  },
+  {
+    "id": "bedroom-light-heart",
+    "category": "lifestyle",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Wearable cohort · Night light and the heart",
+          "bg": "Наблюдателно проучване · Нощна светлина и сърце"
+        },
+        "summary": {
+          "en": "People exposed to more light at night had small differences on later heart scans.",
+          "bg": "При хората, изложени на повече светлина през нощта, по-късните образни изследвания показват малки разлики в сърцето."
+        }
+      }
+    },
+    "en": {
+      "title": "Could light in your bedroom show up on a heart scan?"
+    },
+    "bg": {
+      "title": "Може ли светлината в спалнята да личи на ЯМР на сърцето?"
     }
   }
 ];
@@ -2702,13 +2858,6 @@ export const sources = {
       "bg": "Journal of the American Heart Association · Преглед от 2026 г. на 38 изпитвания с бобови храни"
     }
   },
-  "fallsGuideline": {
-    "url": "https://doi.org/10.1093/ageing/afac205",
-    "label": {
-      "en": "World guidelines · Falls prevention for older adults",
-      "bg": "Световни насоки · Предотвратяване на падания при възрастни хора"
-    }
-  },
   "sunscreenCancerTrial": {
     "url": "https://pubmed.ncbi.nlm.nih.gov/10475183/",
     "label": {
@@ -2968,34 +3117,6 @@ export const sources = {
       "bg": "Wen и съавтори · Малко движение и смъртност"
     }
   },
-  "exerciseSnackReview": {
-    "url": "https://doi.org/10.1136/bjsports-2025-110027",
-    "label": {
-      "en": "Rodríguez et al. · Review of 11 exercise-snack trials",
-      "bg": "Rodríguez и съавтори · Преглед на 11 изпитвания с кратки упражнения"
-    }
-  },
-  "weekendActivityCohort": {
-    "url": "https://doi.org/10.1016/j.mayocp.2024.10.022",
-    "label": {
-      "en": "Mayo Clinic Proceedings · Weekly exercise patterns and mortality",
-      "bg": "Mayo Clinic Proceedings · Седмично разпределение на движението и смъртност"
-    }
-  },
-  "lateExerciseSleep": {
-    "url": "https://doi.org/10.1038/s41467-025-58271-x",
-    "label": {
-      "en": "Leota et al. · Evening exercise strain and sleep",
-      "bg": "Leota и съавтори · Натоварване вечер и сън"
-    }
-  },
-  "eveningExerciseReview": {
-    "url": "https://pubmed.ncbi.nlm.nih.gov/34416428/",
-    "label": {
-      "en": "Frimpong et al. · Evening high-intensity exercise and sleep",
-      "bg": "Frimpong и съавтори · Интензивни вечерни тренировки и сън"
-    }
-  },
   "fedExerciseReview": {
     "url": "https://pubmed.ncbi.nlm.nih.gov/29315892/",
     "label": {
@@ -3015,6 +3136,342 @@ export const sources = {
     "label": {
       "en": "CDC · Balance, aerobic activity and strength for older adults",
       "bg": "CDC · Баланс, аеробна активност и сила при по-възрастни хора"
+    }
+  },
+  "patrickUrolithin": {
+    "url": "https://www.foundmyfitness.com/episodes/how-urolithin-a-supports-mitochondrial-health",
+    "label": {
+      "en": "FoundMyFitness · Urolithin A and mitochondrial health",
+      "bg": "FoundMyFitness · Уролитин A и здраве на митохондриите"
+    }
+  },
+  "urolithinEndurance": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35050355/",
+    "label": {
+      "en": "Liu et al. · Urolithin A and muscle endurance in older adults",
+      "bg": "Liu и съавтори · Уролитин A и мускулна издръжливост при по-възрастни хора"
+    }
+  },
+  "urolithinStrength": {
+    "url": "https://doi.org/10.1016/j.xcrm.2022.100633",
+    "label": {
+      "en": "Singh et al. · Urolithin A and muscle strength",
+      "bg": "Singh и съавтори · Уролитин A и мускулна сила"
+    }
+  },
+  "urolithinTiming": {
+    "url": "https://doi.org/10.1001/jamanetworkopen.2026.38047",
+    "label": {
+      "en": "JAMA Network Open · Four-week urolithin A trial",
+      "bg": "JAMA Network Open · Четириседмично изпитване с уролитин A"
+    }
+  },
+  "urolithinEuApplication": {
+    "url": "https://food.ec.europa.eu/food-safety/novel-food/authorisations/summary-applications-and-notifications_en",
+    "label": {
+      "en": "European Commission · Novel food applications",
+      "bg": "Европейска комисия · Заявления за нови храни"
+    }
+  },
+  "patrickSulforaphane": {
+    "url": "https://www.foundmyfitness.com/episodes/the-evidence-behind-four-supplements-rhonda-patrick-takes",
+    "label": {
+      "en": "FoundMyFitness · Sulforaphane, labels and human evidence",
+      "bg": "FoundMyFitness · Сулфорафан, етикети и данни при хора"
+    }
+  },
+  "sulforaphaneAbsorption": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25522265/",
+    "label": {
+      "en": "Atwell et al. · Sulforaphane absorption from sprouts and extract",
+      "bg": "Atwell и съавтори · Усвояване на сулфорафан от кълнове и екстракт"
+    }
+  },
+  "patrickMitochondrialSupplements": {
+    "url": "https://www.foundmyfitness.com/episodes/supplements-mitochondrial-energy-production",
+    "label": {
+      "en": "FoundMyFitness · CoQ10, PQQ and energy production",
+      "bg": "FoundMyFitness · CoQ10, PQQ и производство на енергия"
+    }
+  },
+  "coq10Statins": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25545331/",
+    "label": {
+      "en": "Taylor et al. · CoQ10 and confirmed statin-related muscle pain",
+      "bg": "Taylor и съавтори · CoQ10 и потвърдена мускулна болка от статини"
+    }
+  },
+  "coq10HeartFailure": {
+    "url": "https://www.cochrane.org/evidence/CD008684_coenzyme-q10-sahrabphawahawiclmehlw",
+    "label": {
+      "en": "Cochrane · Coenzyme Q10 in heart failure",
+      "bg": "Cochrane · Коензим Q10 при сърдечна недостатъчност"
+    }
+  },
+  "coq10Formulations": {
+    "url": "https://doi.org/10.1016/j.nut.2018.05.020",
+    "label": {
+      "en": "López-Lluch et al. · A comparison of seven CoQ10 formulations",
+      "bg": "López-Lluch и съавтори · Сравнение на седем формули с CoQ10"
+    }
+  },
+  "coq10Food": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17666877/",
+    "label": {
+      "en": "Ochiai et al. · CoQ10 absorption with food",
+      "bg": "Ochiai и съавтори · Усвояване на CoQ10 с храна"
+    }
+  },
+  "coq10Safety": {
+    "url": "https://www.nccih.nih.gov/health/coenzyme-q10",
+    "label": {
+      "en": "NCCIH · CoQ10 evidence and medication interactions",
+      "bg": "NCCIH · Данни за CoQ10 и взаимодействия с лекарства"
+    }
+  },
+  "coq10Mitochondria": {
+    "url": "https://ods.od.nih.gov/factsheets/primarymitochondrialdisorders-healthprofessional/",
+    "label": {
+      "en": "NIH · CoQ10 forms and mitochondrial energy",
+      "bg": "NIH · Форми на CoQ10 и енергия в митохондриите"
+    }
+  },
+  "patrickUbiquinol": {
+    "url": "https://www.foundmyfitness.com/episodes/how-three-supplements-affect-mitochondrial-health",
+    "label": {
+      "en": "FoundMyFitness · Ubiquinol and mitochondrial health",
+      "bg": "FoundMyFitness · Убихинол и здраве на митохондриите"
+    }
+  },
+  "pqqMarkers": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24231099/",
+    "label": {
+      "en": "Harris et al. · PQQ and markers of inflammation and metabolism",
+      "bg": "Harris и съавтори · PQQ и показатели за възпаление и обмяна"
+    }
+  },
+  "pqqCognition": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34415830/",
+    "label": {
+      "en": "Shiojima et al. · Twelve-week PQQ cognition trial",
+      "bg": "Shiojima и съавтори · Дванадесетседмично изпитване с PQQ и когнитивни тестове"
+    }
+  },
+  "pqqEu": {
+    "url": "https://eur-lex.europa.eu/eli/reg_impl/2018/1122/oj/eng",
+    "label": {
+      "en": "European Union · PQQ conditions of use",
+      "bg": "Европейски съюз · Условия за употреба на PQQ"
+    }
+  },
+  "patrickNacPqq": {
+    "url": "https://www.foundmyfitness.com/episodes/qa-44-dr-rhonda-patrick",
+    "label": {
+      "en": "FoundMyFitness Q&A #44 · NAC and PQQ",
+      "bg": "Въпроси и отговори №44 на FoundMyFitness · NAC и PQQ"
+    }
+  },
+  "patrickCocoa": {
+    "url": "https://www.foundmyfitness.com/episodes/qa-34-dr-rhonda-patrick",
+    "label": {
+      "en": "FoundMyFitness Q&A #34 · Cocoa flavanols and blood flow",
+      "bg": "Въпроси и отговори №34 на FoundMyFitness · Какаови флаваноли и кръвоток"
+    }
+  },
+  "patrickCocoaTiming": {
+    "url": "https://www.foundmyfitness.com/episodes/qa-24-dr-rhonda-patrick",
+    "label": {
+      "en": "FoundMyFitness Q&A #24 · Patrick’s cocoa routine",
+      "bg": "Въпроси и отговори №24 на FoundMyFitness · Как Патрик приема какао"
+    }
+  },
+  "cocoaArteries": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25380152/",
+    "label": {
+      "en": "Grassi et al. · Cocoa flavanols and artery dilation",
+      "bg": "Grassi и съавтори · Какаови флаваноли и разширяване на артериите"
+    }
+  },
+  "cocoaCosmos": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35294962/",
+    "label": {
+      "en": "COSMOS · Cocoa extract and cardiovascular events",
+      "bg": "COSMOS · Какаов екстракт и сърдечносъдови събития"
+    }
+  },
+  "cocoaCosmosMind": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36102337/",
+    "label": {
+      "en": "COSMOS-Mind · Cocoa extract and cognitive function",
+      "bg": "COSMOS-Mind · Какаов екстракт и когнитивни способности"
+    }
+  },
+  "cocoaEfsa": {
+    "url": "https://doi.org/10.2903/j.efsa.2014.3654",
+    "label": {
+      "en": "EFSA · Cocoa flavanols and normal blood flow",
+      "bg": "EFSA · Какаови флаваноли и нормален кръвоток"
+    }
+  },
+  "cocoaProcessing": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18710243/",
+    "label": {
+      "en": "Miller et al. · How cocoa processing changes flavanol content",
+      "bg": "Miller и съавтори · Как обработката на какаото променя флаванолите"
+    }
+  },
+  "patrickErgothioneine": {
+    "url": "https://www.foundmyfitness.com/episodes/why-mushrooms-are-a-rich-source-of-ergothioneine",
+    "label": {
+      "en": "FoundMyFitness · Mushrooms and ergothioneine",
+      "bg": "FoundMyFitness · Гъби и ерготионеин"
+    }
+  },
+  "ergothioneineTrial": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27488221/",
+    "label": {
+      "en": "Cheah et al. · Ergothioneine uptake in healthy adults",
+      "bg": "Cheah и съавтори · Усвояване на ерготионеин при здрави възрастни"
+    }
+  },
+  "ergothioneineMushrooms": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22230474/",
+    "label": {
+      "en": "Weigand-Heller et al. · Ergothioneine from mushrooms",
+      "bg": "Weigand-Heller и съавтори · Ерготионеин от гъби"
+    }
+  },
+  "ergothioneineEfsa": {
+    "url": "https://doi.org/10.2903/j.efsa.2016.4629",
+    "label": {
+      "en": "EFSA · Ergothioneine absorption and safety assessment",
+      "bg": "EFSA · Усвояване и оценка на безопасността на ерготионеина"
+    }
+  },
+  "patrickBenfotiamine": {
+    "url": "https://www.foundmyfitness.com/episodes/dr-rhonda-patricks-october-2024-supplement-routine",
+    "label": {
+      "en": "FoundMyFitness · Patrick’s October 2024 routine",
+      "bg": "FoundMyFitness · Режимът на Патрик през октомври 2024 г."
+    }
+  },
+  "benfotiamineAbsorption": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955752/",
+    "label": {
+      "en": "Sheng et al. · Benfotiamine and blood thiamine levels",
+      "bg": "Sheng и съавтори · Бенфотиамин и нива на тиамин в кръвта"
+    }
+  },
+  "benfotiamineAlzheimer": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33074237/",
+    "label": {
+      "en": "Gibson et al. · Benfotiamine in early Alzheimer’s disease",
+      "bg": "Gibson и съавтори · Бенфотиамин при ранна болест на Алцхаймер"
+    }
+  },
+  "benfotiamineBond": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41571333/",
+    "label": {
+      "en": "BOND · Benfotiamine and diabetic neuropathy",
+      "bg": "BOND · Бенфотиамин и диабетна невропатия"
+    }
+  },
+  "benfotiamineEfsa": {
+    "url": "https://doi.org/10.2903/j.efsa.2026.10301",
+    "label": {
+      "en": "EFSA · Benfotiamine novel food safety assessment",
+      "bg": "EFSA · Оценка на безопасността на бенфотиамин като нова храна"
+    }
+  },
+  "glyNacOlder": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35975308/",
+    "label": {
+      "en": "Kumar et al. · Glycine plus NAC in older adults",
+      "bg": "Kumar и съавтори · Глицин и NAC при по-възрастни хора"
+    }
+  },
+  "nacFood": {
+    "url": "https://www.healthhub.sg/medication-devices-and-treatment/medications/acetylcysteine",
+    "label": {
+      "en": "HealthHub Singapore · Oral acetylcysteine and meals",
+      "bg": "HealthHub Сингапур · Прием на ацетилцистеин и хранене"
+    }
+  },
+  "nacSafety": {
+    "url": "https://www.medicines.org.uk/emc/product/8576/smpc",
+    "label": {
+      "en": "Acetylcysteine product information · Interactions and side effects",
+      "bg": "Лекарствена информация за ацетилцистеин · Взаимодействия и нежелани реакции"
+    }
+  },
+  "nacGlutathione": {
+    "url": "https://ods.od.nih.gov/factsheets/COVID19-HealthProfessional/",
+    "label": {
+      "en": "NIH · NAC as a source of cysteine for glutathione",
+      "bg": "NIH · NAC като източник на цистеин за глутатиона"
+    }
+  },
+  "patrickMustard": {
+    "url": "https://www.foundmyfitness.com/episodes/supplemental-myrosinase-daikon-mustard",
+    "label": {
+      "en": "FoundMyFitness · Getting more sulforaphane from broccoli",
+      "bg": "FoundMyFitness · Как да получим повече сулфорафан от броколите"
+    }
+  },
+  "mustardBroccoliTrial": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29806738/",
+    "label": {
+      "en": "Okunade et al. · Cooked broccoli with ground mustard seed",
+      "bg": "Okunade и съавтори · Сготвени броколи със смлени синапени семена"
+    }
+  },
+  "patrickNightLight": {
+    "url": "https://www.foundmyfitness.com/newsletter/archive/1605",
+    "label": {
+      "en": "FoundMyFitness · Nighttime light and the heart",
+      "bg": "FoundMyFitness · Светлината през нощта и сърцето"
+    }
+  },
+  "nightLightHeart": {
+    "url": "https://doi.org/10.1093/eurheartj/ehag563",
+    "label": {
+      "en": "European Heart Journal · Nighttime light and cardiac structure",
+      "bg": "European Heart Journal · Светлина през нощта и структура на сърцето"
+    }
+  },
+  "patrickLateMeal": {
+    "url": "https://www.foundmyfitness.com/episodes/how-late-night-eating-affects-sleep-glucose-and-blood-pressure",
+    "label": {
+      "en": "FoundMyFitness · Late meals, melatonin and glucose",
+      "bg": "FoundMyFitness · Късно хранене, мелатонин и глюкоза"
+    }
+  },
+  "lateMealGenotype": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35015083/",
+    "label": {
+      "en": "Garaulet et al. · Meal timing and the MTNR1B variant",
+      "bg": "Garaulet и съавтори · Час на хранене и вариантът MTNR1B"
+    }
+  },
+  "patrickLactate": {
+    "url": "https://www.foundmyfitness.com/episodes/how-lactate-links-vigorous-exercise-to-brain-health",
+    "label": {
+      "en": "FoundMyFitness · Exercise lactate and brain health",
+      "bg": "FoundMyFitness · Лактат от натоварване и здраве на мозъка"
+    }
+  },
+  "humanLactateBdnf": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21094220/",
+    "label": {
+      "en": "Schiffer et al. · Lactate and blood BDNF in humans",
+      "bg": "Schiffer и съавтори · Лактат и BDNF в кръвта при хора"
+    }
+  },
+  "sprintBrainStudy": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32038149/",
+    "label": {
+      "en": "Kujach et al. · Sprint cycling and short-term thinking tests",
+      "bg": "Kujach и съавтори · Спринтове на колело и краткосрочни когнитивни тестове"
     }
   },
   "activity": {
@@ -3213,27 +3670,6 @@ export const sources = {
       "bg": "Tim Spector · The Diary Of A CEO, ферментирали храни от 48:07"
     }
   },
-  "fallReview": {
-    "url": "https://pubmed.ncbi.nlm.nih.gov/31792067/",
-    "label": {
-      "en": "Sherrington and colleagues · Cochrane review of fall prevention",
-      "bg": "Sherrington и съавтори · Преглед на Cochrane за предотвратяване на падания"
-    }
-  },
-  "balanceExercises": {
-    "url": "https://www.nhs.uk/live-well/exercise/balance-exercises/",
-    "label": {
-      "en": "NHS · Balance exercises at home",
-      "bg": "NHS · Упражнения за баланс у дома"
-    }
-  },
-  "attiaInterview": {
-    "url": "https://stevenbartlett.com/doac/episodes/peter-attia-longevity/",
-    "label": {
-      "en": "Peter Attia · The Diary Of A CEO, falls after 65 at 42:34",
-      "bg": "Peter Attia · The Diary Of A CEO, падания след 65 г. от 42:34"
-    }
-  },
   "creatineStrengthReview": {
     "url": "https://pubmed.ncbi.nlm.nih.gov/29138605/",
     "label": {
@@ -3395,20 +3831,6 @@ export const sources = {
       "bg": "Little и съавтори · Дихателни инфекции и спрейове за нос"
     }
   },
-  "walkAfterMealsTrial": {
-    "url": "https://pubmed.ncbi.nlm.nih.gov/27747394/",
-    "label": {
-      "en": "Reynolds and colleagues · Walking after meals in type 2 diabetes",
-      "bg": "Reynolds и съавтори · Ходене след хранене при диабет тип 2"
-    }
-  },
-  "diabetesExercise": {
-    "url": "https://www.ncbi.nlm.nih.gov/books/NBK279012/",
-    "label": {
-      "en": "Endotext · Physical activity and blood sugar in diabetes",
-      "bg": "Endotext · Физическа активност и кръвна захар при диабет"
-    }
-  },
   "sunscreenAgingTrial": {
     "url": "https://pubmed.ncbi.nlm.nih.gov/23732711/",
     "label": {
@@ -3463,13 +3885,6 @@ export const sources = {
     "label": {
       "en": "Matthew Walker · The Diary Of A CEO, sleep and stimulant timing",
       "bg": "Matthew Walker · The Diary Of A CEO, сън и време на прием на стимуланти"
-    }
-  },
-  "stairExerciseTrial": {
-    "url": "https://pubmed.ncbi.nlm.nih.gov/30649897/",
-    "label": {
-      "en": "Jenkins and colleagues · Stair climbing as short exercise bouts",
-      "bg": "Jenkins и съавтори · Кратки натоварвания с изкачване на стълби"
     }
   }
 };

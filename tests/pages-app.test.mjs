@@ -81,13 +81,14 @@ test('Pages runs the actual app without a backend, fake account or stored health
   'vitamin-c','nad-precursors','creatine-strength','green-tea','resveratrol','vitamin-a-flu',
   'psyllium-ldl','zinc-cold','vitamin-d-autoimmunity','protein-strength',
   'nmn-aging-evidence','omega-3-vital','glycine-sleep','magnesium-glycinate-sleep','nitric-oxide-products',
+  'urolithin-a','sulforaphane-myrosinase','coq10-ubiquinone','ubiquinol','pqq','cocoa-flavanols','ergothioneine','benfotiamine','n-acetylcysteine',
  ]);
- assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,12);
+ assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,21);
  assert.equal($('.biohacks-story[data-locked="true"]').dataset.id,'green-tea');
  assert.deepEqual([...document.querySelectorAll('.biohacks-pane-switch button')].map(button=>button.textContent),['News','Hacks','Must dos']);
  assert.equal($('#biohacks-pane [data-action="longevity-guides"]'),null);
- assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"] [data-kq-icon="lock"]').length,12);
- assert.match($('.biohacks-story[data-id="nmn-aging-evidence"] img').getAttribute('src'), /\/nad-precursors\.webp$/);
+ assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"] [data-kq-icon="lock"]').length,21);
+ assert.match($('.biohacks-story[data-id="nmn-aging-evidence"] img').getAttribute('src'), /\/nmn-aging-evidence\.webp$/);
  assert.equal($('.biohacks-story[data-locked="true"] .sr-only').textContent,'Subscription required');
  assert.equal($('.biohacks-story').dataset.id,'vitamin-c');
  assert.match($('.biohacks-story .biohacks-story-text').textContent,/3½ to 4 years younger/);
@@ -108,12 +109,13 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.equal(document.activeElement.dataset.id,'vitamin-c');
  await click('.biohacks-switch [data-section="food"]');
  assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),[
-  'fermented-foods','earlier-dinner','potassium-salt','plant-variety','ultra-processed-foods',
-  'beans-ldl','olive-oil-heart','beetroot-pressure','blueberries-arteries','broccoli-air-pollution',
-  'vegetables-protein-first','meals-around-training',
+  'broccoli-air-pollution','late-meal-melatonin-gene','vegetables-protein-first',
+  'potassium-salt','ultra-processed-foods','fermented-foods','blueberries-arteries',
+  'beetroot-pressure','plant-variety','earlier-dinner','meals-around-training',
+  'beans-ldl','olive-oil-heart',
  ]);
- assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,9);
- await click('.biohacks-story');
+ assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,10);
+ await click('.biohacks-story[data-id="fermented-foods"]');
  assert.match($('.biohacks-takeaway h1').textContent,/19 inflammation markers/);
  assert.match($('.biohacks-action:last-of-type').textContent,/live-culture yogurt/);
  await click('.biohacks-evidence summary');
@@ -123,13 +125,13 @@ test('Pages runs the actual app without a backend, fake account or stored health
  assert.equal(document.activeElement.dataset.id,'fermented-foods');
  await click('.biohacks-switch [data-section="lifestyle"]');
  assert.deepEqual([...document.querySelectorAll('.biohacks-story')].map(card=>card.dataset.id),[
-  'balance-training','cycling-immune-aging','gum-health','zoster-vaccine','saline-nasal-spray',
-  'post-meal-walk','daily-sunscreen','sauna-heart','caffeine-and-sleep','stair-exercise',
-  'combined-aerobic-strength','hearing-in-noise','actual-sleep-duration','weekend-workouts','late-workout-sleep',
+  'zoster-vaccine','exercise-lactate-brain','bedroom-light-heart','gum-health',
+  'hearing-in-noise','saline-nasal-spray','sauna-heart','cycling-immune-aging',
+  'caffeine-and-sleep','daily-sunscreen','actual-sleep-duration','combined-aerobic-strength',
  ]);
- assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,12);
- await click('.biohacks-story');
- assert.match($('.biohacks-findings dd').textContent,/24% fewer/);
+ assert.equal(document.querySelectorAll('.biohacks-story[data-locked="true"]').length,9);
+ await click('.biohacks-story[data-id="cycling-immune-aging"]');
+ assert.match($('.biohacks-findings dd').textContent,/125 cyclists/);
  await click('.longevity-screen .task-back');
  assert.equal($('.biohacks-switch [aria-pressed="true"]').dataset.section,'lifestyle');
  await click('.biohacks-pane-switch [data-pane="guides"]');
