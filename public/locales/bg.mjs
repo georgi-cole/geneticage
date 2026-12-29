@@ -1038,6 +1038,7 @@ export const BG=Object.freeze({
   "Science News": "Научни новини",
   "Featured story": "Водеща статия",
   "All news": "Всички новини",
+  "Read story": "Прочетете статията",
   "More to read": "Още за четене",
   "Research feature": "Научна статия",
   "No stories have been published yet.": "Все още няма публикувани статии.",
