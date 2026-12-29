@@ -28,10 +28,8 @@
     }
   },
   "art": {
-    "path": "biohacks/hearing-in-noise.webp",
-    "mode": "photo",
-    "credit": "Brett Sayles / Pexels",
-    "creditUrl": "https://www.pexels.com/photo/grayscale-photo-of-a-man-with-a-hearing-aid-14682242/"
+    "path": "news/biobanking-hearing-connection.webp",
+    "mode": "photo"
   },
   "sections": [
     {

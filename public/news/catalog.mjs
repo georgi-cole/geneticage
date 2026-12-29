@@ -45,8 +45,8 @@ export const stories = [
       }
     },
     "art": {
-      "path": "biohacks/post-meal-walk.webp",
-      "mode": "object"
+      "path": "news/exercise-minutes-life.webp",
+      "mode": "photo"
     },
     "sections": [
       {
@@ -587,8 +587,8 @@ export const stories = [
       }
     },
     "art": {
-      "path": "biohacks/sleep.webp",
-      "mode": "object"
+      "path": "news/night-light.webp",
+      "mode": "photo"
     },
     "sections": [
       {
@@ -738,8 +738,8 @@ export const stories = [
       }
     },
     "art": {
-      "path": "biohacks/caffeine-and-sleep.webp",
-      "mode": "object"
+      "path": "news/coffee-timing.webp",
+      "mode": "photo"
     },
     "sections": [
       {
@@ -864,8 +864,8 @@ export const stories = [
       }
     },
     "art": {
-      "path": "biohacks/post-meal-walk.webp",
-      "mode": "object"
+      "path": "news/glucose-walk.webp",
+      "mode": "photo"
     },
     "sections": [
       {
@@ -1011,8 +1011,8 @@ export const stories = [
       }
     },
     "art": {
-      "path": "biohacks/earlier-dinner.webp",
-      "mode": "object"
+      "path": "news/dinner-timing.webp",
+      "mode": "photo"
     },
     "sections": [
       {
@@ -1144,8 +1144,8 @@ export const stories = [
       }
     },
     "art": {
-      "path": "biohacks/nad-precursors.webp",
-      "mode": "object"
+      "path": "news/ageotypes-aging-cliffs.webp",
+      "mode": "photo"
     },
     "sections": [
       {
@@ -1300,10 +1300,8 @@ export const stories = [
       }
     },
     "art": {
-      "path": "biohacks/hearing-in-noise.webp",
-      "mode": "photo",
-      "credit": "Brett Sayles / Pexels",
-      "creditUrl": "https://www.pexels.com/photo/grayscale-photo-of-a-man-with-a-hearing-aid-14682242/"
+      "path": "news/biobanking-hearing-connection.webp",
+      "mode": "photo"
     },
     "sections": [
       {

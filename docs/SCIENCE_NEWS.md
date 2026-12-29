@@ -11,6 +11,8 @@ On each web launch or native app open, the News tab randomly features one story 
 
 Routine story edits take place in the source files under `content/news/`. The build validates bilingual fields, known section and block types, artwork paths, public HTTPS links, and source references. Files omitted from the feed are excluded from the generated news catalogue.
 
+For new covers, use an editorial photograph with its subject toward the right and a quieter left side for the Overview headline. Check the crop in Overview, News and the article reader. Export one compressed WebP around 900 px wide and aim for roughly 60 KB per cover. Keep the original export outside `public/assets`.
+
 ## Use the article blocks
 
 | Field | Use |
