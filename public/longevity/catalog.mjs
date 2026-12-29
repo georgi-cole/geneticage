@@ -1944,10 +1944,10 @@ export const articles = [
       }
     },
     "en": {
-      "title": "Vitamin D showed an autoimmune prevention signal in VITAL"
+      "title": "Vitamin D3 showed an autoimmune prevention signal in VITAL"
     },
     "bg": {
-      "title": "VITAL откри сигнал за по-малко автоимунни диагнози с витамин D"
+      "title": "VITAL откри сигнал за по-малко автоимунни диагнози с витамин D3"
     }
   },
   {
@@ -2092,6 +2092,230 @@ export const articles = [
     },
     "bg": {
       "title": "Кълнове на броколи промениха как организмът обработва замърсител от въздуха"
+    }
+  },
+  {
+    "id": "vegetables-protein-first",
+    "category": "food",
+    "section": "research",
+    "artwork": "food",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Randomized crossover trial",
+          "bg": "Рандомизирано кръстосано изпитване"
+        },
+        "summary": {
+          "en": "The same meal raised glucose less when the bread and juice came last.",
+          "bg": "Същото хранене повиши глюкозата по-малко, когато хлябът и сокът бяха последни."
+        }
+      }
+    },
+    "en": {
+      "title": "What if you ate the starch last?"
+    },
+    "bg": {
+      "title": "Какво става, ако оставите нишестената храна за накрая?"
+    }
+  },
+  {
+    "id": "combined-aerobic-strength",
+    "category": "lifestyle",
+    "section": "research",
+    "artwork": "movement",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Six-month randomized trial",
+          "bg": "Шестмесечно рандомизирано изпитване"
+        },
+        "summary": {
+          "en": "Older adults in a weight-loss trial improved physical function most with aerobic and strength training together.",
+          "bg": "В проучване за отслабване възрастните подобряват най-много физическата си функция с аеробни и силови упражнения заедно."
+        }
+      }
+    },
+    "en": {
+      "title": "A stronger fitness plan pairs cardio with strength"
+    },
+    "bg": {
+      "title": "За по-добра физическа форма комбинирайте кардио и сила"
+    }
+  },
+  {
+    "id": "hearing-in-noise",
+    "category": "lifestyle",
+    "section": "research",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Three-year randomized trial",
+          "bg": "Тригодишно рандомизирано изпитване"
+        },
+        "summary": {
+          "en": "In ACHIEVE, cognitive results were similar overall. A higher-risk group showed a signal worth following.",
+          "bg": "В ACHIEVE общите резултати за познавателните способности са сходни. В група с по-висок риск има сигнал за проследяване."
+        }
+      }
+    },
+    "en": {
+      "title": "Do conversations get harder in noisy rooms?"
+    },
+    "bg": {
+      "title": "По-трудно ли следите разговори в шумни помещения?"
+    }
+  },
+  {
+    "id": "actual-sleep-duration",
+    "category": "lifestyle",
+    "section": "research",
+    "artwork": "sleep",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Two-week randomized trial",
+          "bg": "Двуседмично рандомизирано изпитване"
+        },
+        "summary": {
+          "en": "Adults who usually slept under 6½ hours added about 1.2 hours of measured sleep per night after counseling.",
+          "bg": "Възрастни, които обичайно спят под 6½ часа, добавят средно около 1,2 часа измерен сън на нощ след консултация."
+        }
+      }
+    },
+    "en": {
+      "title": "How much of your time in bed is actually sleep?"
+    },
+    "bg": {
+      "title": "Колко от времето в леглото всъщност спите?"
+    }
+  },
+  {
+    "id": "nmn-aging-evidence",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "nad-precursors",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Review of 15 randomized trials",
+          "bg": "Преглед на 15 рандомизирани изпитвания"
+        },
+        "summary": {
+          "en": "NMN is involved in NAD⁺ metabolism. Human trials have yet to show a reliable, broad heart or metabolic benefit.",
+          "bg": "NMN участва в обмяната на NAD⁺. Изпитванията при хора все още не показват убедителна обща полза за сърцето или метаболизма."
+        }
+      }
+    },
+    "en": {
+      "title": "NMN has human trials. What do they actually show?"
+    },
+    "bg": {
+      "title": "NMN е изследван при хора. Какво показват изпитванията?"
+    }
+  },
+  {
+    "id": "omega-3-vital",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "vitamin-d-autoimmunity",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "VITAL randomized trial",
+          "bg": "Рандомизирано изпитване VITAL"
+        },
+        "summary": {
+          "en": "In 25,871 adults, fish-oil capsules did not clearly reduce the main combined cardiovascular outcome.",
+          "bg": "При 25 871 възрастни капсулите с рибено масло не намаляват убедително основния комбиниран сърдечносъдов показател."
+        }
+      }
+    },
+    "en": {
+      "title": "Do everyday fish-oil capsules prevent heart events?"
+    },
+    "bg": {
+      "title": "Предотвратяват ли капсулите с рибено масло сърдечни събития?"
+    }
+  },
+  {
+    "id": "glycine-sleep",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "protein-strength",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Small controlled sleep study",
+          "bg": "Малко контролирано проучване на съня"
+        },
+        "summary": {
+          "en": "People with poor sleep fell asleep sooner in a small lab study. The long-term evidence is limited.",
+          "bg": "В малко лабораторно проучване хора с незадоволителен сън заспиват по-бързо. Дългосрочните данни са ограничени."
+        }
+      }
+    },
+    "en": {
+      "title": "Glycine and sleep. A small lab signal worth putting in context"
+    },
+    "bg": {
+      "title": "Глицин и сън. Какво означава сигналът от малко изпитване"
+    }
+  },
+  {
+    "id": "magnesium-glycinate-sleep",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "vitamin-d-autoimmunity",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Four-week randomized trial",
+          "bg": "Четириседмично рандомизирано изпитване"
+        },
+        "summary": {
+          "en": "Sleep-symptom scores improved modestly with magnesium bisglycinate in one short trial.",
+          "bg": "В едно кратко изпитване оценката на симптомите на безсъние се подобрява умерено при прием на магнезиев бисглицинат."
+        }
+      }
+    },
+    "en": {
+      "title": "How much did magnesium glycinate change sleep symptoms?"
+    },
+    "bg": {
+      "title": "С колко промени симптомите на безсъние магнезиевият глицинат?"
+    }
+  },
+  {
+    "id": "nitric-oxide-products",
+    "category": "supplements",
+    "section": "research",
+    "artwork": "beetroot-pressure",
+    "locked": true,
+    "study": {
+      "preview": {
+        "label": {
+          "en": "Review of 11 beetroot juice trials",
+          "bg": "Преглед на 11 изпитвания със сок от цвекло"
+        },
+        "summary": {
+          "en": "Nitrate-rich beetroot juice lowered clinic systolic pressure in a review. Different products make different claims.",
+          "bg": "В преглед сокът от цвекло, богат на нитрати, понижава систолното налягане в кабинета. Различните продукти обещават различни ефекти."
+        }
+      }
+    },
+    "en": {
+      "title": "What is in a “nitric oxide” product?"
+    },
+    "bg": {
+      "title": "Какво съдържат продуктите за „азотен оксид“?"
     }
   }
 ];
@@ -2461,6 +2685,13 @@ export const sources = {
       "bg": "Изпитване VITAL · Витамин D и автоимунни диагнози"
     }
   },
+  "vitalFractures": {
+    "url": "https://doi.org/10.1056/NEJMoa2202106",
+    "label": {
+      "en": "VITAL trial · Vitamin D3 and fractures",
+      "bg": "Изпитване VITAL · Витамин D3 и фрактури"
+    }
+  },
   "vitalFollowUp": {
     "url": "https://pubmed.ncbi.nlm.nih.gov/38272846/",
     "label": {
@@ -2529,6 +2760,118 @@ export const sources = {
     "label": {
       "en": "FoodSafety.gov · Food safety for people at higher risk",
       "bg": "FoodSafety.gov · Безопасност на храните при повишен риск"
+    }
+  },
+  "mealOrderTrial": {
+    "url": "https://doi.org/10.1136/bmjdrc-2017-000440",
+    "label": {
+      "en": "Shukla et al. · Meal order crossover trial",
+      "bg": "Shukla и съавтори · Кръстосано изпитване за реда на хранене"
+    }
+  },
+  "mealOrderReview": {
+    "url": "https://doi.org/10.1136/bmjdrc-2021-002534",
+    "label": {
+      "en": "Systematic review · Meal order and HbA1c",
+      "bg": "Систематичен преглед · Ред на хранене и HbA1c"
+    }
+  },
+  "combinedTrainingTrial": {
+    "url": "https://doi.org/10.1056/NEJMoa1616338",
+    "label": {
+      "en": "Villareal et al. · Aerobic and resistance exercise trial",
+      "bg": "Villareal и съавтори · Изпитване на аеробни и силови упражнения"
+    }
+  },
+  "achieveHearing": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37478886/",
+    "label": {
+      "en": "ACHIEVE · Hearing care and cognition trial",
+      "bg": "ACHIEVE · Изпитване на грижата за слуха и познавателните способности"
+    }
+  },
+  "sleepExtensionTrial": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35129580/",
+    "label": {
+      "en": "Tasali et al. · Sleep extension trial",
+      "bg": "Tasali и съавтори · Изпитване на удължаването на съня"
+    }
+  },
+  "sleepTrackingValidation": {
+    "url": "https://doi.org/10.3390/s22166317",
+    "label": {
+      "en": "Validation study · Wearables and laboratory sleep measures",
+      "bg": "Проучване · Носими устройства и лабораторно измерване на съня"
+    }
+  },
+  "nmnCardiometabolic": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42514320/",
+    "label": {
+      "en": "Yang et al. · Review of 15 NMN trials",
+      "bg": "Yang и съавтори · Преглед на 15 изпитвания с NMN"
+    }
+  },
+  "nmnEuAuthorisation": {
+    "url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj/eng",
+    "label": {
+      "en": "European Union · β-NMN novel food authorisation",
+      "bg": "Европейски съюз · Разрешение за β-NMN като нова храна"
+    }
+  },
+  "omega3Vital": {
+    "url": "https://doi.org/10.1056/NEJMoa1811403",
+    "label": {
+      "en": "VITAL · Marine omega-3 and cardiovascular events",
+      "bg": "VITAL · Морски омега-3 и сърдечносъдови събития"
+    }
+  },
+  "omega3Safety": {
+    "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+    "label": {
+      "en": "NIH · Omega-3 foods, supplements and safety",
+      "bg": "NIH · Омега-3 в храната, добавките и безопасност"
+    }
+  },
+  "glycineSleepTrial": {
+    "url": "https://doi.org/10.1111/j.1479-8425.2007.00262.x",
+    "label": {
+      "en": "Yamadera et al. · Glycine and measured sleep",
+      "bg": "Yamadera и съавтори · Глицин и измерване на съня"
+    }
+  },
+  "glycineEvidenceReview": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828290/",
+    "label": {
+      "en": "Systematic review · Glycine in adults",
+      "bg": "Систематичен преглед · Глицин при възрастни"
+    }
+  },
+  "magnesiumSleepTrial": {
+    "url": "https://doi.org/10.2147/NSS.S524348",
+    "label": {
+      "en": "Randomized trial · Magnesium bisglycinate and sleep",
+      "bg": "Рандомизирано изпитване · Магнезиев бисглицинат и сън"
+    }
+  },
+  "magnesiumSafety": {
+    "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+    "label": {
+      "en": "NIH · Magnesium, kidney function and interactions",
+      "bg": "NIH · Магнезий, бъбречна функция и взаимодействия"
+    }
+  },
+  "nitricOxideIngredients": {
+    "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+    "label": {
+      "en": "NIH · Nitrate, arginine and citrulline evidence",
+      "bg": "NIH · Данни за нитрати, аргинин и цитрулин"
+    }
+  },
+  "hearingUrgency": {
+    "url": "https://www.nidcd.nih.gov/health/sudden-deafness",
+    "label": {
+      "en": "NIDCD · Sudden hearing loss",
+      "bg": "NIDCD · Внезапна загуба на слуха"
     }
   },
   "activity": {

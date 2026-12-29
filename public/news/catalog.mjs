@@ -898,5 +898,322 @@ export const stories = [
         "citation": "Grimaldi et al. · Arteriosclerosis, Thrombosis, and Vascular Biology · 2026"
       }
     ]
+  },
+  {
+    "id": "ageotypes-aging-cliffs",
+    "category": {
+      "en": "Aging science",
+      "bg": "Наука за стареенето"
+    },
+    "readMinutes": 3,
+    "title": {
+      "en": "Do we really age faster at 44 and 60?",
+      "bg": "Наистина ли стареем по-бързо на 44 и 60?"
+    },
+    "summary": {
+      "en": "Two studies tracked changes across the body. The headline ages are now under question.",
+      "bg": "Две проучвания проследяват промени в организма. Възрастите, нашумели в медиите, вече са под въпрос."
+    },
+    "standfirst": {
+      "en": "Some markers change sooner than others, even in the same person. Two Stanford studies put that idea to the test. The age peaks that made headlines are now under scrutiny.",
+      "bg": "Някои показатели се променят по-рано от други дори при един и същ човек. Две проучвания на Станфорд изследват тази идея. Пиковете, които влязоха в заглавията, вече са под въпрос."
+    },
+    "cardStat": {
+      "value": {
+        "en": "106 adults",
+        "bg": "106 възрастни"
+      },
+      "label": {
+        "en": "in the original ageotypes study",
+        "bg": "в първото проучване на типовете стареене"
+      }
+    },
+    "art": {
+      "path": "biohacks/nad-precursors.webp",
+      "mode": "object"
+    },
+    "sections": [
+      {
+        "tone": "number",
+        "eyebrow": {
+          "en": "Two cohorts, two questions",
+          "bg": "Две групи, два въпроса"
+        },
+        "blocks": [
+          {
+            "type": "metrics",
+            "items": [
+              {
+                "value": {
+                  "en": "106",
+                  "bg": "106"
+                },
+                "label": {
+                  "en": "Adults profiled in 2020",
+                  "bg": "Възрастни с молекулярен профил през 2020 г."
+                }
+              },
+              {
+                "value": {
+                  "en": "108",
+                  "bg": "108"
+                },
+                "label": {
+                  "en": "Adults followed in the 2024 study",
+                  "bg": "Възрастни, проследени в проучването от 2024 г."
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "The 2020 study described four prominent patterns of molecular change, involving metabolism, immune function, the liver and the kidneys. These were patterns in research data. The authors did not establish a clinical test that assigns a person an ageotype.",
+              "bg": "Проучването от 2020 г. описва четири ясно изразени модела на молекулярна промяна, свързани с обмяната на веществата, имунитета, черния дроб и бъбреците. Това са модели в изследователски данни. Авторите не са създали клиничен тест, който определя типа стареене на отделния човек."
+            }
+          }
+        ],
+        "source": "ahadi",
+        "sourceLabel": {
+          "en": "Read the original ageotypes study",
+          "bg": "Вижте първото проучване"
+        }
+      },
+      {
+        "tone": "trial",
+        "title": {
+          "en": "What happened to the aging cliffs?",
+          "bg": "Какво стана с пиковете на стареене?"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "The 2024 paper reported clusters of molecular changes around ages 44 and 60. In the interview, researcher Michael Snyder acknowledges a statistical problem. On 15 July 2026, Nature Aging added an editor’s note questioning the reliability of some of the analyses used to detect the peaks.",
+              "bg": "Публикацията от 2024 г. съобщава за струпвания на молекулярни промени около 44- и 60-годишна възраст. В интервюто изследователят Майкъл Снайдър признава, че има статистически проблем. На 15 юли 2026 г. Nature Aging добавя редакторска бележка, в която поставя под въпрос надеждността на част от анализите за откриване на пиковете."
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "The peak ages are too uncertain to use as personal milestones or to schedule a test. Neither study established that people suddenly age faster on their birthday.",
+              "bg": "Предполагаемите възрасти са твърде несигурни, за да служат като лични ориентири или основание за изследване. Нито едно от двете проучвания не установява, че хората започват да стареят рязко по-бързо на рождения си ден."
+            }
+          }
+        ],
+        "source": "shen",
+        "sourceLabel": {
+          "en": "Read the paper and the editor’s note",
+          "bg": "Вижте публикацията и редакторската бележка"
+        }
+      },
+      {
+        "tone": "practice",
+        "title": {
+          "en": "Give each marker its own timeline.",
+          "bg": "Проследявайте отделните показатели във времето."
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "Two familiar numbers, like LDL cholesterol and blood pressure, can move in different directions. If you already track them, compare each with your earlier readings under similar conditions and discuss persistent changes at your usual checkup. A single number or a birthday tells you very little about how the rest of your body is changing.",
+              "bg": "Два познати показателя, като LDL холестерола и кръвното налягане, могат да се променят в различни посоки. Ако вече ги следите, сравнявайте всеки с предишните си стойности, измерени при сходни условия. Обсъдете трайните промени на обичайния си преглед. Една стойност или един рожден ден дават малко информация за промените в останалата част от организма."
+            }
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "ahadi",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7301912/",
+        "title": {
+          "en": "Personal aging markers and ageotypes",
+          "bg": "Индивидуални показатели и типове стареене"
+        },
+        "citation": "Ahadi et al. · Nature Medicine, 2020"
+      },
+      {
+        "id": "shen",
+        "url": "https://www.nature.com/articles/s43587-024-00692-2",
+        "title": {
+          "en": "Molecular changes across adulthood and the 2026 editor’s note",
+          "bg": "Молекулярни промени в зряла възраст и редакторската бележка от 2026 г."
+        },
+        "citation": "Shen et al. · Nature Aging, 2024 · Editor’s Note, 15 July 2026"
+      },
+      {
+        "id": "episode",
+        "url": "https://lifespan.com/products/youll-never-eat-the-same-again-lifespan-with-dr-david-sinclair-season-2-episode-16",
+        "title": {
+          "en": "Interview with Michael Snyder, 01:10:43–01:14:24",
+          "bg": "Интервю с Майкъл Снайдър, 01:10:43–01:14:24"
+        },
+        "citation": "Lifespan with David Sinclair · S2 E16"
+      }
+    ]
+  },
+  {
+    "id": "biobanking-hearing-connection",
+    "category": {
+      "en": "Hearing & longevity",
+      "bg": "Слух и дълголетие"
+    },
+    "readMinutes": 3,
+    "title": {
+      "en": "Bank your cells or check your hearing? What the evidence says",
+      "bg": "Да съхраните клетки или да проверите слуха си? Какво показват данните"
+    },
+    "summary": {
+      "en": "An interview raised both ideas. A 977-person trial tested one of them.",
+      "bg": "Две идеи от едно интервю. Едната е проучена в изпитване с 977 души."
+    },
+    "standfirst": {
+      "en": "Saving cells for future rejuvenation and making dinner-table conversations easier both came up in the same longevity interview. Hearing care already has a large randomized trial to learn from.",
+      "bg": "Съхранението на клетки за бъдещо подмладяване и по-лесното общуване на маса бяха теми в едно интервю за дълголетие. За грижата за слуха вече има голямо рандомизирано проучване."
+    },
+    "cardStat": {
+      "value": {
+        "en": "977 adults",
+        "bg": "977 възрастни"
+      },
+      "label": {
+        "en": "in a three-year hearing trial",
+        "bg": "в тригодишно проучване на слуха"
+      }
+    },
+    "art": {
+      "path": "biohacks/hearing-in-noise.webp",
+      "mode": "photo",
+      "credit": "Brett Sayles / Pexels",
+      "creditUrl": "https://www.pexels.com/photo/grayscale-photo-of-a-man-with-a-hearing-aid-14682242/"
+    },
+    "sections": [
+      {
+        "tone": "number",
+        "eyebrow": {
+          "en": "Hearing care in a randomized trial",
+          "bg": "Грижа за слуха в рандомизирано проучване"
+        },
+        "blocks": [
+          {
+            "type": "metrics",
+            "items": [
+              {
+                "value": {
+                  "en": "977",
+                  "bg": "977"
+                },
+                "label": {
+                  "en": "Adults aged 70–84 in ACHIEVE",
+                  "bg": "Участници на 70–84 г. в ACHIEVE"
+                }
+              },
+              {
+                "value": {
+                  "en": "3 years",
+                  "bg": "3 години"
+                },
+                "label": {
+                  "en": "Follow-up for the cognitive outcome",
+                  "bg": "Проследяване на познавателните способности"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "ACHIEVE found no clear difference in cognitive decline across the whole trial. In a prespecified group of 238 older adults with a higher risk of cognitive decline, the hearing-care group declined about 48% more slowly on the study’s composite score. The subgroup finding gives researchers a lead. It leaves individual dementia risk uncertain.",
+              "bg": "В ACHIEVE няма ясна разлика в познавателния спад за цялата група. В предварително определена група от 238 възрастни с по-висок риск спадът по общия познавателен показател е с около 48% по-бавен при получилите грижа за слуха. Този резултат дава насока за следващи изследвания. Индивидуалният риск от деменция остава неясен."
+            }
+          }
+        ],
+        "source": "achieve",
+        "sourceLabel": {
+          "en": "Read the ACHIEVE trial",
+          "bg": "Вижте проучването ACHIEVE"
+        }
+      },
+      {
+        "tone": "trial",
+        "title": {
+          "en": "What can a cell bank actually do today?",
+          "bg": "За какво се използват съхранените клетки днес?"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "Cord blood has established uses in stem-cell transplants for certain blood and immune disorders. The American College of Obstetricians and Gynecologists says the evidence does not support routine private cord blood banking. Storing your own cells today for future age reversal remains speculative.",
+              "bg": "Кръвта от пъпна връв има утвърдени приложения при трансплантации на стволови клетки за някои кръвни и имунни заболявания. Американската колегия по акушерство и гинекология посочва, че данните не подкрепят рутинното частно съхранение на кръв от пъпна връв. Съхранението на собствени клетки с цел бъдещо подмладяване остава хипотеза."
+            }
+          }
+        ],
+        "source": "acog",
+        "sourceLabel": {
+          "en": "Read ACOG’s opinion on cord blood",
+          "bg": "Вижте становището на ACOG"
+        }
+      },
+      {
+        "tone": "practice",
+        "title": {
+          "en": "Start with one noisy room.",
+          "bg": "Започнете с едно шумно място."
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "If you often lose the thread when several people are talking, try sitting closer and away from speakers or music. If it keeps happening, ask a hearing professional about a hearing assessment and mention that background noise is the problem. Easier conversations are a meaningful outcome in their own right.",
+              "bg": "Ако често губите нишката, когато говорят няколко души, опитайте да седнете по-близо до събеседника и по-далеч от музика или високоговорители. Ако това се повтаря, попитайте специалист за проверка на слуха и споменете, че проблемът е фоновият шум. По-лесното общуване само по себе си има значение."
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "The interview also floated a study using hearing aids to measure conversations. It shared no results. The daily conversation target mentioned on the show was an example, and there is no validated longevity threshold from this research.",
+              "bg": "В интервюто се обсъжда и идея за проучване, което измерва разговорите чрез слухови апарати. Резултати не са представени. Споменатата дневна цел за разговори е пример, а в тези изследвания няма потвърден праг, свързан с дълголетието."
+            }
+          }
+        ],
+        "source": "episode",
+        "sourceLabel": {
+          "en": "Listen to the discussion at 17:14",
+          "bg": "Чуйте разговора от 17:14"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "achieve",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37478886/",
+        "title": {
+          "en": "Hearing intervention and cognitive decline",
+          "bg": "Грижа за слуха и познавателен спад"
+        },
+        "citation": "Lin et al. · The Lancet, 2023 · ACHIEVE"
+      },
+      {
+        "id": "acog",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30801478/",
+        "title": {
+          "en": "Committee opinion on umbilical cord blood banking",
+          "bg": "Становище за съхранение на кръв от пъпна връв"
+        },
+        "citation": "ACOG Committee Opinion No. 771 · 2019"
+      },
+      {
+        "id": "episode",
+        "url": "https://lifespan.com/products/youll-never-eat-the-same-again-lifespan-with-dr-david-sinclair-season-2-episode-16",
+        "title": {
+          "en": "Interview with Michael Snyder, 17:14–25:32",
+          "bg": "Интервю с Майкъл Снайдър, 17:14–25:32"
+        },
+        "citation": "Lifespan with David Sinclair · S2 E16"
+      }
+    ]
   }
 ];

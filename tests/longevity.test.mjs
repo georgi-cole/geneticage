@@ -39,7 +39,9 @@ test('longevity articles have stable IDs, bilingual copy, valid citations and tr
       assert.match(article.en[field], /[a-z]/i, `${article.id}.en.${field}`);
       assert.match(article.bg[field], /[а-я]/i, `${article.id}.bg.${field}`);
     }
-    assert.ok(existsSync(new URL(`../public/assets/biohacks/${article.id}.webp`, import.meta.url)), `${article.id}: missing cover artwork`);
+    const artwork = article.artwork ?? article.id;
+    assert.match(artwork, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(existsSync(new URL(`../public/assets/biohacks/${artwork}.webp`, import.meta.url)), `${article.id}: missing cover artwork`);
     if (article.study) {
       for (const field of ['label', 'summary']) {
         assert.ok(article.study.preview[field].en.trim() && article.study.preview[field].bg.trim(), article.id);
@@ -81,6 +83,7 @@ test('nine free studies have full public text and each locked card exposes only 
         assert.deepEqual(Object.keys(card.study), ['preview'], card.id);
         assert.deepEqual(Object.keys(card.en), ['title'], card.id);
         assert.deepEqual(Object.keys(card.bg), ['title'], card.id);
+        assert.equal(card.artwork, articles.find(article => article.id === card.id).artwork, card.id);
         assert.equal(card.sourceIds, undefined, card.id);
         assert.equal(card.researchProtocol, undefined, card.id);
       } else {
