@@ -739,13 +739,16 @@ footer {display:none}
 .welcome-instrument .dial-highlight {opacity:.2}
 .welcome-instrument .dial-pointer {display:none}
 .home-workspace .overview-welcome {flex:1 0 auto;min-height:0;max-height:540px}
-.overview-welcome .instrument-stage {flex:1 0 0;min-height:clamp(128px,22dvh,190px);margin:3px 0;container-type:size}
-.overview-welcome .instrument-dial {width:clamp(128px,26dvh,282px);width:min(100cqw,100cqh,282px)}
+.home-workspace:has(>.overview-welcome)>.overview-news {flex:1 0 auto}
+.home-workspace:has(>.overview-news)>.overview-welcome {flex:5 0 auto;max-height:none}
+.overview-welcome .instrument-stage {flex:1 0 0;min-height:clamp(112px,16.5dvh,190px);margin:3px 0;container-type:size}
+.overview-welcome .instrument-dial {width:clamp(128px,26dvh,380px);width:min(92cqw,100cqh,380px)}
 .overview-welcome .instrument-number .age-value {font-size:clamp(40px,8dvh,68px);font-size:clamp(36px,32cqh,68px)}
+.overview-welcome .instrument-unit {color:var(--result-ink);font-size:clamp(11px,5cqh,16px);font-weight:550}
 .overview-welcome .welcome-instrument-note {margin:0 auto 8px}
 .overview-welcome .instrument-footer {padding-top:2px}
 .overview-welcome .instrument-footer :is(.text-btn,.overview-method) {min-height:44px;color:var(--result-accent);padding:4px 0}
-:root[data-theme=blood-moon] .overview-welcome .theme-orb {width:clamp(175px,30dvh,302px);right:clamp(-120px,-26%,-72px);top:-64px;opacity:.72}
+:root[data-theme=blood-moon] .overview-welcome .theme-orb {width:clamp(175px,calc(40% + 13dvh),410px);right:clamp(-148px,-22%,-68px);top:clamp(-84px,-7dvh,-45px);opacity:.78}
 :root[data-theme=bionic] .overview-welcome .bionic-rib {width:clamp(134px,21dvh,204px);height:clamp(210px,36dvh,352px)}
 .overview-orbit-action {
  display:inline-flex;align-self:flex-start;align-items:center;gap:10px;flex:none;min-height:46px;max-width:100%;
@@ -769,7 +772,7 @@ footer {display:none}
 .overview-orbit-mark i {width:24px;height:9px;position:relative;border:1px solid var(--accent);border-inline-start:0;border-bottom:0;border-radius:50%;transform:rotate(-25deg);opacity:.7}
 @media(max-height:730px) and (max-width:600px) {
  .home-workspace {gap:7px}
- .overview-welcome .instrument-stage {min-height:clamp(110px,17.5dvh,132px);margin-block:0}
+ .overview-welcome .instrument-stage {min-height:clamp(96px,15dvh,122px);margin-block:0}
  .overview-welcome .instrument-dial {width:clamp(108px,22dvh,157px);width:min(100cqw,100cqh,164px)}
  .overview-welcome .welcome-instrument-note {margin-bottom:4px}
  :root[data-theme] .overview-welcome.result-instrument {padding-block:9px 5px}

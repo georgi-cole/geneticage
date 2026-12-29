@@ -55,6 +55,8 @@ test('Pages runs the actual app without a backend, fake account or stored health
   assert.equal(nav.querySelector('[data-route="reports"]').nextElementSibling.textContent,'Biohacks');
  }
  const overviewStory=$('.overview-news-card').dataset.id;
+ assert.ok($('.overview-news-card .news-art .news-read-time'));
+ assert.ok($('.overview-news-card .news-card-copy .news-kicker'));
  assert.equal($('.home-workspace .longevity-feature'),null);
  const assessmentButton=$('.overview-orbit-action[data-action="assessments"]');
  assert.ok(assessmentButton);
