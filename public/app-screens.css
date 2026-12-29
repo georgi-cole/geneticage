@@ -22,12 +22,6 @@ footer {display:none}
 .overview-footnote,.account-footnote {margin:0;font-size:10px;color:var(--muted);text-align:center}
 .instrument-footer-caption[data-no-translate] {min-width:0;overflow-wrap:anywhere}
 .home-workspace {max-width:780px;gap:16px}
-.longevity-feature {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 10px;flex-shrink:0;padding:9px 12px 3px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
-.longevity-feature h2 {margin:0;font-size:13px;font-weight:650}
-.longevity-feature p {margin:2px 0 0;font-size:11px;color:var(--muted)}
-.longevity-feature-actions {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.longevity-feature .text-btn {min-height:44px;padding:4px 0;text-align:left;white-space:normal;color:var(--accent)}
-.longevity-feature .biohacks-symbol {width:34px;height:34px;border-radius:10px}
 .longevity-screen {
  max-width:940px;gap:clamp(15px,2.5vw,25px);padding-bottom:34px;
  --biohacks-art-glow:#77434e;--biohacks-art-base:#302027;--biohacks-art-rim:#ffc49c38;
@@ -154,8 +148,6 @@ footer {display:none}
  .biohacks-takeaway-illustrated .biohacks-takeaway-copy {padding-top:8px}
  .biohacks-takeaway-illustrated .biohacks-study-art {order:-1;height:132px}
  .biohacks-takeaway-illustrated .biohacks-art-object {width:139px}
- .longevity-feature {column-gap:7px}
- .longevity-feature .text-btn {max-width:115px;font-size:11px}
 }
 @media (prefers-reduced-motion:reduce) {
  .biohacks-story {transition:none}
@@ -744,6 +736,20 @@ footer {display:none}
 .unmeasured-mark circle {fill:var(--result-ink);opacity:.8}
 .welcome-instrument .dial-highlight {opacity:.2}
 .welcome-instrument .dial-pointer {display:none}
+.home-workspace .overview-welcome {flex:0 0 auto;min-height:0;max-height:none}
+.overview-welcome .instrument-stage {flex:0 0 auto;min-height:0;margin:3px 0}
+.overview-welcome .instrument-dial {width:clamp(146px,26dvh,196px)}
+.overview-welcome .instrument-number .age-value {font-size:clamp(44px,9dvh,62px)}
+.overview-welcome .welcome-instrument-note {margin:0 auto 8px}
+.overview-welcome .overview-start {display:block;position:relative;z-index:2}
+.overview-welcome .overview-start .btn {max-width:none}
+.overview-welcome .instrument-footer {padding-top:2px;border-top:0}
+.overview-welcome .instrument-footer :is(.text-btn,.overview-method) {min-height:44px;color:var(--result-accent);padding:4px 0}
+@media(max-height:730px) and (max-width:600px) {
+ .home-workspace {gap:8px}
+ .overview-welcome .instrument-dial {width:clamp(115px,20dvh,139px)}
+ :root[data-theme] .overview-welcome.result-instrument {padding-block:11px 6px}
+}
 .field-feedback {margin:5px 0 3px;color:var(--error);font-size:10px;line-height:1.5}
 #consult-form [aria-invalid=true] {border-color:var(--error)}
 #consult-form .consult-page>.field-feedback {margin-top:-3px}

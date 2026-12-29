@@ -59,6 +59,8 @@ export function renderThemeHome({age=45,sample=true,...presentation},{choices=[]
  const {empty=false,profileOnly=false,withheld=false,hasProfile=false}=presentation;
  const welcome=empty&&!loadStatus;
  const switchable=choices.length>1;
+ const assessmentAction=`<button class="btn" data-action="assessments">${welcome?'Start assessment':'New assessment'} ${uiIcon('arrow')}</button>`;
+ const methodAction=`<button class="overview-method text-btn" data-action="method" aria-label="Understand the method"><span>The method</span>${uiIcon('external')}</button>`;
  const title=choices.find(choice=>choice.type===selected)?.title??loadingTitle??presentation.title??(empty?'Your first assessment':withheld?'Review your assessment':profileOnly?'Your health profile':'A look at the result');
  const subtitle=welcome?(hasProfile?'Your workspace is ready. Start your first assessment.':'Start your first assessment and build your health profile.'):'';
  const instrument=loadStatus
@@ -67,11 +69,11 @@ export function renderThemeHome({age=45,sample=true,...presentation},{choices=[]
       <div class="instrument-stage"><div class="overview-load-state"><p role="status">${loadStatus==='error'?'Could not load your saved result.':'Loading your saved result…'}</p>${loadStatus==='error'?'<button class="text-link" data-action="retry-overview">Try again</button>':''}</div></div>
       ${switchable?`<div class="instrument-footer">${instrumentFooterNote(loadingSample?'Illustrative data · Not your result':'',true)}</div>`:''}
     </section>`
-  : resultInstrument({age,sample,...presentation,title,switchable});
+  : resultInstrument({age,sample,...presentation,title,switchable,welcomeActions:welcome?{assessmentAction,methodAction}:undefined});
  return `<div class="wrap home-workspace app-screen">
   ${screenHeading('YOUR HEALTH',profileOnly?'Your health, in context.':'Your age, in context.',subtitle)}
   ${instrument}
-  <div class="overview-actions" data-theme-part><button class="btn" data-action="assessments">${welcome?'Start assessment':'New assessment'} ${uiIcon('arrow')}</button><button class="overview-method text-btn" data-action="method" aria-label="Understand the method"><span>The method</span>${uiIcon('external')}</button></div>
+  ${welcome?'':`<div class="overview-actions" data-theme-part>${assessmentAction}${methodAction}</div>`}
   ${feature}
   <p class="overview-footnote">For adults 18+ · Saving is optional</p>
  </div>`;

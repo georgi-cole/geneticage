@@ -45,18 +45,27 @@ async function swipeOverview(dx,dy){
 
 after(()=>window.close());
 
-test('Pages runs the actual app without a backend, fake account or stored health answers',async()=>{
- await import('../public/app.mjs');await flush();
+test('Pages runs the actual app without a backend, fake account or stored health answers',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date(2026,11,29)});
+ try{await import('../public/app.mjs');}finally{t.mock.timers.reset();}
+ await flush();
  assert.match($('#main').textContent,/Start here/);
  assert.equal($('#main [data-count-to]'),null);
  for(const nav of [$('.sidebar-nav'),$('.mobile-nav')]){
   assert.equal(nav.querySelector('[data-route="reports"]').nextElementSibling.textContent,'Biohacks');
  }
- await click('.longevity-feature [data-action="longevity-guides"]');
- assert.equal($('.longevity-screen h1').textContent, 'Must dos');
- await click('.longevity-screen .task-back');
- assert.equal(document.activeElement.dataset.action,'longevity-guides');
- await click('.longevity-feature [data-action="longevity"]');
+ const overviewStory=$('.overview-news-card').dataset.id;
+ assert.equal($('.home-workspace .longevity-feature'),null);
+ assert.ok($('.overview-welcome [data-action="assessments"]'));
+ await click('.overview-news-card');
+ assert.ok($('.news-reader h1'));
+ await click('.news-reader-screen .task-back');
+ assert.equal(document.activeElement.dataset.id,overviewStory);
+ await click('.overview-news [data-action="overview-news"]');
+ assert.equal($('.news-featured').dataset.id,overviewStory);
+ await click('.biohacks-pane-switch [data-pane="guides"]');
+ assert.equal($('.longevity-screen h1').textContent,'Must dos');
+ await click('.biohacks-pane-switch [data-pane="library"]');
  assert.equal($('.longevity-screen h1').textContent,'Biohacks');
  assert.equal($('.mobile-nav [data-route="longevity"]').getAttribute('aria-current'),'page');
  assert.deepEqual([...document.querySelectorAll('.biohacks-switch button')].map(button=>button.textContent),['What you take','What you eat','What you do']);

@@ -33,9 +33,9 @@ import {questionContext,questionDestination,questionNextLabel,renderQuestionnair
 import {sections,labs,validateLabs,assessClinical,validateQuestionnaire,profileMeasurementErrors,profileBmi,profileWaistRatio,EXCLUSIVE_ANSWERS,sampleAnswers,sampleLabs} from './model.mjs';
 import {references,clockComparison} from './evidence.mjs';
 import {birthYearAge} from './profile-age.mjs';
-import {longevityArticle,longevityFeature,longevitySource,renderLongevity,renderMembership,reportLongevityLink} from './longevity-ui.mjs';
+import {longevityArticle,longevitySource,renderLongevity,renderMembership,reportLongevityLink} from './longevity-ui.mjs';
 import {defaultLongevityCategory,longevityCategories} from './longevity/catalog.mjs';
-import {newsSource,newsStory,startNewsLaunch} from './news-ui.mjs';
+import {newsSource,newsStory,renderOverviewNews,startNewsLaunch} from './news-ui.mjs';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state={...freshAssessment(),view:'home'},draftBackup=null;
 const parkedAssessments=new Map();
@@ -329,7 +329,7 @@ function home(){
  const loadStatus=choice.saved&&!record?(snapshot?.failed?'error':'loading'):'';
  const presentation=overviewPresentation(record,{profileName:auth.profile?.name});
  if(choice.draft&&choice.draft!==state)presentation.action='open-overview-draft';
- return renderThemeHome(presentation,{choices,selected:choice.type,loadStatus,loadingTitle:choice.saved&&assessmentTitle(choice.saved),loadingSample:choice.saved?.sample===true,feature:longevityFeature()});
+ return renderThemeHome(presentation,{choices,selected:choice.type,loadStatus,loadingTitle:choice.saved&&assessmentTitle(choice.saved),loadingSample:choice.saved?.sample===true,feature:renderOverviewNews(featuredNewsId)});
 }
 function renderOverview(){
  const focused=$('#overview-switch')===document.activeElement;
@@ -1196,11 +1196,13 @@ document.addEventListener('click',async e=>{
    else goToStripe((await api('biohacks/manage','POST',{})).url,'billing.stripe.com');
   });return;
  }
- if(act==='longevity-home'){
+ if(act==='longevity-home'||act==='overview-news'){
+  if(act==='overview-news')rememberReturn(b);
   state.longevityId=undefined;
   state.longevityNewsId=undefined;
   state.longevitySection='news';
-  gotoRoot('longevity');
+  if(act==='overview-news')goto('longevity');
+  else gotoRoot('longevity');
   return;
  }
  if(act==='longevity-pane'){
@@ -1212,8 +1214,12 @@ document.addEventListener('click',async e=>{
   return;
  }
  if(act==='news-story'){
-  if(state.view!=='longevity'||state.longevitySection!=='news'||state.longevityNewsId||!newsStory(b.dataset.id))return;
+  const onOverview=state.view==='home'&&b.dataset.id===featuredNewsId;
+  const onFeed=state.view==='longevity'&&state.longevitySection==='news'&&!state.longevityNewsId;
+  if(!(onOverview||onFeed)||!newsStory(b.dataset.id))return;
   rememberReturn(b);
+  state.longevityId=undefined;
+  state.longevitySection='news';
   state.longevityNewsId=b.dataset.id;
   goto('longevity');
   return;
@@ -1226,7 +1232,7 @@ document.addEventListener('click',async e=>{
   $('.biohacks-library-pane .biohacks-switch button[aria-pressed="true"]')?.focus({preventScroll:true});
   return;
  }
- if(act==='longevity'||act==='longevity-article'||act==='longevity-guides'){
+ if(act==='longevity'||act==='longevity-article'){
   const article=longevityArticle(b.dataset.id);
   if(act==='longevity-article'&&!article)return;
   if(article?.locked&&!activeMember()){showMembership(b,article.id);return;}
@@ -1250,7 +1256,7 @@ document.addEventListener('click',async e=>{
   rememberReturn(b);
   state.longevityId=article?.id;
   state.longevityNewsId=undefined;
-  if(!article)state.longevitySection=act==='longevity-guides'?'guides':defaultLongevityCategory;
+  if(!article)state.longevitySection=defaultLongevityCategory;
   goto('longevity');
   return;
  }
@@ -1808,7 +1814,7 @@ if(NATIVE_APP){
   const nextFeaturedNewsId=startNewsLaunch();
   if(nextFeaturedNewsId!==featuredNewsId){
    featuredNewsId=nextFeaturedNewsId;
-   if(state.view==='longevity'&&state.longevitySection==='news'&&!state.longevityNewsId)render();
+   if(state.view==='home'||(state.view==='longevity'&&state.longevitySection==='news'&&!state.longevityNewsId))render();
   }
   if(account()&&(nativeReportCheckout()||auth.storeMembership||auth.membership?.canManage))void refreshAccount();
  });

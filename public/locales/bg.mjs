@@ -1037,6 +1037,7 @@ export const BG=Object.freeze({
   "Science for healthier aging": "Наука за здравословното остаряване",
   "Science News": "Научни новини",
   "Featured story": "Водеща статия",
+  "All news": "Всички новини",
   "More to read": "Още за четене",
   "Research feature": "Научна статия",
   "No stories have been published yet.": "Все още няма публикувани статии.",

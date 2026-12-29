@@ -78,17 +78,6 @@ function articleCard(article, subscribed) {
   </button></li>`;
 }
 
-export function longevityFeature() {
-  return `<section class="longevity-feature" aria-labelledby="longevity-feature-title">
-    <span class="biohacks-symbol" data-tint="sage">${uiIcon('biohacks')}</span>
-    <div><h2 id="longevity-feature-title">Biohacks</h2><p>Research on aging</p></div>
-    <div class="longevity-feature-actions">
-      <button class="text-btn" type="button" data-action="longevity">Explore Biohacks ${uiIcon('forward')}</button>
-      <button class="text-btn" type="button" data-action="longevity-guides">Must dos ${uiIcon('forward')}</button>
-    </div>
-  </section>`;
-}
-
 export function reportLongevityLink(goal) {
   if (goal === 'profile') return '<button class="text-btn longevity-report-link" type="button" data-action="longevity">Explore Biohacks</button>';
   if (!['fitness', 'functional'].includes(goal)) return '';

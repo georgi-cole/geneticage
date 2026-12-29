@@ -33,7 +33,7 @@ export function instrumentFooterNote(note,switchable=false,personal=false){
 }
 
 // Calibration is decorative, not a health score, confidence interval or aging speed.
-export function resultInstrument({value,age=null,gap=null,sample=false,illustrative=false,empty=false,profileOnly=false,withheld=false,action='sample',actionLabel='',recordId='',title='A look at the result',date='',readoutLabel='CLINICAL PHENOAGE',caption='BLOOD-BASED ESTIMATE',ageLabel='Age at blood draw',comparison,boundary,direction,switchable=false,profileName=''}){
+export function resultInstrument({value,age=null,gap=null,sample=false,illustrative=false,empty=false,profileOnly=false,withheld=false,action='sample',actionLabel='',recordId='',title='A look at the result',date='',readoutLabel='CLINICAL PHENOAGE',caption='BLOOD-BASED ESTIMATE',ageLabel='Age at blood draw',comparison,boundary,direction,switchable=false,profileName='',welcomeActions}){
   const boundLabel={below:'Below',above:'Above','at-least':'At least','up-to':'Up to'}[direction];
   const bounded=typeof boundLabel==='string'&&Number.isInteger(boundary);
   if(!empty&&!profileOnly&&!withheld&&!isReportableAge(value)&&!bounded){withheld=true;profileOnly=true;}
@@ -44,7 +44,8 @@ export function resultInstrument({value,age=null,gap=null,sample=false,illustrat
     ? `<div><span>${escapeHTML(comparison.label)}</span><strong class="comparison-method">${escapeHTML(comparison.value)}${comparison.unit?`<small>${escapeHTML(comparison.unit)}</small>`:''}</strong></div>`
     : `<div><span>Simple difference</span><strong>${instrumentValue(gap,{signed:true})}<small>years</small></strong></div>`;
   const note=empty?(profileName||'No profile created'):sample||illustrative?'Illustrative data · Not your result':date;
-  return `<section class="result-instrument result-surface ${sample?'sample-panel':'personal-result'} ${noAge?'welcome-instrument':''}" aria-labelledby="result-instrument-title" data-theme-part ${switchable?'data-overview-swipe':''} ${!noAge&&Number.isFinite(value)?'data-result-motion':''}>
+  const resultAction=`<button class="text-btn" data-action="${action}" ${recordId?`data-id="${escapeHTML(recordId)}"`:''}>${actionLabel||(empty?'Explore a sample':sample?'Explore the result':'About the calculation')}<span aria-hidden="true">↗</span></button>`;
+  return `<section class="result-instrument result-surface ${sample?'sample-panel':'personal-result'} ${noAge?'welcome-instrument':''}${welcomeActions?' overview-welcome':''}" aria-labelledby="result-instrument-title" data-theme-part ${switchable?'data-overview-swipe':''} ${!noAge&&Number.isFinite(value)?'data-result-motion':''}>
     <img class="theme-orb" data-theme-asset="blood-moon" src="/assets/blood-moon-overview-v2.webp" srcset="/assets/blood-moon-overview-v2-small.webp 256w, /assets/blood-moon-overview-v2.webp 512w" sizes="260px" width="512" height="512" alt="" decoding="async">
     <div class="instrument-heading ${empty?'instrument-heading-empty':''}"><h2 id="result-instrument-title" ${empty?'class="sr-only"':''}>${empty?'Start here':escapeHTML(title)}</h2><span class="instrument-tag">${empty?'START HERE':withheld?'REVIEW NEEDED':profileOnly?'HEALTH PROFILE':sample||illustrative?'SAMPLE':'YOUR RESULT'}</span></div>
     <div class="instrument-stage">
@@ -56,7 +57,8 @@ export function resultInstrument({value,age=null,gap=null,sample=false,illustrat
       </div>
     </div>
     ${noAge?`<p class="welcome-instrument-note">${empty?'Begin with your health profile or blood results you already have.':withheld?'Open this assessment to review why an estimate is unavailable.':'Your questionnaire creates a health profile. It does not calculate an age.'}</p>`:`<div class="instrument-comparison"><div><span>${escapeHTML(ageLabel)}</span><strong>${instrumentValue(age)}<small>years</small></strong></div><span class="comparison-line" aria-hidden="true"></span>${secondary}</div>`}
-    <div class="instrument-footer">${instrumentFooterNote(note,switchable,empty&&Boolean(profileName))}<button class="text-btn" data-action="${action}" ${recordId?`data-id="${escapeHTML(recordId)}"`:''}>${actionLabel||(empty?'Explore a sample':sample?'Explore the result':'About the calculation')}<span aria-hidden="true">↗</span></button></div>
+    ${welcomeActions?`<div class="overview-actions overview-start">${welcomeActions.assessmentAction}</div>`:''}
+    <div class="instrument-footer">${welcomeActions?`${resultAction}${welcomeActions.methodAction}`:`${instrumentFooterNote(note,switchable,empty&&Boolean(profileName))}${resultAction}`}</div>
   </section>`;
 }
 

@@ -49,6 +49,21 @@ function storyCard(story, isFeatured = false) {
     + '</button>';
 }
 
+export function renderOverviewNews(featuredNewsId) {
+  const story = newsStory(featuredNewsId);
+  if (!story) return '';
+  const stat = story.cardStat;
+  return '<section class="overview-news" aria-labelledby="overview-news-title">'
+    + '<header><h2 id="overview-news-title">Featured story</h2>'
+    + '<button class="text-btn" type="button" data-action="overview-news">All news ' + arrow + '</button></header>'
+    + '<button class="news-card overview-news-card" type="button" data-action="news-story" data-id="' + esc(story.id) + '">'
+    + '<span class="news-card-copy"><span class="overview-news-meta news-kicker">' + localized(story.category) + '<span aria-hidden="true">·</span>' + readTime(story.readMinutes) + '</span>'
+    + '<strong class="news-card-title">' + localized(story.title) + '</strong>'
+    + (stat ? '<span class="news-card-stat"><strong>' + localized(stat.value) + '</strong> ' + localized(stat.label) + '</span>' : '') + '</span>'
+    + '<span class="news-art" data-mode="' + esc(story.art.mode) + '">' + artwork(story) + '</span>'
+    + '</button></section>';
+}
+
 export function renderNewsFeed(featuredNewsId) {
   const lead = newsStory(featuredNewsId);
   const more = stories.filter(story => story !== lead);
