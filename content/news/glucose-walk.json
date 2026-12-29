@@ -28,8 +28,8 @@
     }
   },
   "art": {
-    "path": "biohacks/post-meal-walk.webp",
-    "mode": "object"
+    "path": "news/glucose-walk.webp",
+    "mode": "photo"
   },
   "sections": [
     {

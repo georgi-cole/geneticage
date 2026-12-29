@@ -22,14 +22,10 @@ footer {display:none}
 .overview-footnote,.account-footnote {margin:0;font-size:10px;color:var(--muted);text-align:center}
 .instrument-footer-caption[data-no-translate] {min-width:0;overflow-wrap:anywhere}
 .home-workspace {max-width:780px;gap:16px}
-.longevity-feature {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 10px;flex-shrink:0;padding:9px 12px 3px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
-.longevity-feature h2 {margin:0;font-size:13px;font-weight:650}
-.longevity-feature p {margin:2px 0 0;font-size:11px;color:var(--muted)}
-.longevity-feature-actions {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.longevity-feature .text-btn {min-height:44px;padding:4px 0;text-align:left;white-space:normal;color:var(--accent)}
-.longevity-feature .biohacks-symbol {width:34px;height:34px;border-radius:10px}
 .longevity-screen {
  max-width:940px;gap:clamp(15px,2.5vw,25px);padding-bottom:34px;
+}
+:is(.longevity-screen,.overview-news) {
  --biohacks-art-glow:#77434e;--biohacks-art-base:#302027;--biohacks-art-rim:#ffc49c38;
  --biohacks-art-light:#ffad8354;--biohacks-art-reflect:#e2908152;--biohacks-art-contact:#17070cd9;--biohacks-art-cast:#13080e80;
  --biohacks-art-filter:saturate(1.08) contrast(1.04) drop-shadow(2px 3px 4px #15050950);
@@ -38,13 +34,13 @@ footer {display:none}
  --biohacks-cover-border:color-mix(in srgb,var(--accent) 30%,var(--line));
  --biohacks-cover-shadow:inset 0 1px 0 var(--biohacks-art-rim),0 8px 20px -12px color-mix(in srgb,var(--accent) 55%,transparent);
 }
-:root[data-theme=black-metal] .longevity-screen {
+:root[data-theme=black-metal] :is(.longevity-screen,.overview-news) {
  --biohacks-art-glow:#515b6a;--biohacks-art-base:#262a31;--biohacks-art-rim:#e1e9fa46;
  --biohacks-art-light:#d6e8ff48;--biohacks-art-reflect:#9eafc94c;--biohacks-art-contact:#05070ad9;--biohacks-art-cast:#090e166c;
  --biohacks-art-filter:saturate(.88) contrast(1.04) drop-shadow(2px 3px 4px #03050955);
  --biohacks-gloss-edge:#a6bad660;--biohacks-gloss-crest:#f6faffc2;
 }
-:root[data-theme=bionic] .longevity-screen {
+:root[data-theme=bionic] :is(.longevity-screen,.overview-news) {
  --biohacks-art-glow:#f8fdff;--biohacks-art-base:#c5d9ed;--biohacks-art-rim:#fffc;
  --biohacks-art-light:#fff9;--biohacks-art-reflect:#91b5d46b;--biohacks-art-contact:#2847688c;--biohacks-art-cast:#5779954d;
  --biohacks-art-filter:saturate(.92) drop-shadow(2px 3px 4px #26476630);
@@ -75,18 +71,6 @@ footer {display:none}
 .biohacks-story-text > span {color:var(--muted);font-size:13px;line-height:1.35}
 .biohacks-catalogue-heading {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 12px}
 .biohacks-membership-link {color:var(--accent);min-height:44px}
-.biohacks-basics-entry {
- position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(92px,27%,144px) auto;
- align-items:center;gap:4px;width:100%;min-height:98px;padding:0 12px 0 0;overflow:hidden;
- text-align:left;color:var(--ink);background:var(--biohacks-cover-surface);border:1px solid var(--biohacks-cover-border);
- border-radius:17px;box-shadow:var(--biohacks-cover-shadow);cursor:pointer;
-}
-.biohacks-basics-entry:hover,.biohacks-basics-entry:focus-visible {border-color:var(--accent)}
-.biohacks-basics-copy {display:grid;gap:4px;padding:12px 0 12px clamp(12px,3vw,24px)}
-.biohacks-basics-copy strong {font-size:clamp(19px,4vw,27px);line-height:1.12;letter-spacing:-.03em}
-.biohacks-basics-copy > span {color:var(--muted);font-size:13px;line-height:1.35}
-.biohacks-basics-entry .biohacks-art-object {width:min(100%,112px)}
-.biohacks-basics-entry > svg {color:var(--accent);width:20px;height:20px}
 .biohacks-membership {display:grid;align-content:start;gap:12px}
 .biohacks-price {display:flex;align-items:baseline;gap:5px;color:var(--muted)}
 .biohacks-price strong {color:var(--ink);font-size:clamp(24px,6vw,36px);line-height:1.15;letter-spacing:-.03em}
@@ -166,8 +150,6 @@ footer {display:none}
  .biohacks-takeaway-illustrated .biohacks-takeaway-copy {padding-top:8px}
  .biohacks-takeaway-illustrated .biohacks-study-art {order:-1;height:132px}
  .biohacks-takeaway-illustrated .biohacks-art-object {width:139px}
- .longevity-feature {column-gap:7px}
- .longevity-feature .text-btn {max-width:115px;font-size:11px}
 }
 @media (prefers-reduced-motion:reduce) {
  .biohacks-story {transition:none}
@@ -243,12 +225,18 @@ footer {display:none}
 .instrument-footer .text-btn {display:flex;gap:18px;align-items:center;min-height:30px;font-size:10px;color:var(--result-ink);text-align:left}
 .instrument-footer .text-btn span {color:var(--result-accent)}
 :root[data-theme=black-metal] .instrument-atmosphere {background:linear-gradient(110deg,#111113da,#11111377),var(--material-diamond);background-size:cover;background-position:center;opacity:.7}
+:root[data-theme=bionic] .home-workspace .result-instrument {
+ --result-base:#244663;
+ --result-bg:radial-gradient(ellipse at 88% 12%,#8bb4d486,transparent 58%),linear-gradient(145deg,#203f5a,#325c7d 62%,#244663);
+ --result-ink:#f3f9ff;--result-muted:#d1e2ee;--result-edge:#86aac6;--result-accent:#c2e6ff;
+}
 .theme-orb,.bionic-rib {display:none}
 :root[data-theme=blood-moon] .theme-orb {display:block;position:absolute;right:-60px;top:-58px;width:clamp(220px,55vw,280px);height:auto;aspect-ratio:1;object-fit:contain;z-index:-1;opacity:.64;pointer-events:none}
 :root[data-theme=blood-moon] .result-screen .theme-orb {width:190px;right:-72px;top:-70px;opacity:.58}
 :root[data-theme=bionic] .bionic-rib {display:block;position:absolute;width:160px;height:270px;border:1px solid #d5c9bd29;border-left:9px solid #c6cbc233;border-right:4px solid #bab2a935;border-radius:52% 20% 55% 35%;transform:rotate(35deg);right:-8%;top:-12%;box-shadow:inset 8px 0 12px #fff1,10px 0 24px #0002}
 :root[data-theme=bionic] .rib-two {right:1%;top:-3%;transform:rotate(35deg) scale(.8);opacity:.6}
 :root[data-theme=bionic] .rib-three {right:10%;top:8%;transform:rotate(35deg) scale(.6);opacity:.4}
+:root[data-theme=bionic] .home-workspace .bionic-rib {border-color:#c5e1f450;border-left-color:#e1f4ff73;border-right-color:#b1d5ef66}
 
 /* Secondary pages carry the same theme language without competing with the result. */
 .assessment-intro,.report-feature {position:relative;isolation:isolate;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;flex-shrink:0}
@@ -756,6 +744,44 @@ footer {display:none}
 .unmeasured-mark circle {fill:var(--result-ink);opacity:.8}
 .welcome-instrument .dial-highlight {opacity:.2}
 .welcome-instrument .dial-pointer {display:none}
+.home-workspace .overview-welcome {flex:1 0 auto;min-height:0;max-height:540px}
+.home-workspace:has(>.overview-news)>.overview-welcome {flex:5 0 auto;max-height:none}
+.overview-welcome .instrument-stage {flex:1 0 0;min-height:clamp(112px,16.5dvh,190px);margin:3px 0;container-type:size}
+.overview-welcome .instrument-dial {width:clamp(128px,26dvh,380px);width:min(92cqw,100cqh,380px)}
+.overview-welcome .instrument-number .age-value {font-size:clamp(40px,8dvh,68px);font-size:clamp(36px,32cqh,68px)}
+.overview-welcome .instrument-unit {color:var(--result-ink);font-size:clamp(11px,5cqh,16px);font-weight:550}
+.overview-welcome .welcome-instrument-note {margin:0 auto 8px}
+.overview-welcome .instrument-footer {padding-top:2px}
+.overview-welcome .instrument-footer :is(.text-btn,.overview-method) {min-height:44px;color:var(--result-accent);padding:4px 0}
+:root[data-theme=blood-moon] .overview-welcome .theme-orb {width:clamp(175px,calc(40% + 13dvh),410px);right:clamp(-148px,-22%,-68px);top:clamp(-84px,-7dvh,-45px);opacity:.78}
+:root[data-theme=bionic] .overview-welcome .bionic-rib {width:clamp(134px,21dvh,204px);height:clamp(210px,36dvh,352px)}
+.overview-orbit-action {
+ display:inline-flex;align-self:flex-start;align-items:center;gap:10px;flex:none;min-height:46px;max-width:100%;
+ padding:5px 12px 5px 7px;border:1px solid transparent;border-radius:26px 12px 12px 26px;
+ background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 12%,var(--paper)),var(--paper) 75%) padding-box,
+   linear-gradient(115deg,color-mix(in srgb,var(--accent) 62%,var(--line)),var(--line) 78%) border-box;
+ box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 14%,transparent);
+ color:var(--accent-hover);font:700 13px/1.2 var(--font-sans);text-align:start;
+}
+.overview-orbit-action:hover {background:var(--accent-soft);border-color:var(--accent)}
+.overview-orbit-action:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+.overview-orbit-action>.kq-icon {flex:none;width:17px;height:17px;margin-inline-start:3px}
+.overview-orbit-mark {
+ position:relative;display:grid;place-items:center;flex:none;width:33px;height:33px;border-radius:50%;
+ background:conic-gradient(from 220deg,var(--accent),var(--line-strong) 115deg,transparent 125deg 201deg,var(--line-strong) 212deg,var(--accent) 342deg);
+ transform:rotate(-20deg);
+}
+.overview-orbit-mark::before,.overview-orbit-mark::after {content:'';position:absolute;border-radius:50%}
+.overview-orbit-mark::before {inset:1.5px;background:radial-gradient(circle at 30% 42%,var(--accent-soft),var(--paper) 76%)}
+.overview-orbit-mark::after {top:3px;right:5px;width:6px;height:6px;background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 68%,transparent)}
+.overview-orbit-mark i {width:24px;height:9px;position:relative;border:1px solid var(--accent);border-inline-start:0;border-bottom:0;border-radius:50%;transform:rotate(-25deg);opacity:.7}
+@media(max-height:730px) and (max-width:600px) {
+ .home-workspace {gap:7px}
+ .overview-welcome .instrument-stage {min-height:clamp(96px,15dvh,122px);margin-block:0}
+ .overview-welcome .instrument-dial {width:clamp(108px,22dvh,157px);width:min(100cqw,100cqh,164px)}
+ .overview-welcome .welcome-instrument-note {margin-bottom:4px}
+ :root[data-theme] .overview-welcome.result-instrument {padding-block:9px 5px}
+}
 .field-feedback {margin:5px 0 3px;color:var(--error);font-size:10px;line-height:1.5}
 #consult-form [aria-invalid=true] {border-color:var(--error)}
 #consult-form .consult-page>.field-feedback {margin-top:-3px}

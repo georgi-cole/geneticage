@@ -28,8 +28,8 @@
     }
   },
   "art": {
-    "path": "biohacks/sleep.webp",
-    "mode": "object"
+    "path": "news/night-light.webp",
+    "mode": "photo"
   },
   "sections": [
     {
