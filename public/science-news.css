@@ -10,7 +10,7 @@
 .overview-news header svg {width:15px;height:15px}
 .news-card.overview-news-card {
  --cover-base:var(--result-base);--cover-ink:var(--result-ink);--cover-muted:var(--result-muted);--cover-accent:var(--result-accent);
- position:relative;isolation:isolate;grid-template:1fr auto/minmax(0,1fr);align-items:stretch;gap:0;min-height:clamp(155px,40vw,184px);padding:0 clamp(12px,3vw,20px);overflow:hidden;border:1px solid var(--biohacks-cover-border);border-radius:15px;color:var(--cover-ink);background:var(--cover-base);box-shadow:var(--biohacks-cover-shadow)
+ position:relative;isolation:isolate;grid-template:1fr auto/minmax(0,1fr);align-items:stretch;gap:0;min-height:clamp(150px,38vw,176px);padding:0 clamp(12px,3vw,20px);overflow:hidden;border:1px solid var(--biohacks-cover-border);border-radius:15px;color:var(--cover-ink);background:var(--cover-base);box-shadow:var(--biohacks-cover-shadow)
 }
 :root[data-theme=bionic] .overview-news-card {
  --cover-base:#f1f6fa;--cover-ink:#1a3043;--cover-muted:#425b72;--cover-accent:#26547b;
@@ -23,7 +23,7 @@
 .overview-news-card .news-art[data-mode=photo] img {object-position:center 42%;filter:saturate(.84) brightness(.88)}
 .overview-news-card .news-art[data-mode=object] img {position:absolute;inset:0 0 0 auto;width:54%;padding:0 4% 19px 0;object-position:center 40%}
 .overview-news-card .news-kicker {font:500 10px/1.3 var(--font-mono);letter-spacing:.085em}
-.overview-news-card .news-card-title {font:600 clamp(23px,6.1vw,36px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.025em;text-wrap:pretty;overflow-wrap:anywhere}
+.overview-news-card .news-card-title {font:500 clamp(20px,4.65vw,27px)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.012em;text-wrap:pretty;overflow-wrap:anywhere}
 .overview-news-card .news-card-title em {color:var(--cover-accent);font-style:normal}
 .overview-news-card .news-card-stat {font-size:12px;color:var(--cover-muted)}
 .overview-news-card .news-card-stat strong,.overview-news-footer strong {color:var(--cover-accent)}
