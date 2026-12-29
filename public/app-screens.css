@@ -225,12 +225,18 @@ footer {display:none}
 .instrument-footer .text-btn {display:flex;gap:18px;align-items:center;min-height:30px;font-size:10px;color:var(--result-ink);text-align:left}
 .instrument-footer .text-btn span {color:var(--result-accent)}
 :root[data-theme=black-metal] .instrument-atmosphere {background:linear-gradient(110deg,#111113da,#11111377),var(--material-diamond);background-size:cover;background-position:center;opacity:.7}
+:root[data-theme=bionic] .home-workspace .result-instrument {
+ --result-base:#244663;
+ --result-bg:radial-gradient(ellipse at 88% 12%,#8bb4d486,transparent 58%),linear-gradient(145deg,#203f5a,#325c7d 62%,#244663);
+ --result-ink:#f3f9ff;--result-muted:#d1e2ee;--result-edge:#86aac6;--result-accent:#c2e6ff;
+}
 .theme-orb,.bionic-rib {display:none}
 :root[data-theme=blood-moon] .theme-orb {display:block;position:absolute;right:-60px;top:-58px;width:clamp(220px,55vw,280px);height:auto;aspect-ratio:1;object-fit:contain;z-index:-1;opacity:.64;pointer-events:none}
 :root[data-theme=blood-moon] .result-screen .theme-orb {width:190px;right:-72px;top:-70px;opacity:.58}
 :root[data-theme=bionic] .bionic-rib {display:block;position:absolute;width:160px;height:270px;border:1px solid #d5c9bd29;border-left:9px solid #c6cbc233;border-right:4px solid #bab2a935;border-radius:52% 20% 55% 35%;transform:rotate(35deg);right:-8%;top:-12%;box-shadow:inset 8px 0 12px #fff1,10px 0 24px #0002}
 :root[data-theme=bionic] .rib-two {right:1%;top:-3%;transform:rotate(35deg) scale(.8);opacity:.6}
 :root[data-theme=bionic] .rib-three {right:10%;top:8%;transform:rotate(35deg) scale(.6);opacity:.4}
+:root[data-theme=bionic] .home-workspace .bionic-rib {border-color:#c5e1f450;border-left-color:#e1f4ff73;border-right-color:#b1d5ef66}
 
 /* Secondary pages carry the same theme language without competing with the result. */
 .assessment-intro,.report-feature {position:relative;isolation:isolate;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;flex-shrink:0}
