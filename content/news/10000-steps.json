@@ -1,0 +1,344 @@
+{
+  "category": {
+    "en": "Movement",
+    "bg": "Движение"
+  },
+  "readMinutes": 3,
+  "title": {
+    "en": "Do you really need 10,000 steps?",
+    "bg": "Наистина ли са нужни 10 000 крачки?"
+  },
+  "coverTitle": {
+    "before": {
+      "en": "Do you really need",
+      "bg": "Наистина ли са нужни"
+    },
+    "number": {
+      "en": "10,000",
+      "bg": "10 000"
+    },
+    "after": {
+      "en": "steps?",
+      "bg": "крачки?"
+    }
+  },
+  "summary": {
+    "en": "What 7,000 daily steps tell us, and how changing your pace could improve fitness.",
+    "bg": "Какво показват данните за 7000 крачки на ден и как смяната на темпото може да подобри издръжливостта."
+  },
+  "standfirst": {
+    "en": "Your watch may celebrate 10,000. The research tells a more interesting story at 7,000.",
+    "bg": "Часовникът ви може да отбелязва 10 000 крачки като успех. Данните разказват по-интересна история при 7000."
+  },
+  "art": {
+    "path": "news/10000-steps.webp",
+    "mode": "photo",
+    "credit": "Takashi Sakamoto / Unsplash",
+    "creditUrl": "https://unsplash.com/photos/legs-of-a-person-walking-with-long-shadow-jQZPgfUEIMc"
+  },
+  "sections": [
+    {
+      "tone": "number",
+      "eyebrow": {
+        "en": "The 7,000-step finding",
+        "bg": "Какво показват 7000 крачки"
+      },
+      "lead": {
+        "value": {
+          "en": "47%",
+          "bg": "47%"
+        },
+        "label": {
+          "en": "lower relative risk of death during follow-up",
+          "bg": "по-нисък относителен риск от смърт през проследяването"
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "At 7,000 versus 2,000 daily steps, in an analysis of 14 observational studies.",
+            "bg": "При 7000 вместо 2000 крачки дневно според анализ на 14 наблюдателни проучвания."
+          }
+        },
+        {
+          "type": "metrics",
+          "items": [
+            {
+              "value": {
+                "en": "2,000",
+                "bg": "2000"
+              },
+              "label": {
+                "en": "Reference",
+                "bg": "База за сравнение"
+              }
+            },
+            {
+              "value": {
+                "en": "7,000",
+                "bg": "7000"
+              },
+              "label": {
+                "en": "47% lower",
+                "bg": "47% по-нисък риск"
+              }
+            },
+            {
+              "value": {
+                "en": "10,000",
+                "bg": "10 000"
+              },
+              "label": {
+                "en": "48% lower",
+                "bg": "48% по-нисък риск"
+              }
+            }
+          ]
+        }
+      ],
+      "source": "ding",
+      "sourceLabel": {
+        "en": "2025 review",
+        "bg": "Анализ от 2025 г."
+      }
+    },
+    {
+      "tone": "prose",
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The estimates at 7,000 and 10,000 were close. The people in these studies went about their normal lives. Differences in health and mobility could explain some of the link.",
+            "bg": "Оценките при 7000 и 10 000 крачки са близки. Участниците са водили обичайния си начин на живот. Разликите в здравето и подвижността могат да обяснят част от връзката."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "A separate London trial asked a practical question. Could a simple plan get people to walk more, even a year later?",
+            "bg": "Отделно проучване в Лондон задава практичен въпрос. Може ли прост план да накара хората да ходят повече дори година по-късно?"
+          }
+        }
+      ]
+    },
+    {
+      "tone": "trial",
+      "eyebrow": {
+        "en": "The experiment",
+        "bg": "Експериментът"
+      },
+      "title": {
+        "en": "A walking plan that stuck.",
+        "bg": "План за ходене, който хората запазиха"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The PACE-UP trial randomly assigned 1,023 adults aged 45–75 to usual care, a 12-week walking plan with a pedometer, or the same program with nurse support.",
+            "bg": "В PACE-UP 1023 възрастни на 45–75 години са разпределени на случаен принцип в три групи: обичайни грижи, 12-седмичен план за ходене с крачкомер или същата програма с подкрепа от медицинска сестра."
+          }
+        },
+        {
+          "type": "bars",
+          "title": {
+            "en": "Extra steps per day at 12 months",
+            "bg": "Повече крачки на ден след 12 месеца"
+          },
+          "subtitle": {
+            "en": "Compared with usual care",
+            "bg": "Спрямо обичайните грижи"
+          },
+          "max": 700,
+          "rows": [
+            {
+              "label": {
+                "en": "Pedometer + mailed plan",
+                "bg": "Крачкомер + план по пощата"
+              },
+              "value": 642
+            },
+            {
+              "label": {
+                "en": "Same plan + nurse support",
+                "bg": "Същият план + медицинска сестра"
+              },
+              "value": 677
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Both groups walked more. At 12 months, the study found no clear difference between the two plans. The trial measured activity. The mortality comparison comes from the separate observational review.",
+            "bg": "И двете групи са ходили повече. След 12 месеца няма ясна разлика между двата плана. Опитът измерва активността. Сравнението на смъртността идва от отделния наблюдателен анализ."
+          }
+        }
+      ],
+      "source": "pace",
+      "sourceLabel": {
+        "en": "Read the trial",
+        "bg": "Вижте проучването"
+      }
+    },
+    {
+      "tone": "healthspan",
+      "eyebrow": {
+        "en": "The healthspan angle",
+        "bg": "Какво означава за здравословното остаряване"
+      },
+      "title": {
+        "en": "The 3 + 3 walk.",
+        "bg": "Ходенето 3 + 3"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "In a five-month Japanese trial, researchers randomly assigned 246 adults aged 44–78 to interval walking, steady walking, or no walking program.",
+            "bg": "В петмесечно японско проучване 246 възрастни на 44–78 години са разпределени на случаен принцип в три групи: интервално ходене, ходене с равномерно темпо или без програма за ходене."
+          }
+        },
+        {
+          "type": "protocol",
+          "items": [
+            {
+              "value": {
+                "en": "3 min",
+                "bg": "3 мин"
+              },
+              "label": {
+                "en": "Easy",
+                "bg": "Леко темпо"
+              }
+            },
+            {
+              "value": {
+                "en": "3 min",
+                "bg": "3 мин"
+              },
+              "label": {
+                "en": "Fast",
+                "bg": "Бързо темпо"
+              }
+            }
+          ],
+          "caption": {
+            "en": "Study routine · 5 or more rounds on at least 4 days a week",
+            "bg": "Режим в проучването · поне 5 повторения в поне 4 дни седмично"
+          }
+        },
+        {
+          "type": "metrics",
+          "title": {
+            "en": "After five months among those who met the study targets",
+            "bg": "След пет месеца при участниците, изпълнили условията"
+          },
+          "items": [
+            {
+              "value": {
+                "en": "+9%",
+                "bg": "+9%"
+              },
+              "label": {
+                "en": "Peak aerobic capacity in the interval group’s walking test. A bigger gain than with steady walking.",
+                "bg": "Пикова аеробна способност в теста с ходене. Подобрението е по-голямо от това при равномерно ходене."
+              }
+            },
+            {
+              "value": {
+                "en": "≈9 vs 3",
+                "bg": "≈9 срещу 3"
+              },
+              "label": {
+                "en": "Drop in resting systolic blood pressure, in mmHg. Intervals versus steady walking.",
+                "bg": "Спад на систолното кръвно налягане в покой в mmHg. Интервали спрямо равномерно ходене."
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "Aerobic capacity reflects how well you can sustain effort. Blood pressure tells you something about cardiovascular health. Only 42 of the 87 people assigned to intervals met the study target. Whether the routine changes biological age remains unknown.",
+            "bg": "Аеробната способност показва колко добре можете да поддържате физическо усилие. Кръвното налягане дава информация за сърдечносъдовото здраве. Само 42 от 87 участници в интервалната група изпълняват условията. Остава неизвестно дали режимът влияе на биологичната възраст."
+          }
+        }
+      ],
+      "source": "nemoto",
+      "sourceLabel": {
+        "en": "Read the interval walking trial",
+        "bg": "Вижте проучването за интервално ходене"
+      }
+    },
+    {
+      "tone": "practice",
+      "title": {
+        "en": "Try one change of pace.",
+        "bg": "Опитайте една смяна на темпото"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "On a walk you already take, go easy for three minutes, then pick up the pace for three. Keep it at an effort where you can still hold a conversation. One round is a gentler starting point than the repeated, harder intervals studied.",
+            "bg": "По време на обичайна разходка вървете спокойно три минути, после ускорете за още три. Изберете темпо, при което още можете да разговаряте. Едно повторение е по-лека отправна точка от по-интензивните серии в проучването."
+          }
+        }
+      ],
+      "source": "cdc",
+      "sourceLabel": {
+        "en": "How to gauge your effort",
+        "bg": "Как да прецените усилието"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ding",
+      "url": "https://doi.org/10.1016/S2468-2667(25)00164-1",
+      "title": {
+        "en": "Daily steps and health outcomes",
+        "bg": "Ежедневни крачки и здравни показатели"
+      },
+      "citation": "Ding et al. · The Lancet Public Health · 2025"
+    },
+    {
+      "id": "pace",
+      "url": "https://doi.org/10.1371/journal.pmed.1002210",
+      "title": {
+        "en": "PACE-UP walking trial",
+        "bg": "Проучване за ходене PACE-UP"
+      },
+      "citation": "Harris et al. · PLOS Medicine · 2017"
+    },
+    {
+      "id": "nemoto",
+      "url": "https://doi.org/10.4065/82.7.803",
+      "title": {
+        "en": "Interval walking, fitness and blood pressure",
+        "bg": "Интервално ходене, издръжливост и кръвно налягане"
+      },
+      "citation": "Nemoto et al. · Mayo Clinic Proceedings · 2007"
+    },
+    {
+      "id": "lalande",
+      "url": "https://doi.org/10.1177/2150131910363598",
+      "title": {
+        "en": "Rounded blood-pressure comparison",
+        "bg": "Сравнение на кръвното налягане (закръглени стойности)"
+      },
+      "citation": "Lalande et al. · Journal of Primary Care & Community Health · 2010"
+    },
+    {
+      "id": "cdc",
+      "url": "https://www.cdc.gov/physicalactivity/basics/measuring/index.html",
+      "title": {
+        "en": "The talk test for activity intensity",
+        "bg": "Тест с разговор за интензивността на усилието"
+      },
+      "citation": "CDC"
+    }
+  ]
+}

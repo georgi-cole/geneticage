@@ -1,0 +1,149 @@
+{
+  "category": {
+    "en": "Sleep & heart health",
+    "bg": "Сън и сърдечно здраве"
+  },
+  "readMinutes": 2,
+  "title": {
+    "en": "What happens when your nights are too bright?",
+    "bg": "Какво се случва, когато нощите ви са твърде светли?"
+  },
+  "summary": {
+    "en": "In the UK Biobank study, 88,905 people wore wrist light sensors for a week.",
+    "bg": "В проучване на UK Biobank 88 905 души носят светлинни сензори на китката в продължение на седмица."
+  },
+  "standfirst": {
+    "en": "A week of wrist readings gave researchers a window into what happened to heart health over nearly eight years.",
+    "bg": "Една седмица измервания на китката позволява на изследователите да сравнят излагането на светлина със сърдечното здраве през следващите почти осем години."
+  },
+  "cardStat": {
+    "value": {
+      "en": "88,905",
+      "bg": "88 905"
+    },
+    "label": {
+      "en": "people with wrist-sensor data",
+      "bg": "души със сензори на китката"
+    }
+  },
+  "art": {
+    "path": "biohacks/sleep.webp",
+    "mode": "object"
+  },
+  "sections": [
+    {
+      "tone": "number",
+      "eyebrow": {
+        "en": "Brightest nights vs the darker half",
+        "bg": "Най-светлите нощи спрямо по-тъмната половина"
+      },
+      "blocks": [
+        {
+          "type": "metrics",
+          "items": [
+            {
+              "value": {
+                "en": "+47%",
+                "bg": "+47%"
+              },
+              "label": {
+                "en": "relative rate of heart attack",
+                "bg": "относителна честота на инфаркт"
+              }
+            },
+            {
+              "value": {
+                "en": "+56%",
+                "bg": "+56%"
+              },
+              "label": {
+                "en": "relative rate of heart failure",
+                "bg": "относителна честота на сърдечна недостатъчност"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "These are adjusted relative differences for the brightest 10% versus the darker 50% during follow-up. They are comparisons between groups, with an average follow-up of 7.9 years.",
+            "bg": "Това са коригирани относителни разлики за най-светлите 10% спрямо по-тъмните 50%. Групите са проследени средно 7,9 години."
+          }
+        }
+      ],
+      "source": "windred",
+      "sourceLabel": {
+        "en": "Read the cohort study",
+        "bg": "Вижте наблюдателното проучване"
+      }
+    },
+    {
+      "tone": "trial",
+      "eyebrow": {
+        "en": "What the sensor saw",
+        "bg": "Какво улавя сензорът"
+      },
+      "title": {
+        "en": "From 12:30 to 6 a.m.",
+        "bg": "От 00:30 до 06:00 ч."
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The wrist sensors captured personal light exposure in everyday life. The researchers grouped readings from 12:30 a.m. to 6 a.m. as nighttime exposure. The sensors could not tell whether the light came from a TV, a hallway or somewhere else.",
+            "bg": "Сензорите на китката улавят светлината, на която участниците са изложени в ежедневието си. Изследователите приемат измерванията от 00:30 до 06:00 ч. за нощно излагане. Сензорите не различават дали светлината идва от телевизор, коридор или друг източник."
+          }
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "This was a one-week snapshot in an observational study. The data cannot tell us whether darkening a bedroom would reduce someone’s risk.",
+            "bg": "Измерването обхваща една седмица, а проучването е наблюдателно. Остава неизвестно дали затъмняването на спалнята би намалило риска."
+          }
+        }
+      ]
+    },
+    {
+      "tone": "practice",
+      "title": {
+        "en": "Look for one source of light tonight.",
+        "bg": "Потърсете един източник на светлина тази вечер"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "If the TV stays on after you fall asleep, try its sleep timer. If hall light spills into the bedroom, adjust the door or switch to a dimmer light. Keep enough light to move safely if you get up at night.",
+            "bg": "Ако телевизорът остава включен, след като заспите, опитайте таймера му за изключване. Ако от коридора влиза светлина, притворете вратата или намалете осветлението. Оставете достатъчно светлина за безопасно придвижване, ако ставате нощем."
+          }
+        }
+      ],
+      "source": "brown",
+      "sourceLabel": {
+        "en": "Indoor light guidance",
+        "bg": "Препоръки за осветление на закрито"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "windred",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2025.39031",
+      "title": {
+        "en": "Nighttime light and cardiovascular disease",
+        "bg": "Нощна светлина и сърдечносъдови заболявания"
+      },
+      "citation": "Windred et al. · JAMA Network Open · 2025"
+    },
+    {
+      "id": "brown",
+      "url": "https://doi.org/10.1371/journal.pbio.3001571",
+      "title": {
+        "en": "Indoor light recommendations",
+        "bg": "Препоръки за осветление на закрито"
+      },
+      "citation": "Brown et al. · PLOS Biology · 2022"
+    }
+  ]
+}

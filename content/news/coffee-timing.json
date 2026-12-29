@@ -1,0 +1,124 @@
+{
+  "category": {
+    "en": "Coffee & heart health",
+    "bg": "Кафе и сърдечно здраве"
+  },
+  "readMinutes": 2,
+  "title": {
+    "en": "Coffee before noon and coffee all day showed different heart-health patterns",
+    "bg": "Кафето преди обяд и кафето през целия ден показват различни връзки със сърдечното здраве"
+  },
+  "summary": {
+    "en": "In 40,725 U.S. adults, coffee timing told a different story than the number of cups alone.",
+    "bg": "При 40 725 възрастни в САЩ часът на кафето дава информация отвъд броя чаши."
+  },
+  "standfirst": {
+    "en": "Researchers separated morning coffee drinkers from people who drank it throughout the day. One pattern stood out during almost a decade of follow-up.",
+    "bg": "Изследователите разграничават хората, които пият кафе сутрин, от тези, които го пият през целия ден. Единият модел се откроява при проследяване от близо десетилетие."
+  },
+  "cardStat": {
+    "value": {
+      "en": "40,725",
+      "bg": "40 725"
+    },
+    "label": {
+      "en": "U.S. adults",
+      "bg": "възрастни в САЩ"
+    }
+  },
+  "art": {
+    "path": "biohacks/caffeine-and-sleep.webp",
+    "mode": "object"
+  },
+  "sections": [
+    {
+      "tone": "number",
+      "eyebrow": {
+        "en": "Morning coffee vs no coffee",
+        "bg": "Сутрешно кафе спрямо липса на кафе"
+      },
+      "blocks": [
+        {
+          "type": "metrics",
+          "items": [
+            {
+              "value": {
+                "en": "16%",
+                "bg": "16%"
+              },
+              "label": {
+                "en": "lower relative rate of death from any cause",
+                "bg": "по-ниска относителна смъртност от всякакви причини"
+              }
+            },
+            {
+              "value": {
+                "en": "31%",
+                "bg": "31%"
+              },
+              "label": {
+                "en": "lower relative rate of cardiovascular death",
+                "bg": "по-ниска относителна сърдечносъдова смъртност"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": {
+            "en": "In the observational analysis, the all-day pattern had no clear association with either outcome compared with drinking no coffee.",
+            "bg": "В наблюдателния анализ пиенето през целия ден няма ясна връзка с нито един от двата показателя спрямо липсата на кафе."
+          }
+        }
+      ],
+      "source": "wang",
+      "sourceLabel": {
+        "en": "Read the study",
+        "bg": "Вижте проучването"
+      }
+    },
+    {
+      "tone": "trial",
+      "title": {
+        "en": "What counted as morning coffee?",
+        "bg": "Какво означава сутрешно кафе в проучването?"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "The study classified when people usually reported drinking coffee. Morning drinkers had most of their coffee before noon. Even after adjustments for intake and other factors, people with different routines may also differ in health or lifestyle. The study did not ask them to move their coffee earlier and see what changed.",
+            "bg": "Проучването класифицира обичайните часове за кафе според отговорите на участниците. Сутрешната група пие повечето си кафе преди обяд. Дори след отчитане на количеството и други фактори е възможно групите да се различават по здраве или начин на живот. В проучването не е изпитано какво става, ако хората преместят кафето по-рано."
+          }
+        }
+      ]
+    },
+    {
+      "tone": "practice",
+      "title": {
+        "en": "Notice when you have your last cup.",
+        "bg": "Обърнете внимание на часа на последното кафе"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": {
+            "en": "If you already drink coffee, note the time of your last cup for a few days. It can help you spot whether you’re actually a morning coffee drinker or whether an afternoon cup is part of your routine.",
+            "bg": "Ако вече пиете кафе, отбелязвайте за няколко дни часа на последната чаша. Така ще видите дали обикновено пиете само сутрин, или следобедното кафе също е част от навика ви."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wang",
+      "url": "https://doi.org/10.1093/eurheartj/ehae871",
+      "title": {
+        "en": "Coffee timing and mortality in U.S. adults",
+        "bg": "Час на прием на кафе и смъртност при възрастни в САЩ"
+      },
+      "citation": "Wang et al. · European Heart Journal · 2025"
+    }
+  ]
+}

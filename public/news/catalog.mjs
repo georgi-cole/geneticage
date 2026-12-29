@@ -1,0 +1,902 @@
+// Generated from content/news. Run npm run news:build.
+export const featured = "10000-steps";
+export const stories = [
+  {
+    "id": "10000-steps",
+    "category": {
+      "en": "Movement",
+      "bg": "Движение"
+    },
+    "readMinutes": 3,
+    "title": {
+      "en": "Do you really need 10,000 steps?",
+      "bg": "Наистина ли са нужни 10 000 крачки?"
+    },
+    "summary": {
+      "en": "What 7,000 daily steps tell us, and how changing your pace could improve fitness.",
+      "bg": "Какво показват данните за 7000 крачки на ден и как смяната на темпото може да подобри издръжливостта."
+    },
+    "standfirst": {
+      "en": "Your watch may celebrate 10,000. The research tells a more interesting story at 7,000.",
+      "bg": "Часовникът ви може да отбелязва 10 000 крачки като успех. Данните разказват по-интересна история при 7000."
+    },
+    "coverTitle": {
+      "before": {
+        "en": "Do you really need",
+        "bg": "Наистина ли са нужни"
+      },
+      "number": {
+        "en": "10,000",
+        "bg": "10 000"
+      },
+      "after": {
+        "en": "steps?",
+        "bg": "крачки?"
+      }
+    },
+    "art": {
+      "path": "news/10000-steps.webp",
+      "mode": "photo",
+      "credit": "Takashi Sakamoto / Unsplash",
+      "creditUrl": "https://unsplash.com/photos/legs-of-a-person-walking-with-long-shadow-jQZPgfUEIMc"
+    },
+    "sections": [
+      {
+        "tone": "number",
+        "eyebrow": {
+          "en": "The 7,000-step finding",
+          "bg": "Какво показват 7000 крачки"
+        },
+        "lead": {
+          "value": {
+            "en": "47%",
+            "bg": "47%"
+          },
+          "label": {
+            "en": "lower relative risk of death during follow-up",
+            "bg": "по-нисък относителен риск от смърт през проследяването"
+          }
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "At 7,000 versus 2,000 daily steps, in an analysis of 14 observational studies.",
+              "bg": "При 7000 вместо 2000 крачки дневно според анализ на 14 наблюдателни проучвания."
+            }
+          },
+          {
+            "type": "metrics",
+            "items": [
+              {
+                "value": {
+                  "en": "2,000",
+                  "bg": "2000"
+                },
+                "label": {
+                  "en": "Reference",
+                  "bg": "База за сравнение"
+                }
+              },
+              {
+                "value": {
+                  "en": "7,000",
+                  "bg": "7000"
+                },
+                "label": {
+                  "en": "47% lower",
+                  "bg": "47% по-нисък риск"
+                }
+              },
+              {
+                "value": {
+                  "en": "10,000",
+                  "bg": "10 000"
+                },
+                "label": {
+                  "en": "48% lower",
+                  "bg": "48% по-нисък риск"
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ding",
+        "sourceLabel": {
+          "en": "2025 review",
+          "bg": "Анализ от 2025 г."
+        }
+      },
+      {
+        "tone": "prose",
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "The estimates at 7,000 and 10,000 were close. The people in these studies went about their normal lives. Differences in health and mobility could explain some of the link.",
+              "bg": "Оценките при 7000 и 10 000 крачки са близки. Участниците са водили обичайния си начин на живот. Разликите в здравето и подвижността могат да обяснят част от връзката."
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "A separate London trial asked a practical question. Could a simple plan get people to walk more, even a year later?",
+              "bg": "Отделно проучване в Лондон задава практичен въпрос. Може ли прост план да накара хората да ходят повече дори година по-късно?"
+            }
+          }
+        ]
+      },
+      {
+        "tone": "trial",
+        "eyebrow": {
+          "en": "The experiment",
+          "bg": "Експериментът"
+        },
+        "title": {
+          "en": "A walking plan that stuck.",
+          "bg": "План за ходене, който хората запазиха"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "The PACE-UP trial randomly assigned 1,023 adults aged 45–75 to usual care, a 12-week walking plan with a pedometer, or the same program with nurse support.",
+              "bg": "В PACE-UP 1023 възрастни на 45–75 години са разпределени на случаен принцип в три групи: обичайни грижи, 12-седмичен план за ходене с крачкомер или същата програма с подкрепа от медицинска сестра."
+            }
+          },
+          {
+            "type": "bars",
+            "title": {
+              "en": "Extra steps per day at 12 months",
+              "bg": "Повече крачки на ден след 12 месеца"
+            },
+            "subtitle": {
+              "en": "Compared with usual care",
+              "bg": "Спрямо обичайните грижи"
+            },
+            "max": 700,
+            "rows": [
+              {
+                "label": {
+                  "en": "Pedometer + mailed plan",
+                  "bg": "Крачкомер + план по пощата"
+                },
+                "value": 642
+              },
+              {
+                "label": {
+                  "en": "Same plan + nurse support",
+                  "bg": "Същият план + медицинска сестра"
+                },
+                "value": 677
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "Both groups walked more. At 12 months, the study found no clear difference between the two plans. The trial measured activity. The mortality comparison comes from the separate observational review.",
+              "bg": "И двете групи са ходили повече. След 12 месеца няма ясна разлика между двата плана. Опитът измерва активността. Сравнението на смъртността идва от отделния наблюдателен анализ."
+            }
+          }
+        ],
+        "source": "pace",
+        "sourceLabel": {
+          "en": "Read the trial",
+          "bg": "Вижте проучването"
+        }
+      },
+      {
+        "tone": "healthspan",
+        "eyebrow": {
+          "en": "The healthspan angle",
+          "bg": "Какво означава за здравословното остаряване"
+        },
+        "title": {
+          "en": "The 3 + 3 walk.",
+          "bg": "Ходенето 3 + 3"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "In a five-month Japanese trial, researchers randomly assigned 246 adults aged 44–78 to interval walking, steady walking, or no walking program.",
+              "bg": "В петмесечно японско проучване 246 възрастни на 44–78 години са разпределени на случаен принцип в три групи: интервално ходене, ходене с равномерно темпо или без програма за ходене."
+            }
+          },
+          {
+            "type": "protocol",
+            "items": [
+              {
+                "value": {
+                  "en": "3 min",
+                  "bg": "3 мин"
+                },
+                "label": {
+                  "en": "Easy",
+                  "bg": "Леко темпо"
+                }
+              },
+              {
+                "value": {
+                  "en": "3 min",
+                  "bg": "3 мин"
+                },
+                "label": {
+                  "en": "Fast",
+                  "bg": "Бързо темпо"
+                }
+              }
+            ],
+            "caption": {
+              "en": "Study routine · 5 or more rounds on at least 4 days a week",
+              "bg": "Режим в проучването · поне 5 повторения в поне 4 дни седмично"
+            }
+          },
+          {
+            "type": "metrics",
+            "title": {
+              "en": "After five months among those who met the study targets",
+              "bg": "След пет месеца при участниците, изпълнили условията"
+            },
+            "items": [
+              {
+                "value": {
+                  "en": "+9%",
+                  "bg": "+9%"
+                },
+                "label": {
+                  "en": "Peak aerobic capacity in the interval group’s walking test. A bigger gain than with steady walking.",
+                  "bg": "Пикова аеробна способност в теста с ходене. Подобрението е по-голямо от това при равномерно ходене."
+                }
+              },
+              {
+                "value": {
+                  "en": "≈9 vs 3",
+                  "bg": "≈9 срещу 3"
+                },
+                "label": {
+                  "en": "Drop in resting systolic blood pressure, in mmHg. Intervals versus steady walking.",
+                  "bg": "Спад на систолното кръвно налягане в покой в mmHg. Интервали спрямо равномерно ходене."
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "Aerobic capacity reflects how well you can sustain effort. Blood pressure tells you something about cardiovascular health. Only 42 of the 87 people assigned to intervals met the study target. Whether the routine changes biological age remains unknown.",
+              "bg": "Аеробната способност показва колко добре можете да поддържате физическо усилие. Кръвното налягане дава информация за сърдечносъдовото здраве. Само 42 от 87 участници в интервалната група изпълняват условията. Остава неизвестно дали режимът влияе на биологичната възраст."
+            }
+          }
+        ],
+        "source": "nemoto",
+        "sourceLabel": {
+          "en": "Read the interval walking trial",
+          "bg": "Вижте проучването за интервално ходене"
+        }
+      },
+      {
+        "tone": "practice",
+        "title": {
+          "en": "Try one change of pace.",
+          "bg": "Опитайте една смяна на темпото"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "On a walk you already take, go easy for three minutes, then pick up the pace for three. Keep it at an effort where you can still hold a conversation. One round is a gentler starting point than the repeated, harder intervals studied.",
+              "bg": "По време на обичайна разходка вървете спокойно три минути, после ускорете за още три. Изберете темпо, при което още можете да разговаряте. Едно повторение е по-лека отправна точка от по-интензивните серии в проучването."
+            }
+          }
+        ],
+        "source": "cdc",
+        "sourceLabel": {
+          "en": "How to gauge your effort",
+          "bg": "Как да прецените усилието"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "ding",
+        "url": "https://doi.org/10.1016/S2468-2667(25)00164-1",
+        "title": {
+          "en": "Daily steps and health outcomes",
+          "bg": "Ежедневни крачки и здравни показатели"
+        },
+        "citation": "Ding et al. · The Lancet Public Health · 2025"
+      },
+      {
+        "id": "pace",
+        "url": "https://doi.org/10.1371/journal.pmed.1002210",
+        "title": {
+          "en": "PACE-UP walking trial",
+          "bg": "Проучване за ходене PACE-UP"
+        },
+        "citation": "Harris et al. · PLOS Medicine · 2017"
+      },
+      {
+        "id": "nemoto",
+        "url": "https://doi.org/10.4065/82.7.803",
+        "title": {
+          "en": "Interval walking, fitness and blood pressure",
+          "bg": "Интервално ходене, издръжливост и кръвно налягане"
+        },
+        "citation": "Nemoto et al. · Mayo Clinic Proceedings · 2007"
+      },
+      {
+        "id": "lalande",
+        "url": "https://doi.org/10.1177/2150131910363598",
+        "title": {
+          "en": "Rounded blood-pressure comparison",
+          "bg": "Сравнение на кръвното налягане (закръглени стойности)"
+        },
+        "citation": "Lalande et al. · Journal of Primary Care & Community Health · 2010"
+      },
+      {
+        "id": "cdc",
+        "url": "https://www.cdc.gov/physicalactivity/basics/measuring/index.html",
+        "title": {
+          "en": "The talk test for activity intensity",
+          "bg": "Тест с разговор за интензивността на усилието"
+        },
+        "citation": "CDC"
+      }
+    ]
+  },
+  {
+    "id": "night-light",
+    "category": {
+      "en": "Sleep & heart health",
+      "bg": "Сън и сърдечно здраве"
+    },
+    "readMinutes": 2,
+    "title": {
+      "en": "What happens when your nights are too bright?",
+      "bg": "Какво се случва, когато нощите ви са твърде светли?"
+    },
+    "summary": {
+      "en": "In the UK Biobank study, 88,905 people wore wrist light sensors for a week.",
+      "bg": "В проучване на UK Biobank 88 905 души носят светлинни сензори на китката в продължение на седмица."
+    },
+    "standfirst": {
+      "en": "A week of wrist readings gave researchers a window into what happened to heart health over nearly eight years.",
+      "bg": "Една седмица измервания на китката позволява на изследователите да сравнят излагането на светлина със сърдечното здраве през следващите почти осем години."
+    },
+    "cardStat": {
+      "value": {
+        "en": "88,905",
+        "bg": "88 905"
+      },
+      "label": {
+        "en": "people with wrist-sensor data",
+        "bg": "души със сензори на китката"
+      }
+    },
+    "art": {
+      "path": "biohacks/sleep.webp",
+      "mode": "object"
+    },
+    "sections": [
+      {
+        "tone": "number",
+        "eyebrow": {
+          "en": "Brightest nights vs the darker half",
+          "bg": "Най-светлите нощи спрямо по-тъмната половина"
+        },
+        "blocks": [
+          {
+            "type": "metrics",
+            "items": [
+              {
+                "value": {
+                  "en": "+47%",
+                  "bg": "+47%"
+                },
+                "label": {
+                  "en": "relative rate of heart attack",
+                  "bg": "относителна честота на инфаркт"
+                }
+              },
+              {
+                "value": {
+                  "en": "+56%",
+                  "bg": "+56%"
+                },
+                "label": {
+                  "en": "relative rate of heart failure",
+                  "bg": "относителна честота на сърдечна недостатъчност"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "These are adjusted relative differences for the brightest 10% versus the darker 50% during follow-up. They are comparisons between groups, with an average follow-up of 7.9 years.",
+              "bg": "Това са коригирани относителни разлики за най-светлите 10% спрямо по-тъмните 50%. Групите са проследени средно 7,9 години."
+            }
+          }
+        ],
+        "source": "windred",
+        "sourceLabel": {
+          "en": "Read the cohort study",
+          "bg": "Вижте наблюдателното проучване"
+        }
+      },
+      {
+        "tone": "trial",
+        "eyebrow": {
+          "en": "What the sensor saw",
+          "bg": "Какво улавя сензорът"
+        },
+        "title": {
+          "en": "From 12:30 to 6 a.m.",
+          "bg": "От 00:30 до 06:00 ч."
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "The wrist sensors captured personal light exposure in everyday life. The researchers grouped readings from 12:30 a.m. to 6 a.m. as nighttime exposure. The sensors could not tell whether the light came from a TV, a hallway or somewhere else.",
+              "bg": "Сензорите на китката улавят светлината, на която участниците са изложени в ежедневието си. Изследователите приемат измерванията от 00:30 до 06:00 ч. за нощно излагане. Сензорите не различават дали светлината идва от телевизор, коридор или друг източник."
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "This was a one-week snapshot in an observational study. The data cannot tell us whether darkening a bedroom would reduce someone’s risk.",
+              "bg": "Измерването обхваща една седмица, а проучването е наблюдателно. Остава неизвестно дали затъмняването на спалнята би намалило риска."
+            }
+          }
+        ]
+      },
+      {
+        "tone": "practice",
+        "title": {
+          "en": "Look for one source of light tonight.",
+          "bg": "Потърсете един източник на светлина тази вечер"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "If the TV stays on after you fall asleep, try its sleep timer. If hall light spills into the bedroom, adjust the door or switch to a dimmer light. Keep enough light to move safely if you get up at night.",
+              "bg": "Ако телевизорът остава включен, след като заспите, опитайте таймера му за изключване. Ако от коридора влиза светлина, притворете вратата или намалете осветлението. Оставете достатъчно светлина за безопасно придвижване, ако ставате нощем."
+            }
+          }
+        ],
+        "source": "brown",
+        "sourceLabel": {
+          "en": "Indoor light guidance",
+          "bg": "Препоръки за осветление на закрито"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "windred",
+        "url": "https://doi.org/10.1001/jamanetworkopen.2025.39031",
+        "title": {
+          "en": "Nighttime light and cardiovascular disease",
+          "bg": "Нощна светлина и сърдечносъдови заболявания"
+        },
+        "citation": "Windred et al. · JAMA Network Open · 2025"
+      },
+      {
+        "id": "brown",
+        "url": "https://doi.org/10.1371/journal.pbio.3001571",
+        "title": {
+          "en": "Indoor light recommendations",
+          "bg": "Препоръки за осветление на закрито"
+        },
+        "citation": "Brown et al. · PLOS Biology · 2022"
+      }
+    ]
+  },
+  {
+    "id": "coffee-timing",
+    "category": {
+      "en": "Coffee & heart health",
+      "bg": "Кафе и сърдечно здраве"
+    },
+    "readMinutes": 2,
+    "title": {
+      "en": "Coffee before noon and coffee all day showed different heart-health patterns",
+      "bg": "Кафето преди обяд и кафето през целия ден показват различни връзки със сърдечното здраве"
+    },
+    "summary": {
+      "en": "In 40,725 U.S. adults, coffee timing told a different story than the number of cups alone.",
+      "bg": "При 40 725 възрастни в САЩ часът на кафето дава информация отвъд броя чаши."
+    },
+    "standfirst": {
+      "en": "Researchers separated morning coffee drinkers from people who drank it throughout the day. One pattern stood out during almost a decade of follow-up.",
+      "bg": "Изследователите разграничават хората, които пият кафе сутрин, от тези, които го пият през целия ден. Единият модел се откроява при проследяване от близо десетилетие."
+    },
+    "cardStat": {
+      "value": {
+        "en": "40,725",
+        "bg": "40 725"
+      },
+      "label": {
+        "en": "U.S. adults",
+        "bg": "възрастни в САЩ"
+      }
+    },
+    "art": {
+      "path": "biohacks/caffeine-and-sleep.webp",
+      "mode": "object"
+    },
+    "sections": [
+      {
+        "tone": "number",
+        "eyebrow": {
+          "en": "Morning coffee vs no coffee",
+          "bg": "Сутрешно кафе спрямо липса на кафе"
+        },
+        "blocks": [
+          {
+            "type": "metrics",
+            "items": [
+              {
+                "value": {
+                  "en": "16%",
+                  "bg": "16%"
+                },
+                "label": {
+                  "en": "lower relative rate of death from any cause",
+                  "bg": "по-ниска относителна смъртност от всякакви причини"
+                }
+              },
+              {
+                "value": {
+                  "en": "31%",
+                  "bg": "31%"
+                },
+                "label": {
+                  "en": "lower relative rate of cardiovascular death",
+                  "bg": "по-ниска относителна сърдечносъдова смъртност"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "In the observational analysis, the all-day pattern had no clear association with either outcome compared with drinking no coffee.",
+              "bg": "В наблюдателния анализ пиенето през целия ден няма ясна връзка с нито един от двата показателя спрямо липсата на кафе."
+            }
+          }
+        ],
+        "source": "wang",
+        "sourceLabel": {
+          "en": "Read the study",
+          "bg": "Вижте проучването"
+        }
+      },
+      {
+        "tone": "trial",
+        "title": {
+          "en": "What counted as morning coffee?",
+          "bg": "Какво означава сутрешно кафе в проучването?"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "The study classified when people usually reported drinking coffee. Morning drinkers had most of their coffee before noon. Even after adjustments for intake and other factors, people with different routines may also differ in health or lifestyle. The study did not ask them to move their coffee earlier and see what changed.",
+              "bg": "Проучването класифицира обичайните часове за кафе според отговорите на участниците. Сутрешната група пие повечето си кафе преди обяд. Дори след отчитане на количеството и други фактори е възможно групите да се различават по здраве или начин на живот. В проучването не е изпитано какво става, ако хората преместят кафето по-рано."
+            }
+          }
+        ]
+      },
+      {
+        "tone": "practice",
+        "title": {
+          "en": "Notice when you have your last cup.",
+          "bg": "Обърнете внимание на часа на последното кафе"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "If you already drink coffee, note the time of your last cup for a few days. It can help you spot whether you’re actually a morning coffee drinker or whether an afternoon cup is part of your routine.",
+              "bg": "Ако вече пиете кафе, отбелязвайте за няколко дни часа на последната чаша. Така ще видите дали обикновено пиете само сутрин, или следобедното кафе също е част от навика ви."
+            }
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "wang",
+        "url": "https://doi.org/10.1093/eurheartj/ehae871",
+        "title": {
+          "en": "Coffee timing and mortality in U.S. adults",
+          "bg": "Час на прием на кафе и смъртност при възрастни в САЩ"
+        },
+        "citation": "Wang et al. · European Heart Journal · 2025"
+      }
+    ]
+  },
+  {
+    "id": "glucose-walk",
+    "category": {
+      "en": "Movement & glucose",
+      "bg": "Движение и кръвна захар"
+    },
+    "readMinutes": 2,
+    "title": {
+      "en": "A 10-minute walk changed the blood sugar response to a glucose drink",
+      "bg": "10 минути ходене променят реакцията на кръвната захар след прием на глюкоза"
+    },
+    "summary": {
+      "en": "Twelve adults tried a short walk and sitting after the same glucose drink.",
+      "bg": "Дванайсет възрастни опитват кратка разходка и седене след една и съща глюкозна напитка."
+    },
+    "standfirst": {
+      "en": "In a lab experiment, researchers changed what people did just after the drink and measured how high their blood sugar rose.",
+      "bg": "В лабораторен експеримент изследователите променят какво правят участниците веднага след напитката и измерват пика на кръвната захар."
+    },
+    "cardStat": {
+      "value": {
+        "en": "10 min",
+        "bg": "10 мин"
+      },
+      "label": {
+        "en": "walking immediately after the drink",
+        "bg": "ходене веднага след напитката"
+      }
+    },
+    "art": {
+      "path": "biohacks/post-meal-walk.webp",
+      "mode": "object"
+    },
+    "sections": [
+      {
+        "tone": "number",
+        "eyebrow": {
+          "en": "Average glucose peak",
+          "bg": "Среден пик на кръвната захар"
+        },
+        "blocks": [
+          {
+            "type": "metrics",
+            "items": [
+              {
+                "value": {
+                  "en": "182 mg/dL",
+                  "bg": "182 mg/dL"
+                },
+                "label": {
+                  "en": "Sitting after the drink",
+                  "bg": "Седене след напитката"
+                }
+              },
+              {
+                "value": {
+                  "en": "164 mg/dL",
+                  "bg": "164 mg/dL"
+                },
+                "label": {
+                  "en": "Walking immediately for 10 minutes",
+                  "bg": "10 минути ходене веднага след напитката"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "Rounded averages for 12 healthy young adults in a randomized crossover experiment. Each participant completed all three conditions after a 75 g glucose drink.",
+              "bg": "Закръглени средни стойности при 12 здрави млади възрастни в рандомизирано кръстосано проучване. Всеки участник преминава през трите условия след напитка със 75 г глюкоза."
+            }
+          }
+        ],
+        "source": "hashimoto",
+        "sourceLabel": {
+          "en": "Read the lab experiment",
+          "bg": "Вижте лабораторния експеримент"
+        }
+      },
+      {
+        "tone": "trial",
+        "title": {
+          "en": "The first ten minutes.",
+          "bg": "Първите десет минути"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "Walking started immediately in the 10-minute condition. In the third condition, people walked for 30 minutes starting half an hour after the drink. The study found no clear difference in peak glucose between the two walks, so it cannot isolate whether timing or duration mattered more.",
+              "bg": "При 10-минутната разходка участниците тръгват веднага. В третото условие ходят 30 минути, започвайки половин час след напитката. Няма ясна разлика в пика между двете разходки, затова проучването не може да отдели ефекта на началния час от ефекта на продължителността."
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "A 2026 review of randomized trials found that short movement breaks during prolonged sitting can also reduce short-term post-meal glucose and insulin responses. An ordinary meal, a different person or a longer follow-up could give a different result.",
+              "bg": "Анализ на рандомизирани проучвания от 2026 г. показва, че кратките паузи за движение при продължително седене също могат да намалят краткосрочния отговор на глюкозата и инсулина след хранене. При обичайно хранене, друг човек или по-дълго проследяване резултатът може да е различен."
+            }
+          }
+        ],
+        "source": "zhang",
+        "sourceLabel": {
+          "en": "Read the 2026 review",
+          "bg": "Вижте анализа от 2026 г."
+        }
+      },
+      {
+        "tone": "practice",
+        "title": {
+          "en": "Try moving the walk you already take.",
+          "bg": "Опитайте да преместите обичайната си разходка"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "If a short walk feels comfortable, try taking it soon after a meal instead of saving it for later. The numbers in the graphic come from a glucose drink in a lab.",
+              "bg": "Ако кратка разходка ви е удобна, опитайте скоро след хранене вместо по-късно. Стойностите в графиката са измерени след глюкозна напитка в лаборатория."
+            }
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "hashimoto",
+        "url": "https://doi.org/10.1038/s41598-025-07312-y",
+        "title": {
+          "en": "Ten minutes of walking after a glucose drink",
+          "bg": "Десет минути ходене след прием на глюкоза"
+        },
+        "citation": "Hashimoto et al. · Scientific Reports · 2025"
+      },
+      {
+        "id": "zhang",
+        "url": "https://www.sciencedirect.com/science/article/pii/S009174352600023X",
+        "title": {
+          "en": "Movement breaks and post-meal metabolism",
+          "bg": "Паузи за движение и метаболизъм след хранене"
+        },
+        "citation": "Zhang et al. · Preventive Medicine · 2026"
+      }
+    ]
+  },
+  {
+    "id": "dinner-timing",
+    "category": {
+      "en": "Meal timing & blood pressure",
+      "bg": "Час на хранене и кръвно налягане"
+    },
+    "readMinutes": 2,
+    "title": {
+      "en": "What changed when researchers timed dinner around bedtime?",
+      "bg": "Какво се промени, когато вечерята беше съобразена с часа за сън?"
+    },
+    "summary": {
+      "en": "A randomized trial tracked what happened to blood pressure overnight when people finished eating earlier and fasted longer.",
+      "bg": "Рандомизирано проучване проследява нощното кръвно налягане при по-ранно приключване на храненето и по-дълга пауза до сутринта."
+    },
+    "standfirst": {
+      "en": "After about 7½ weeks, one measure of nighttime blood pressure improved. The trial’s main measure of insulin sensitivity did not clearly improve.",
+      "bg": "След около 7½ седмици се подобрява един показател за нощното кръвно налягане. Основната мярка за инсулинова чувствителност не показва ясно подобрение."
+    },
+    "cardStat": {
+      "value": {
+        "en": "7½ weeks",
+        "bg": "7½ седмици"
+      },
+      "label": {
+        "en": "average trial duration",
+        "bg": "средна продължителност"
+      }
+    },
+    "art": {
+      "path": "biohacks/earlier-dinner.webp",
+      "mode": "object"
+    },
+    "sections": [
+      {
+        "tone": "number",
+        "eyebrow": {
+          "en": "Blood pressure during sleep",
+          "bg": "Кръвно налягане по време на сън"
+        },
+        "blocks": [
+          {
+            "type": "metrics",
+            "items": [
+              {
+                "value": {
+                  "en": "+3.5 points",
+                  "bg": "+3,5 пункта"
+                },
+                "label": {
+                  "en": "Average increase in diastolic dipping in the longer-fasting group",
+                  "bg": "Средно увеличение на нощния спад на диастолното налягане в групата с по-дълга пауза"
+                }
+              },
+              {
+                "value": {
+                  "en": "39",
+                  "bg": "39"
+                },
+                "label": {
+                  "en": "adults with overweight or obesity completed the trial",
+                  "bg": "възрастни с наднормено тегло или затлъстяване завършват проучването"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "Dipping is the percentage by which blood pressure falls from daytime to nighttime. Here the increase was 3.5 percentage points, not a 3.5 mmHg change.",
+              "bg": "Нощният спад е процентът, с който кръвното налягане намалява от деня към нощта. Тук увеличението е с 3,5 процентни пункта."
+            }
+          }
+        ],
+        "source": "grimaldi",
+        "sourceLabel": {
+          "en": "Read the randomized trial",
+          "bg": "Вижте рандомизираното проучване"
+        }
+      },
+      {
+        "tone": "trial",
+        "title": {
+          "en": "Two changes were tested together.",
+          "bg": "Две промени са изпитани заедно"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "The intervention group finished eating at least three hours before sleep and fasted 13–16 hours overnight. The control group kept its usual 11–13-hour fast. Both groups dimmed lights before bed.",
+              "bg": "Интервенционната група приключва храненето поне три часа преди сън и не приема храна през следващите 13–16 часа. Контролната група запазва обичайната нощна пауза от 11–13 часа. И двете групи намаляват осветлението преди сън."
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "en": "Diastolic dipping improved compared with the control group. The Matsuda Index, the other main outcome, showed no clear improvement. This small trial cannot tell us how much of the result came from eating earlier versus fasting longer.",
+              "bg": "Нощният спад на диастолното налягане се подобрява спрямо контролната група. Другият основен показател, индексът на Мацуда, не показва ясно подобрение. Малкото проучване не може да отдели ефекта на по-ранното хранене от този на по-дългата пауза."
+            }
+          }
+        ]
+      },
+      {
+        "tone": "practice",
+        "title": {
+          "en": "Count back from your own bedtime.",
+          "bg": "Бройте назад от своя час за сън"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "text": {
+              "en": "Notice the gap between your last meal and when you usually go to sleep. The trial used each person’s bedtime as the reference. The three-hour gap was part of the study protocol alongside a longer fast.",
+              "bg": "Обърнете внимание колко време минава между последното ви хранене и обичайния час за сън. В проучването ориентир е часът за сън на всеки участник. Тричасовата пауза е част от протокола заедно с удълженото нощно гладуване."
+            }
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "grimaldi",
+        "url": "https://doi.org/10.1161/ATVBAHA.125.323355",
+        "title": {
+          "en": "Sleep-aligned fasting and cardiometabolic function",
+          "bg": "Нощна пауза в храненето според часа за сън и кардиометаболитни показатели"
+        },
+        "citation": "Grimaldi et al. · Arteriosclerosis, Thrombosis, and Vascular Biology · 2026"
+      }
+    ]
+  }
+];
