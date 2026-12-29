@@ -2490,30 +2490,6 @@ export const articles = [
     }
   },
   {
-    "id": "mustard-cooked-broccoli",
-    "category": "food",
-    "section": "research",
-    "locked": true,
-    "study": {
-      "preview": {
-        "label": {
-          "en": "Human crossover trial · Food preparation",
-          "bg": "Кръстосано изпитване при хора · Приготвяне на храна"
-        },
-        "summary": {
-          "en": "A little ground mustard seed increased the amount of a sulforaphane metabolite after cooked broccoli.",
-          "bg": "Малко смлени синапени семена увеличават количеството на продукт от обмяната на сулфорафана след сготвени броколи."
-        }
-      }
-    },
-    "en": {
-      "title": "What a pinch of mustard does to cooked broccoli"
-    },
-    "bg": {
-      "title": "Какво променя щипка синап в сготвените броколи"
-    }
-  },
-  {
     "id": "late-meal-melatonin-gene",
     "category": "food",
     "section": "research",

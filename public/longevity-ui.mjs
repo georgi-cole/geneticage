@@ -5,9 +5,8 @@ import {newsStory, renderNewsFeed, renderNewsStory} from './news-ui.mjs';
 
 const catalogueOrder = {
   food: [
-    'mustard-cooked-broccoli',
-    'late-meal-melatonin-gene',
     'broccoli-air-pollution',
+    'late-meal-melatonin-gene',
     'vegetables-protein-first',
     'potassium-salt',
     'ultra-processed-foods',
